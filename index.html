@@ -327,13 +327,13 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
 @keyframes fade{from{opacity:0}}
 .lb .box{background:#121212;border-radius:18px;max-width:1150px;width:100%;max-height:94vh;display:flex;flex-direction:column;padding:16px;gap:12px}
 .stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;background:#0a0a0a;border-radius:12px;overflow:hidden;padding:10px}
-.stage img{max-width:100%;max-height:64vh;width:auto;height:auto;object-fit:contain;border-radius:6px;animation:fade .3s}
+.stage img{max-width:100%;max-height:64vh;width:auto;height:auto;object-fit:contain;border-radius:6px;animation:fade .3s}.stage.tall{overflow-y:auto;place-items:start center}.stage.tall img{max-height:none;width:min(100%,720px)}
 .nav2{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.65);font-size:26px;line-height:1;display:grid;place-items:center;transition:.2s}
 .nav2:hover{background:var(--g);color:#0b0b0b}.nav2.l{left:12px}.nav2.r{right:12px}
 .cnt{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);font-size:12px;padding:4px 10px;border-radius:999px}
-.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
-.thumbs button{flex:none;height:62px;border-radius:6px;overflow:hidden;opacity:.5;border:2px solid transparent;transition:.2s}
-.thumbs button img{height:100%;width:auto}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;flex:none;min-height:82px}
+.thumbs button{flex:none;height:72px;padding:0;background:#222;border-radius:6px;overflow:hidden;opacity:.5;border:2px solid transparent;transition:.2s}
+.thumbs button img{height:100%;width:auto;min-width:96px;max-width:150px;object-fit:cover;object-position:top}
 .thumbs button.on,.thumbs button:hover{opacity:1;border-color:var(--g)}
 .lb .meta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:0 4px}
 .lb .meta b{font-size:18px;display:block}.lb .meta small{color:var(--mut)}
@@ -363,6 +363,8 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
   .ctrl .prog{display:none}.right{display:none}
 }
 @media (max-width:560px){.svc{grid-template-columns:1fr}.brand b{display:none}.grid{grid-template-columns:1fr;gap:14px}.row{grid-auto-columns:78%}.arrows{display:none}.stats{gap:18px}.stat b{font-size:36px}}
+.grid-wrap{display:block}.grid-wrap .grid{margin-bottom:8px}.fh{display:flex;align-items:center;gap:8px;margin:6px 0 14px;font-size:15px;font-weight:800;letter-spacing:.3px;color:#fff}.fh svg{color:var(--g)}.grid.feat{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.grid.feat .card{background:linear-gradient(180deg,#1d2a22,#161616)}
+.av .side-cta{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:var(--g);font-weight:700;font-size:13px}
 </style>
 </head>
 <body>
@@ -531,56 +533,89 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
   </div>
 </div>
 
-<script src="docs/seq.js?v=12"></script>
+<script src="docs/seq.js?v=15"></script>
 <script>
 const APPS={pp:['P','#C43E1C','#fff','PowerPoint'],sl:['SL','#F25E22','#fff','Articulate Storyline'],ac:['Ac','#B30B00','#fff','Acrobat'],
   ae:['Ae','#00005B','#9999FF','After Effects'],pr:['Pr','#00005B','#9999FF','Premiere Pro'],ps:['Ps','#001E36','#31A8FF','Photoshop'],
   ai:['Ai','#330000','#FF9A00','Illustrator'],id:['Id','#49021F','#FF3366','InDesign'],gen:['AI','#0b3d1f','#00C853','Generative AI']};
-const CATAPPS={deck:['pp','ps'],scorm:['sl','pp'],edet:['pp','ac'],motion:['ae','pr','gen'],social:['ps','ai'],print:['ai','ps','id']};
+const CATAPPS={deck:['pp','ps'],scorm:['sl','pp'],edet:['pp','ac'],motion:['ae','pr','gen'],social:['ps','ai'],email:['ps','ai'],print:['ai','ps','id']};
 const badge=k=>{const a=APPS[k];return `<span class="app" title="${a[3]}">${a[0]}</span>`};
-const CATS={deck:'Presentations',scorm:'eLearning (SCORM)',edet:'E-detailers',motion:'Motion & Video',social:'Social Media',print:'Print'};
+const CATS={deck:'Presentations',scorm:'eLearning (SCORM)',edet:'E-detailers',motion:'Motion & Video',social:'Social Media',email:'Emailers',print:'Print'};
 const W=[
- ['deck',9,'PMO Operating Guide (Arabic)','Saudi government entity · via Experts Unit','https://docs.google.com/presentation/d/1JqFLAzakYEijhuBaFLgNfDla_n73OhxN/edit?usp=sharing'],
- ['deck',10,'Experts Unit Company Profile','Consulting company · Arabic & English','https://docs.google.com/presentation/d/17Si-W1vdSeMotyKEUFMQRhf3hrOm-GnF/edit?usp=sharing'],
- ['deck',14,'Tabuk Pharmaceuticals Proposal','Business proposal deck · KSA','https://docs.google.com/presentation/d/1Y_bAeVbWfTdVu8iS75eDZzNg2TNkJyVD/edit?usp=sharing'],
- ['deck',11,'Nevilob (Valsartan) Slide Kit','Cardiology medical slide kit','https://docs.google.com/presentation/d/1lEVA_vdhxI6XWw9ZGQgfdhPjIWOa2uAT/edit?usp=sharing'],
- ['deck',12,'Pomalidomide','Oncology medical presentation','https://docs.google.com/presentation/d/1cJ3qiCjc4_ZzCw9hFL1UaOpaXKMSb_yi/edit?usp=sharing'],
- ['deck',13,'Medico-Legal Services Proposal','Healthcare proposal deck · KSA','https://docs.google.com/presentation/d/1R8HHkFq_qFWpbkCYSkByZOrUmmrJ_J7E/edit?usp=sharing'],
- ['deck',15,'Executive Deck','Consulting-style concept deck','https://docs.google.com/presentation/d/1LG3LetjiHGl0soCVqOB4PYsQTQCPJgB8/edit?usp=sharing','Concept'],
- ['scorm',17,'Diamon™','Jamjoom Pharma · SCORM course','https://scorm.marvelwall.com/Jamjoom/diamon/Diamon%e2%84%a2/'],
- ['scorm',18,'Interventional Pain Management','Tebzone · CME module','https://scorm.marvelwall.com/tebzone/pain_management/module5_interventional_pain_management_techniques/'],
- ['scorm',19,'Hepavir','SPIMACO · eLearning module','https://scorm.marvelwall.com/spimaco/hepavir/sample/1/'],
- ['scorm',20,'Prima D3™','Jamjoom Pharma · Vitamin D module','https://scorm.marvelwall.com/Jamjoom/pain_management/module3_vitamin_d_deficiency/'],
- ['scorm',21,'Diabetes Mellitus','Jamjoom Pharma · eLearning module','https://scorm.marvelwall.com/Jamjoom/dapazin/module1_diabetes/'],
- ['edet',23,'Theraset E-detailer','Aesthetic Pioneers · interactive','https://drive.google.com/file/d/18XydNOFBD8d0EaAnVDmvPOeq2NhA3qE3/view?usp=sharing'],
- ['edet',24,'Sugmadon E-detailer','Interactive detail aid','https://drive.google.com/file/d/1QTLssLUAUMcoNVH3b8u7Sm6TT0bD8Pqs/view?usp=sharing'],
- ['edet',25,'Tofanta E-detailer','Interactive detail aid','https://drive.google.com/file/d/1Wveot40SFTbzlHzvEwx4LZsBR1M4F12d/view?usp=sharing'],
- ['motion',27,'Ezipan Concept Animation','Tabuk Pharmaceuticals','https://drive.google.com/file/d/13QadoAgCCRnVoRADi74l5OBLBShLTRvR/view?usp=sharing'],
- ['motion',28,'Artiz Concept Animation','Tabuk Pharmaceuticals','https://drive.google.com/file/d/1yBptRCTDjwHVGRaRDhISNALkx3-Q58k8/view?usp=sharing'],
- ['motion',29,'Prof Cold & Flu Animation','Tabuk Pharmaceuticals','https://drive.google.com/file/d/1SANwlvrqNSzI2hpuQD3rDzYQOTLIM377/view?usp=sharing'],
- ['motion',30,'Spektrum Women','STADA · product video','https://drive.google.com/file/d/1DMnxWIKLqmYMSt4fzF9Kl86BWtgMd-4J/view?usp=sharing'],
- ['motion',31,'Sehetakbekhair Reels','Jamjoom Pharma · social video','https://www.instagram.com/reels/DGnxaxOMb7X/'],
- ['motion',32,'Omega AIT Reels','AIT · social video','https://www.instagram.com/reel/DL4yPm2qJGr/'],
- ['motion',33,'Roxonin Reels','SAJA · campaign video','https://www.instagram.com/reels/CfZ5cYOIDSG/'],
- ['social',35,'Sehetakbekhair Campaign','Health-awareness social campaign','https://www.instagram.com/sehetakbekhair'],
- ['print',37,'Pixar Dropcard','SPC · apixaban','https://drive.google.com/file/d/1cR93aIu2Q2TfoDZ2fM6hhqkL6GAlNguM/view?usp=sharing'],
- ['print',41,'Xadago Dropcard','Zambon · Parkinson’s','https://drive.google.com/file/d/1uRFuSXE0mjTLyTq1LzboIpd-P1D49JWY/view?usp=sharing'],
- ['print',38,'Ketolac Dropcard','Pharco · dental pain','https://drive.google.com/file/d/1H5YKYDmC0ahmzdX68E2i4Lmhe-jlUp9V/view?usp=sharing'],
- ['print',39,'Surlex Dropcard','Detail card','https://drive.google.com/file/d/12PinNEjCDsWHEuhPElBdEl6z-R8Ke6WT/view?usp=sharing'],
- ['print',40,'Spektrum Women Dropcard','STADA · AR & EN','https://drive.google.com/file/d/1JeUGb6OLERk7kCcX3TYkeeoWCQ-6uHnf/view?usp=sharing'],
- ['print',42,'HS Brochure','Aesthetic product brochure','https://drive.google.com/file/d/1DrKcuph8iK9xGIDY2TSqIKmuhmHiJvVI/view?usp=sharing'],
- ['print',43,'The Royal Collagen Boost','Aesthetics dropcard','https://drive.google.com/file/d/1G3ZHyTUTj4nQoLz2EeIGapqmUUeoNvml/view?usp=sharing'],
- ['print',44,'Sugmadon Dropcard','Detail card','https://drive.google.com/file/d/12qks1zoVr2YPi92oxCKQ9tYfTQ3iWGKW/view?usp=sharing'],
- ['print',45,'Tofanta Dropcard','Detail card','https://drive.google.com/file/d/1_dgHMz7HnJ0edzxlPHRe8udcCSSkFxxX/view?usp=sharing'],
- ['print',46,'Cresemba Flyer','Antifungal · medical flyer','https://drive.google.com/file/d/1Fp4CLWcGCpwFqvCCO5XrGHkXZ3LueLR6/view?usp=sharing'],
- ['print',47,'Menorrhagia Flyer','Women’s health flyer','https://drive.google.com/file/d/1-0AsvyAF68mDA1XwX_aykPrtaA_xPcoX/view?usp=sharing'],
+ ['deck','n_plerus_kit','Plerus vs Plerus Plus Slide Kit','MedX · pelargonium · head-to-head','','',{pdf:'docs/plerus_kit.pdf',key:'plerus_kit'}],
+ ['deck','n_monzeva_kit','Monzeva Slide Kit','SPC · empagliflozin · clickable menu','','',{pdf:'docs/monzeva_kit.pdf',key:'monzeva_kit'}],
+ ['deck','n_sun','Isotretinoin Consensus Statements','SUN Pharma · via Anchor','','',{pdf:'docs/sun.pdf',key:'sun'}],
+ ['deck','n_nadx','NAD+X in Aesthetic Gynaecology','MedX · animated lecture deck','','',{pdf:'docs/nadx.pdf',key:'nadx'}],
+ ['deck','n_kenzal','Kenzal Influencer Bundles','Kenzal · via MedX · Arabic','','',{pdf:'docs/kenzal.pdf',key:'kenzal'}],
+ ['deck','n_medx_report','Snapchat Growth Plan','Promanova · via MedX · Arabic','','',{pdf:'docs/medx_report.pdf',key:'medx_report'}],
+ ['scorm','n_pantogar','Pantogar CME Lecture Series','Hikma · Merz · 8 interactive lectures','','8 lectures',{htmls:['https://phkero.github.io/courses/pantogar-1/story.html','https://phkero.github.io/courses/pantogar-2/story.html','https://phkero.github.io/courses/pantogar-3/story.html','https://phkero.github.io/courses/pantogar-4/story.html','https://phkero.github.io/courses/pantogar-5/story.html','https://phkero.github.io/courses/pantogar-6/story.html','https://phkero.github.io/courses/pantogar-7/story.html','https://phkero.github.io/courses/pantogar-8/story.html'],label:'Lecture'}],
+ ['scorm','n_htn','Hypertension Modules 3 & 4','AstraZeneca · via Dr. Noura','','2 modules',{htmls:['https://phkero.github.io/courses/htn-3/story.html','https://phkero.github.io/courses/htn-4/story.html'],label:'Module',first:3}],
+ ['scorm','n_triplex','Triplex B™','Jamjoom Pharma · interactive course','','',{html:'scorm/triplex/story.html'}],
+ ['edet','n_ozempic','Ozempic E-detailer','Novo Nordisk · via Dr. Noura · interactive','','',{pdf:'docs/ozempic.pdf',key:'ozempic'}],
+ ['edet','n_evatoc','Evatoc E-detailer','Everolimus · via Marvel · interactive','','',{pdf:'docs/evatoc.pdf',key:'evatoc'}],
+ ['edet','n_abroten','Abroten E-detailer','PPI · via MedX · interactive','','',{pdf:'docs/abroten.pdf',key:'abroten'}],
+ ['edet','n_hyfresh','Hyfresh E-detailer','Jamjoom Pharma · via Marvel · interactive','','',{pdf:'docs/hyfresh.pdf',key:'hyfresh'}],
+ ['edet','n_copudix','Copudix E-detailer','Hikma · via Anchor · interactive','','',{pdf:'docs/copudix.pdf',key:'copudix'}],
+ ['edet','n_monzeva','Monzeva E-detailer','SPC · via MedX · interactive','','',{pdf:'docs/monzeva.pdf',key:'monzeva'}],
+ ['edet','n_dara','Darzalex SC E-detailer','Johnson & Johnson · via Dr. Noura · interactive','','',{pdf:'docs/dara.pdf',key:'dara'}],
+ ['motion','n_anchor_promo','Anchor Promo Video','Anchor Global Medical Affairs','',''],
+ ['social','n_hikma_std','Consensus Save the Date · WhatsApp Message','Hikma · social media message sent to doctors on WhatsApp','',''],
+ ['email','n_em_fastum','Fastum Emailers','Menarini · via Marvel · 2 emailers × 2 designs','',''],
+ ['email','n_em_bergo','Bergo Emailer','Joriver · via Marvel','',''],
+ ['email','n_em_roxonin','Roxonin Teaser Emailer','SAJA · via Marvel','',''],
+ ['print','n_abroten_dropcard','Abroten Drop Card','PPI · via MedX','','',{pdf:'docs/abroten_dropcard.pdf',key:'abroten_dropcard'}],
+ ['print','n_nxplus','Celltermi NX Plus Brochure','Aesthetic Pioneers','','',{pdf:'docs/nxplus.pdf',key:'nxplus'}],
+ ['print','n_dentx','DentX Booklet','DentX · via MedX','','',{pdf:'docs/dentx.pdf',key:'dentx'}],
+ ['print','n_invite','Cairo Derma 2026 Invitation','Aesthetics conference · via Marvel','','',{pdf:'docs/invite.pdf',key:'invite'}],
+ ['print','n_dentx_inv','DentX Invitation','DentX · via MedX','','',{pdf:'docs/dentx_inv.pdf',key:'dentx_inv'}],
+ ['print','n_tofanta_flyer','Tofanta Flyer','PPI · via MedX','','',{pdf:'docs/tofanta_flyer.pdf',key:'tofanta_flyer'}],
+ ['print','n_sugmadon_flyer','Sugmadon Flyer','PPI · via MedX','','',{pdf:'docs/sugmadon_flyer.pdf',key:'sugmadon_flyer'}],
+ ['print','n_sugmadon_rollup','Sugmadon Roll-up','PPI · via MedX','','',{pdf:'docs/sugmadon.pdf',key:'sugmadon'}],
+ ['print','n_monzeva_banner','Monzeva Banner','SPC · via MedX','','',{pdf:'docs/monzeva_banner.pdf',key:'monzeva_banner'}],
+ ['print','n_celevia','Celevia Brochure','MedX · aesthetics','','',{pdf:'docs/celevia.pdf',key:'celevia'}],
+ ['print','n_macro_rollup','Macro Roll-up','Macro · via Anchor','','',{pdf:'docs/macro_rollup.pdf',key:'macro_rollup'}],
+ ['deck',9,'PMO Operating Guide (Arabic)','Saudi government entity · via Experts Unit','','',{pdf:'docs/d9.pdf',key:'d9'}],
+ ['deck',10,'Experts Unit Company Profile','Consulting company · Arabic & English','','',{pdf:'docs/d10.pdf',key:'d10'}],
+ ['deck',14,'Tabuk Pharmaceuticals Proposal','Business proposal deck · KSA','','',{pdf:'docs/d14.pdf',key:'d14'}],
+ ['deck',11,'Nevilob (Valsartan) Slide Kit','Cardiology medical slide kit','','',{pdf:'docs/d11.pdf',key:'d11'}],
+ ['deck',12,'Pomalidomide','Oncology medical presentation','','',{pdf:'docs/d12.pdf',key:'d12'}],
+ ['deck',13,'Medico-Legal Services Proposal','Healthcare proposal deck · KSA','','',{pdf:'docs/d13.pdf',key:'d13'}],
+ ['deck',15,'Executive Deck','Consulting-style concept deck','','Concept',{pdf:'docs/d15.pdf',key:'d15'}],
+ ['scorm',17,'Diamon™','Jamjoom Pharma · SCORM course','','',{html:'https://scorm.marvelwall.com/Jamjoom/diamon/Diamon%e2%84%a2/',full:1}],
+ ['scorm',18,'Interventional Pain Management','Tebzone · CME module','','',{html:'https://scorm.marvelwall.com/tebzone/pain_management/module5_interventional_pain_management_techniques/',full:1}],
+ ['scorm',19,'Hepavir','SPIMACO · eLearning module','','',{html:'https://scorm.marvelwall.com/spimaco/hepavir/sample/1/',full:1}],
+ ['scorm',20,'Prima D3™','Jamjoom Pharma · Vitamin D module','','',{html:'https://scorm.marvelwall.com/Jamjoom/pain_management/module3_vitamin_d_deficiency/',full:1}],
+ ['scorm',21,'Diabetes Mellitus','Jamjoom Pharma · eLearning module','','',{html:'https://scorm.marvelwall.com/Jamjoom/dapazin/module1_diabetes/',full:1}],
+ ['edet',23,'Theraset E-detailer','Aesthetic Pioneers · interactive','','',{pdf:'docs/theraset.pdf',key:'theraset'}],
+ ['edet',24,'Sugmadon E-detailer','Interactive detail aid','','',{pdf:'docs/sugmadon_da.pdf',key:'sugmadon_da'}],
+ ['edet',25,'Tofanta E-detailer','Interactive detail aid','','',{pdf:'docs/tofanta.pdf',key:'tofanta'}],
+ ['motion',27,'Ezipan Concept Animation','Tabuk Pharmaceuticals','','',{video:'vid/ai_ezipan.mp4'}],
+ ['motion',28,'Artiz Concept Animation','Tabuk Pharmaceuticals','','',{video:'vid/ai_artiz.mp4'}],
+ ['motion',29,'Prof Cold & Flu Animation','Tabuk Pharmaceuticals','','',{video:'vid/ai_profcold.mp4'}],
+ ['motion',30,'Spektrum Women','STADA · product video','','',{video:'vid/ai_spektrum.mp4'}],
+ ['motion',31,'Sehetakbekhair Reels','Jamjoom Pharma · social video','','',{videos:['vid/sehetak_1.mp4','vid/sehetak_2.mp4','vid/sehetak_3.mp4']}],
+ ['motion',32,'Omega AIT Reels','AIT · social video','','',{videos:['vid/ai_omega_1.mp4','vid/ai_omega_2.mp4','vid/ai_omega_3.mp4','vid/ai_omega_5.mp4','vid/ai_omega_6.mp4','vid/ai_omega_7.mp4'],ig:['omega3_ait',['DL4yPm2qJGr','DOGA9DeCii9','DO_JAbrCoZp','DP0z-E2jNHR','DPi2JoWjLZC','DPoYmPjDKlD']]}],
+ ['motion',33,'Roxonin Reels','SAJA · campaign video','','',{videos:['vid/ai_roxonin_1.mp4','vid/ai_roxonin_2.mp4','vid/ai_roxonin_3.mp4']}],
+ ['social',35,'Sehetakbekhair Campaign','Health-awareness social campaign','',''],
+ ['print',37,'Pixar Dropcard','SPC · apixaban','',''],
+ ['print',41,'Xadago Dropcard','Zambon · Parkinson’s','',''],
+ ['print',38,'Ketolac Dropcard','Pharco · dental pain','',''],
+ ['print',39,'Surlex Dropcard','Detail card','',''],
+ ['print',40,'Spektrum Women Dropcard','STADA · AR & EN','',''],
+ ['print',42,'HS Brochure','Aesthetic product brochure','',''],
+ ['print',43,'The Royal Collagen Boost','Aesthetics dropcard','',''],
+ ['print',44,'Sugmadon Dropcard','Detail card','',''],
+ ['print',45,'Tofanta Dropcard','Detail card','',''],
+ ['print',46,'Cresemba Flyer','Antifungal · medical flyer','',''],
+ ['print',47,'Menorrhagia Flyer','Women’s health flyer','',''],
 ];
-const PICS={"9": ["p/9_0.webp", "p/9_1.webp", "p/9_2.webp", "p/9_3.webp", "p/9_4.webp", "p/9_5.webp", "p/9_6.webp", "p/9_7.webp", "p/9_8.webp"], "10": ["p/10_0.webp", "p/10_1.webp", "p/10_2.webp", "p/10_3.webp", "p/10_4.webp", "p/10_5.webp", "p/10_6.webp", "p/10_7.webp", "p/10_8.webp"], "11": ["p/11_0.webp", "p/11_1.webp", "p/11_2.webp", "p/11_3.webp", "p/11_4.webp", "p/11_5.webp", "p/11_6.webp", "p/11_7.webp", "p/11_8.webp"], "12": ["p/12_0.webp", "p/12_1.webp", "p/12_2.webp", "p/12_3.webp", "p/12_4.webp", "p/12_5.webp", "p/12_6.webp", "p/12_7.webp", "p/12_8.webp"], "13": ["p/13_0.webp", "p/13_1.webp", "p/13_2.webp", "p/13_3.webp", "p/13_4.webp", "p/13_5.webp", "p/13_6.webp", "p/13_7.webp", "p/13_8.webp"], "14": ["p/14_0.webp", "p/14_1.webp", "p/14_2.webp", "p/14_3.webp", "p/14_4.webp", "p/14_5.webp", "p/14_6.webp", "p/14_7.webp", "p/14_8.webp"], "15": ["p/15_0.webp", "p/15_1.webp", "p/15_2.webp", "p/15_3.webp", "p/15_4.webp", "p/15_5.webp", "p/15_6.webp", "p/15_7.webp", "p/15_8.webp"], "17": ["p/17_0.webp", "p/17_1.webp", "p/17_2.webp", "p/17_3.webp", "p/17_4.webp", "p/17_5.webp", "p/17_6.webp", "p/17_7.webp", "p/17_8.webp"], "18": ["p/18_0.webp", "p/18_1.webp", "p/18_2.webp", "p/18_3.webp", "p/18_4.webp", "p/18_5.webp", "p/18_6.webp", "p/18_7.webp", "p/18_8.webp"], "19": ["p/19_0.webp", "p/19_1.webp", "p/19_2.webp", "p/19_3.webp", "p/19_4.webp", "p/19_5.webp", "p/19_6.webp", "p/19_7.webp", "p/19_8.webp"], "20": ["p/20_0.webp", "p/20_1.webp", "p/20_2.webp", "p/20_3.webp", "p/20_4.webp", "p/20_5.webp", "p/20_6.webp", "p/20_7.webp", "p/20_8.webp"], "21": ["p/21_0.webp", "p/21_1.webp", "p/21_2.webp", "p/21_3.webp", "p/21_4.webp", "p/21_5.webp", "p/21_6.webp", "p/21_7.webp", "p/21_8.webp"], "23": ["p/23_0.webp", "p/23_1.webp", "p/23_2.webp", "p/23_3.webp", "p/23_4.webp", "p/23_5.webp", "p/23_6.webp", "p/23_7.webp", "p/23_8.webp"], "24": ["p/24_0.webp", "p/24_1.webp", "p/24_2.webp", "p/24_3.webp", "p/24_4.webp", "p/24_5.webp", "p/24_6.webp", "p/24_7.webp", "p/24_8.webp"], "25": ["p/25_0.webp", "p/25_1.webp", "p/25_2.webp", "p/25_3.webp", "p/25_4.webp", "p/25_5.webp", "p/25_6.webp", "p/25_7.webp", "p/25_8.webp"], "27": ["p/27_0.webp"], "28": ["p/28_0.webp"], "29": ["p/29_0.webp"], "30": ["p/30_0.webp"], "31": ["p/31_0.webp", "p/31_1.webp", "p/31_2.webp"], "32": ["p/32_0.webp", "p/32_1.webp", "p/32_2.webp"], "33": ["p/33_0.webp", "p/33_1.webp", "p/33_2.webp"], "35": ["w35.webp"], "37": ["p/37_0.webp", "p/37_1.webp", "p/37_2.webp"], "38": ["p/38_0.webp", "p/38_1.webp"], "39": ["p/39_0.webp", "p/39_1.webp", "p/39_2.webp"], "40": ["p/40_0.webp", "p/40_1.webp"], "41": ["p/41_0.webp", "p/41_1.webp", "p/41_2.webp"], "42": ["p/42_0.webp", "p/42_1.webp", "p/42_2.webp", "p/42_3.webp", "p/42_4.webp", "p/42_5.webp"], "43": ["p/43_cover.webp", "p/43_0.webp", "p/43_1.webp", "p/43_2.webp", "p/43_3.webp"], "44": ["p/44_0.webp", "p/44_1.webp"], "45": ["p/45_0.webp", "p/45_1.webp"], "46": ["p/46_cover.webp", "p/46_0.webp", "p/46_1.webp"], "47": ["p/47_cover.webp", "p/47_0.webp", "p/47_1.webp"]};
+const PICS=Object.assign({},{"n_plerus_kit": ["p/n_plerus_kit.webp"], "n_monzeva_kit": ["ai/monzeva_kit_1.webp"], "n_sun": ["ai/sun_1.webp"], "n_nadx": ["p/n_nadx.webp"], "n_kenzal": ["ai/kenzal_1.webp"], "n_medx_report": ["ai/medx_report_1.webp"], "n_pantogar": ["p/n_pantogar_scorm.webp"], "n_htn": ["p/n_htn.webp"], "n_triplex": ["ai/triplex_1.webp"], "n_ozempic": ["ai/ozempic_1.webp"], "n_evatoc": ["ai/evatoc_cover.webp"], "n_abroten": ["ai/abroten_1.webp"], "n_hyfresh": ["p/n_hyfresh.webp"], "n_copudix": ["ai/copudix_1.webp"], "n_monzeva": ["ai/monzeva_1.webp"], "n_dara": ["p/n_dara.webp"], "n_anchor_promo": ["p/n_anchor_promo.webp"], "n_hikma_std": ["ai/hikma_std_1.webp"], "n_em_fastum": ["p/n_em_fastum_1.webp", "p/n_em_fastum_2.webp", "p/n_em_fastum_3.webp", "p/n_em_fastum_4.webp"], "n_em_bergo": ["p/n_em_bergo_1.webp"], "n_em_roxonin": ["p/n_em_roxonin_1.webp"], "n_abroten_dropcard": ["ai/abroten_dropcard_1.webp"], "n_nxplus": ["ai/nxplus_1.webp"], "n_dentx": ["ai/dentx_1.webp"], "n_royal_flyer": ["p/n_royal_flyer.webp"], "n_invite": ["ai/invite_1.webp"], "n_dentx_inv": ["p/n_dentx_inv.webp"], "n_tofanta_flyer": ["ai/tofanta_flyer_1.webp"], "n_sugmadon_flyer": ["p/n_sugmadon_flyer.webp"], "n_sugmadon_rollup": ["ai/sugmadon_1.webp"], "n_monzeva_banner": ["p/n_monzeva_banner.webp"], "n_celevia": ["p/n_celevia.webp"], "n_macro_rollup": ["p/n_macro_rollup.webp"]},{"9": ["p/9_0.webp", "p/9_1.webp", "p/9_2.webp", "p/9_3.webp", "p/9_4.webp", "p/9_5.webp", "p/9_6.webp", "p/9_7.webp", "p/9_8.webp"], "10": ["p/10_0.webp", "p/10_1.webp", "p/10_2.webp", "p/10_3.webp", "p/10_4.webp", "p/10_5.webp", "p/10_6.webp", "p/10_7.webp", "p/10_8.webp"], "11": ["p/11_0.webp", "p/11_1.webp", "p/11_2.webp", "p/11_3.webp", "p/11_4.webp", "p/11_5.webp", "p/11_6.webp", "p/11_7.webp", "p/11_8.webp"], "12": ["p/12_0.webp", "p/12_1.webp", "p/12_2.webp", "p/12_3.webp", "p/12_4.webp", "p/12_5.webp", "p/12_6.webp", "p/12_7.webp", "p/12_8.webp"], "13": ["p/13_0.webp", "p/13_1.webp", "p/13_2.webp", "p/13_3.webp", "p/13_4.webp", "p/13_5.webp", "p/13_6.webp", "p/13_7.webp", "p/13_8.webp"], "14": ["p/14_0.webp", "p/14_1.webp", "p/14_2.webp", "p/14_3.webp", "p/14_4.webp", "p/14_5.webp", "p/14_6.webp", "p/14_7.webp", "p/14_8.webp"], "15": ["p/15_0.webp", "p/15_1.webp", "p/15_2.webp", "p/15_3.webp", "p/15_4.webp", "p/15_5.webp", "p/15_6.webp", "p/15_7.webp", "p/15_8.webp"], "17": ["p/17_0.webp", "p/17_1.webp", "p/17_2.webp", "p/17_3.webp", "p/17_4.webp", "p/17_5.webp", "p/17_6.webp", "p/17_7.webp", "p/17_8.webp"], "18": ["p/18_0.webp", "p/18_1.webp", "p/18_2.webp", "p/18_3.webp", "p/18_4.webp", "p/18_5.webp", "p/18_6.webp", "p/18_7.webp", "p/18_8.webp"], "19": ["p/19_0.webp", "p/19_1.webp", "p/19_2.webp", "p/19_3.webp", "p/19_4.webp", "p/19_5.webp", "p/19_6.webp", "p/19_7.webp", "p/19_8.webp"], "20": ["p/20_0.webp", "p/20_1.webp", "p/20_2.webp", "p/20_3.webp", "p/20_4.webp", "p/20_5.webp", "p/20_6.webp", "p/20_7.webp", "p/20_8.webp"], "21": ["p/21_0.webp", "p/21_1.webp", "p/21_2.webp", "p/21_3.webp", "p/21_4.webp", "p/21_5.webp", "p/21_6.webp", "p/21_7.webp", "p/21_8.webp"], "23": ["p/23_0.webp", "p/23_1.webp", "p/23_2.webp", "p/23_3.webp", "p/23_4.webp", "p/23_5.webp", "p/23_6.webp", "p/23_7.webp", "p/23_8.webp"], "24": ["p/24_0.webp", "p/24_1.webp", "p/24_2.webp", "p/24_3.webp", "p/24_4.webp", "p/24_5.webp", "p/24_6.webp", "p/24_7.webp", "p/24_8.webp"], "25": ["p/25_0.webp", "p/25_1.webp", "p/25_2.webp", "p/25_3.webp", "p/25_4.webp", "p/25_5.webp", "p/25_6.webp", "p/25_7.webp", "p/25_8.webp"], "27": ["p/27_0.webp"], "28": ["p/28_0.webp"], "29": ["p/29_0.webp"], "30": ["p/30_0.webp"], "31": ["p/31_0.webp", "p/31_1.webp", "p/31_2.webp"], "32": ["p/32_0.webp", "p/32_1.webp", "p/32_2.webp"], "33": ["p/33_0.webp", "p/33_1.webp", "p/33_2.webp"], "35": ["w35.webp"], "37": ["p/37_0.webp", "p/37_1.webp", "p/37_2.webp"], "38": ["p/38_0.webp", "p/38_1.webp"], "39": ["p/39_0.webp", "p/39_1.webp", "p/39_2.webp"], "40": ["p/40_0.webp", "p/40_1.webp"], "41": ["p/41_0.webp", "p/41_1.webp", "p/41_2.webp"], "42": ["p/42_0.webp", "p/42_1.webp", "p/42_2.webp", "p/42_3.webp", "p/42_4.webp", "p/42_5.webp"], "43": ["p/43_cover.webp", "p/43_0.webp", "p/43_1.webp", "p/43_2.webp", "p/43_3.webp"], "44": ["p/44_0.webp", "p/44_1.webp"], "45": ["p/45_0.webp", "p/45_1.webp"], "46": ["p/46_cover.webp", "p/46_0.webp", "p/46_1.webp"], "47": ["p/47_cover.webp", "p/47_0.webp", "p/47_1.webp"]});
 const $=s=>document.querySelector(s), grid=$('#grid'), tabs=$('#tabs');
 let cur='all';
-const VIDS={27:'vid/27sq.mp4',28:'vid/28sq.mp4',29:'vid/29sq.mp4',30:'vid/30.mp4',31:'vid/31.mp4',33:'vid/33.mp4'};
+const VIDS={n_anchor_promo:'vid/n_anchor_promo.mp4',27:'vid/27sq.mp4',28:'vid/28sq.mp4',29:'vid/29sq.mp4',30:'vid/30.mp4',31:'vid/31.mp4',33:'vid/33.mp4'};
 const ICON_PG='<svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5z"/></svg>';
-function cardHTML(w,i){const p=PICS[w[1]],two=p.length>1&&!VIDS[w[1]];
+const COVER={"n_em_fastum": "p/n_em_fastum_cover.webp", "n_em_bergo": "p/n_em_bergo_cover.webp", "n_em_roxonin": "p/n_em_roxonin_cover.webp"};const FEAT={"deck": [12, 9, 10], "scorm": [20, 17, 18], "edet": [24], "motion": [28, 27, 33], "social": [35], "print": [37, 42, 44]};
+function cardHTML(w,i){const p=COVER[w[1]]?[COVER[w[1]]]:PICS[w[1]],two=p.length>1&&!VIDS[w[1]];
   return `<button class="card rv${VIDS[w[1]]?' hasv':''}" data-i="${W.indexOf(w)}" style="transition-delay:${Math.min(i,6)*60}ms">
     <span class="cv"><span class="bgb" style="background-image:url(img/${p[0]})"></span>
       <img class="${two||VIDS[w[1]]?'main':'only'}" src="img/${p[0]}" alt="${w[2]}" loading="lazy">${VIDS[w[1]]?`<video class="hv" data-src="${VIDS[w[1]]}" muted loop playsinline preload="none"></video><span class="vtag"><i></i>Video</span>`:(two?`<img class="alt" src="img/${p[1]}" alt="" loading="lazy">`:'')}
@@ -590,14 +625,15 @@ function cardHTML(w,i){const p=PICS[w[1]],two=p.length>1&&!VIDS[w[1]];
 function render(){
   if(cur==='all'){
     grid.className='shelves';
-    grid.innerHTML=Object.entries(CATS).map(([k,v])=>{const list=W.filter(w=>w[0]===k);
+    grid.innerHTML=Object.entries(CATS).map(([k,v])=>{const f=(FEAT[k]||[]).map(id=>W.find(w=>w[1]===id)).filter(Boolean),list=f.concat(W.filter(w=>w[0]===k&&!f.includes(w)));
       return `<div class="shelf"><div class="shelf-h"><h3><span class="apps">${CATAPPS[k].map(badge).join('')}</span>${v}</h3>
         <span class="arrows"><button data-d="-1" aria-label="Scroll left">‹</button><button data-d="1" aria-label="Scroll right">›</button>
         <a href="#work" class="more" data-k="${k}">Show all (${list.length})</a></span></div>
         <div class="row">${list.map(cardHTML).join('')}</div></div>`}).join('');
   } else {
     grid.className='grid';
-    grid.innerHTML=W.filter(w=>w[0]===cur).map(cardHTML).join('');
+    const fi=(FEAT[cur]||[]).map(id=>W.find(w=>w[1]===id)).filter(Boolean),rest=W.filter(w=>w[0]===cur&&!fi.includes(w));
+    grid.className='grid-wrap';grid.innerHTML=(fi.length?`<h4 class="fh"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="m12 2 3 7 7 .6-5.3 4.7L18.3 22 12 18 5.7 22l1.6-7.7L2 9.6 9 9z"/></svg>Featured</h4><div class="grid feat">${fi.map(cardHTML).join('')}</div><h4 class="fh">All ${CATS[cur].toLowerCase()}</h4>`:'')+`<div class="grid">${rest.map(cardHTML).join('')}</div>`;
   }
   $('#count').textContent=(cur==='all'?W.length:W.filter(w=>w[0]===cur).length)+' projects';
   grid.querySelectorAll('.rv').forEach(e=>io.observe(e));
@@ -621,8 +657,8 @@ function show(i){gi=(i+G.length)%G.length;const im=$('#lbImg'),vv=$('#lbVid');co
   $('#gc').textContent=(gi+1)+' / '+G.length;$('#th').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===gi));
   const one=G.length<2;['#gp','#gn','#gc'].forEach(q=>$(q).style.display=one?'none':'');$('#th').style.display=one?'none':'';
   const b=$('#th').children[gi];if(b)b.scrollIntoView({block:'nearest',inline:'center'});}
-function openW(i){const w=W[i];G=(VIDS[w[1]]?[VIDS[w[1]]]:[]).concat(PICS[w[1]]);
-  $('#lbImg').alt=w[2];$('#lbT').textContent=w[2];$('#lbS').textContent=w[3];$('#lbA').href=w[4];$('#lbA').style.display='';$('#lbHow').classList.remove('on');$('#lbHow').innerHTML='';
+function openW(i){const w=W[i];if(w[6])return openView(w);G=(VIDS[w[1]]?[VIDS[w[1]]]:[]).concat(PICS[w[1]]);
+  $('#lbImg').alt=w[2];$('#lbT').textContent=w[2];$('#lbS').textContent=w[3];$('#lbA').href=w[4];$('#lbA').style.display=w[4]?'':'none';$('#lbHow').classList.remove('on');$('#lbHow').innerHTML='';
   $('#th').innerHTML=G.map((g,k)=>g.startsWith('vid/')?`<button aria-label="Video"><img src="img/${PICS[w[1]][0]}" alt="" loading="lazy"></button>`:`<button aria-label="Image ${k+1}"><img src="img/${g}" alt="" loading="lazy"></button>`).join('');
   lb.classList.add('open');show(0);$('#lbx').focus();$('#npT').textContent=w[2];document.querySelector('.np .art img').src='img/'+PICS[w[1]][0];}
 grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openW(+c.dataset.i)});
@@ -675,7 +711,7 @@ const AIW=[
 ];
 const AICL={evatoc:'saja',abroten:'ppi',abroten_dropcard:'ppi',ozempic:'novo',invite:'ecms',fastum:'menarini',copudix:'hikma',plerus:'ppi',dentx:'dentx',sugmadon:'ppi',medx_report:'promanova',hikma_std:'hikma',pantogar:'merz',triplex:'jamjoom',monzeva:'spc',monzeva_kit:'spc',sun:'sun',adboard:'loreal',nxplus:'ap',hs:'ap',tofanta:'ppi',tofanta_flyer:'ppi',kenzal:'kenzal',ezipan:'tabuk',artiz:'tabuk',profcold:'tabuk',spektrum:'stada',roxonin:'saja',omega:'ait'};
 const CLIENTS={ppi:['PPI',['ppi']],hikma:['Hikma',['hikma']],jamjoom:['Jamjoom Pharma',['jamjoom']],saja:['SAJA',['saja']],novo:['Novo Nordisk',['novo']],menarini:['Menarini',['menarini']],merz:['Merz · Marcyrl',['merz','marcyrl']],promanova:['Promanova',['medx']],dentx:['DentX',['dentx']],ecms:['Egyptian Center for Medical Sciences',['ecms','fda']],tabuk:['Tabuk Pharmaceuticals',['tabuk']],spc:['SPC',null],sun:['SUN Pharma',['sun']],loreal:["L'Oréal",['loreal']],ap:['Aesthetic Pioneers',['ap']],stada:['STADA',['stada']],ait:['AIT',['ait']],kenzal:['Kenzal',null]};
-const AIV='?v=13';const aiCover=a=>(a[8]||`ai/${a[0]}_1.webp`)+AIV;
+const AIV='?v=16';const aiCover=a=>(a[8]||`ai/${a[0]}_1.webp`)+AIV;
 const flow=$('#flow');
 flow.insertAdjacentHTML('beforeend',STEPS.map((s,k)=>`<div class="step"><i>${k+1}</i><span><b>${s[0]}</b><small>${s[1]}</small><em>${s[2]}</em></span></div>`).join(''));
 const aigrid=$('#aigrid');
@@ -728,15 +764,22 @@ async function openAI(i){const a=AIW[i];
    <div><h5>How AI was used</h5><ol>${a[6].map(s=>`<li>${s}</li>`).join('')}</ol></div>
    <div class="tools">${a[5].map(t=>`<span class="ai">${t}</span>`).join('')}</div>${a[9]?`<p class="note">${a[9]}</p>`:''}`;
   av.classList.add('open');document.body.style.overflow='hidden';$('#avx').focus();$('#npT').textContent=a[2];
+  return viewIn(a[7],a[0],a[2])}
+async function viewIn(v,key,title){
   V={doc:null,n:0,i:0,imgs:null,vids:null,seq:null,tok:V.tok+1};$('#avCtl').style.display='';
-  if(a[7].video){pane.className='pane';$('#avCtl').style.display='none';pane.innerHTML=`<video src="${a[7].video}" controls autoplay playsinline style="max-height:${pane.clientHeight-28}px"></video>`;return}
-  if(a[7].html){$('#avCtl').style.display='none';const W=pane.clientWidth-28,H=pane.clientHeight-28,w=Math.min(W,H*16/9);pane.className='pane';pane.innerHTML=`<iframe src="${a[7].html}" title="${a[2]}" allow="autoplay; fullscreen" style="width:${w}px;height:${w*9/16}px;border:0;border-radius:6px;background:#000"></iframe>`;return}
-  if(a[7].embeds){V.vids=a[7].embeds;V.n=V.vids.length;V.i=0;$('#avCtl').style.display='';const play=()=>{setNum();const id=V.vids[V.i],r=1.25,H=Math.min(pane.clientHeight-28,760)-46,w=Math.max(280,Math.min(pane.clientWidth-28,Math.round(H/1.25))),mh=Math.round(w*r);pane.className='pane';pane.innerHTML=`<div class="igf" style="width:${w}px"><div class="igh"><span class="iga"><img src="img/ai/logos/w_ait.png" alt=""></span><b>omega3_ait</b><a href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener">View on Instagram ↗</a></div><div class="igm"><div class="igc" style="height:${mh}px"><iframe src="https://www.instagram.com/reel/${id}/embed" title="${a[2]} reel ${V.i+1}" style="width:400px;height:${Math.round(400*r)+400}px;margin-top:${-54*w/400}px;transform:scale(${w/400});transform-origin:0 0" allowfullscreen scrolling="no"></iframe></div></div></div>`};V.play=play;play();return}
-  if(a[7].videos){V.vids=a[7].videos;V.n=V.vids.length;V.i=0;$('#avCtl').style.display='';const play=()=>{setNum();pane.className='pane';pane.innerHTML=a[7].ig?`<div class="igf"><div class="igh"><span class="iga"><img src="img/ai/logos/w_ait.png" alt=""></span><b>${a[7].ig[0]}</b><a href="https://www.instagram.com/reel/${a[7].ig[1][V.i]}/" target="_blank" rel="noopener">View on Instagram ↗</a></div><video src="${V.vids[V.i]}" controls autoplay playsinline style="display:block;width:${Math.min(pane.clientWidth-28,pane.clientHeight-75)}px" onloadedmetadata="fitV(this)"></video></div>`:`<video src="${V.vids[V.i]}" controls autoplay playsinline style="max-height:${pane.clientHeight-28}px"></video>`};V.play=play;play();return}
-  if(a[7].imgs){V.imgs=a[7].imgs;V.n=V.imgs.length;$('#avCtl').style.display=V.n>1?'':'none';renderPage();return}
+  if(v.video){pane.className='pane';$('#avCtl').style.display='none';pane.innerHTML=`<video src="${v.video}" controls autoplay playsinline style="max-height:${pane.clientHeight-28}px"></video>`;return}
+  if(v.htmls){V.vids=v.htmls;V.n=V.vids.length;V.i=0;$('#avCtl').style.display='';const play=()=>{$('#avNum').textContent=v.label+' '+(V.i+(v.first||1))+' · '+(V.i+1)+' / '+V.n;const W=pane.clientWidth-28,H=pane.clientHeight-28,w=Math.min(W,H*16/9);pane.className='pane';pane.innerHTML=`<iframe src="${V.vids[V.i]}" title="${title} ${V.i+1}" allow="autoplay; fullscreen" style="width:${w}px;height:${w*9/16}px;border:0;border-radius:6px;background:#000"></iframe>`};V.play=play;play();return}
+  if(v.html){$('#avCtl').style.display='none';const W=pane.clientWidth-28,H=pane.clientHeight-28,w=Math.min(W,H*16/9);pane.className='pane';pane.innerHTML=`<iframe src="${v.html}" title="${title}" allow="autoplay; fullscreen" style="width:${w}px;height:${w*9/16}px;border:0;border-radius:6px;background:#000"></iframe>`;return}
+  if(v.embeds){V.vids=v.embeds;V.n=V.vids.length;V.i=0;$('#avCtl').style.display='';const play=()=>{setNum();const id=V.vids[V.i],r=1.25,H=Math.min(pane.clientHeight-28,760)-46,w=Math.max(280,Math.min(pane.clientWidth-28,Math.round(H/1.25))),mh=Math.round(w*r);pane.className='pane';pane.innerHTML=`<div class="igf" style="width:${w}px"><div class="igh"><span class="iga"><img src="img/ai/logos/w_ait.png" alt=""></span><b>omega3_ait</b><a href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener">View on Instagram ↗</a></div><div class="igm"><div class="igc" style="height:${mh}px"><iframe src="https://www.instagram.com/reel/${id}/embed" title="${title} reel ${V.i+1}" style="width:400px;height:${Math.round(400*r)+400}px;margin-top:${-54*w/400}px;transform:scale(${w/400});transform-origin:0 0" allowfullscreen scrolling="no"></iframe></div></div></div>`};V.play=play;play();return}
+  if(v.videos){V.vids=v.videos;V.n=V.vids.length;V.i=0;$('#avCtl').style.display='';const play=()=>{setNum();pane.className='pane';pane.innerHTML=v.ig?`<div class="igf"><div class="igh"><span class="iga"><img src="img/ai/logos/w_ait.png" alt=""></span><b>${v.ig[0]}</b><a href="https://www.instagram.com/reel/${v.ig[1][V.i]}/" target="_blank" rel="noopener">View on Instagram ↗</a></div><video src="${V.vids[V.i]}" controls autoplay playsinline style="display:block;width:${Math.min(pane.clientWidth-28,pane.clientHeight-75)}px" onloadedmetadata="fitV(this)"></video></div>`:`<video src="${V.vids[V.i]}" controls autoplay playsinline style="max-height:${pane.clientHeight-28}px"></video>`};V.play=play;play();return}
+  if(v.imgs){V.imgs=v.imgs;V.n=V.imgs.length;$('#avCtl').style.display=V.n>1?'':'none';renderPage();return}
   pane.className='pane';pane.innerHTML='<p class="load">Loading the full file…</p>';$('#avNum').textContent='';
-  try{await loadPdfJs();const doc=await pdfjsLib.getDocument(a[7].pdf+AIV).promise;V.doc=doc;V.n=doc.numPages;V.seq=(typeof SEQ!=='undefined'&&SEQ[a[0]])||null;V.lock=(typeof LOCK!=='undefined'&&LOCK[a[0]])||null;renderPage()}
-  catch(e){pane.innerHTML=`<p class="load">The file could not load here. <a href="${a[7].pdf}" target="_blank" rel="noopener" style="color:var(--g)">Open it in a new tab</a>.</p>`}}
+  try{await loadPdfJs();const doc=await pdfjsLib.getDocument(v.pdf+AIV).promise;V.doc=doc;V.n=doc.numPages;V.seq=(typeof SEQ!=='undefined'&&SEQ[key])||null;V.lock=(typeof LOCK!=='undefined'&&LOCK[key])||null;renderPage()}
+  catch(e){pane.innerHTML=`<p class="load">The file could not load here. <a href="${v.pdf}" target="_blank" rel="noopener" style="color:var(--g)">Open it in a new tab</a>.</p>`}}
+function openView(w){const v=w[6];const ext=v.html||(v.htmls&&v.htmls[0]);
+  $('#avSide').innerHTML=`<span class="typ">${CATS[w[0]]}</span><h3>${w[2]}</h3><p class="cli">${w[3]}</p>`+(v.pdf?`<p class="note">Click the buttons inside the file: they work like the original. Later pages are marked confidential.</p>`:'')+(ext?`<p class="note">Interactive course: click, play and navigate as a learner would.${v.full?'':' The preview stops after the first 15 slides; the rest is the client’s confidential content.'}</p>`:'');
+  av.classList.add('open');document.body.style.overflow='hidden';$('#avx').focus();$('#npT').textContent=w[2];V={doc:null,n:0,i:0,imgs:null,vids:null,seq:null,tok:V.tok+1};$('#avCtl').style.display='';
+  viewIn(v,v.key,w[2])}
 function closeAI(){av.classList.remove('open');document.body.style.overflow='';V.tok++;pane.innerHTML=''}
 aigrid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openAI(+c.dataset.ai)});
 $('#avx').onclick=closeAI;av.addEventListener('click',e=>{if(e.target===av)closeAI()});
