@@ -236,10 +236,13 @@ a:hover .apps .app,.on .apps .app,.svc>div:hover .apps .app{background:var(--g);
 .step em{font-style:normal;display:inline-block;margin-top:7px;font-size:11px;font-weight:700;color:#d6d9db;background:var(--card2);padding:3px 9px;border-radius:999px}
 .ai-by{display:flex;flex-direction:column;gap:16px;margin-bottom:22px}
 .ai-stats{margin-top:0}
-.ctwrap{display:flex;align-items:center;gap:10px;min-width:0}
-.ctabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none;scroll-behavior:smooth;flex:1;min-width:0}
+.ctwrap{display:flex;align-items:center;gap:10px;min-width:0}@media(max-width:560px){.ctwrap{gap:6px}.ctwrap .ctarr{width:32px;height:32px}.ctwrap .ctabs{gap:8px}.ctwrap .ctab{width:calc(50% - 4px);height:88px;padding:12px 8px 8px}.ctwrap .ctab .lg img{max-height:28px}}
+.ctabs{display:flex;gap:10px;padding:4px 2px 6px;flex:1;min-width:0;overflow:hidden;justify-content:center}
+.ctabs .ctab[hidden]{display:none}
+.ctdots{display:flex;gap:6px;justify-content:center;margin-top:2px}
+.ctdots i{width:7px;height:7px;border-radius:50%;background:#333;transition:.2s}.ctdots i.on{background:var(--g);width:18px;border-radius:4px}
 .ctabs::-webkit-scrollbar{display:none}
-.ctarr{flex:none;width:38px;height:38px;border-radius:50%;background:#1f1f1f;font-size:20px;display:grid;place-items:center;transition:.2s}
+.ctarr{flex:none;width:40px;height:40px;border-radius:50%;background:#1f1f1f;display:flex;align-items:center;justify-content:center;padding:0;line-height:0;transition:.2s}
 .ctarr:hover{background:var(--g);color:#0b0b0b}
 .ctarr:disabled{opacity:.3;pointer-events:none}
 .ctab{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:136px;height:96px;border-radius:14px;background:#1c1c1c;border:1px solid transparent;position:relative;transition:background .2s,border-color .2s,transform .2s;padding:14px 12px 8px}
@@ -281,7 +284,11 @@ a:hover .apps .app,.on .apps .app,.svc>div:hover .apps .app{background:var(--g);
 .av .aside li{counter-increment:s;font-size:13px;color:#d1d5d8;line-height:1.5;display:flex;gap:10px}
 .av .aside li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--g);color:#0b0b0b;font-weight:800;font-size:12px;display:grid;place-items:center}
 .av .aside .note{font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
-.av .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.7);font-size:22px;z-index:3}
+.av .x{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:#2a2a2a;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 10px rgba(0,0,0,.6);font-size:24px;line-height:1;display:grid;place-items:center;padding:0;z-index:5;cursor:pointer;transition:.2s}.av .x:hover{background:var(--g);color:#0b0b0b;border-color:var(--g)}.igf{background:#000;border:1px solid #262626;border-radius:12px;overflow:hidden}.igh{display:flex;align-items:center;gap:10px;height:46px;padding:0 12px;color:#f5f5f5;font-size:13.5px}.igh .iga{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);font-weight:800;font-size:13px;overflow:hidden}.igh .iga img{width:78%;height:auto}.igh a{margin-left:auto;white-space:nowrap;color:#a8a8a8;font-size:12px;font-weight:600}.igh a:hover{color:#fff}.igm{display:flex;align-items:center;background:#000}.igc{width:100%;overflow:hidden}@media(max-width:900px){.igh{padding-right:64px}}.igc iframe{display:block;border:0;background:#000}
+.av .lockov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;pointer-events:none;line-height:1.3}
+.av .lockov svg{width:64px;height:64px;filter:drop-shadow(0 6px 18px rgba(0,200,83,.35))}
+.av .lockov b{font-size:26px;letter-spacing:3px;font-weight:800}
+.av .lockov span{font-size:14px;color:#d7dcdf}
 .av .load{color:var(--mut);font-size:13px}
 @media (max-width:980px){.ai-intro{grid-template-columns:1fr}.av{padding:0}.av .box{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;border-radius:0}.av .aside{max-height:36vh;padding:16px}}
 
@@ -470,8 +477,8 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
         <h4>My AI workflow</h4>
       </div>
     </div>
-    <div class="ai-by"><div class="stats ai-stats"><div class="stat"><b data-n="13">0</b><small>pieces made with AI so far</small></div><div class="stat"><b data-n="10">0</b><small>brands and clients</small></div></div>
-      <div class="ctwrap"><button class="ctarr" type="button" data-d="-1" aria-label="Scroll clients left">‹</button><div class="ctabs" id="ctabs" role="tablist" aria-label="Filter by client"></div><button class="ctarr" type="button" data-d="1" aria-label="Scroll clients right">›</button></div></div>
+    <div class="ai-by"><div class="stats ai-stats"><div class="stat"><b data-n="29">0</b><small>pieces made with AI so far</small></div><div class="stat"><b data-n="18">0</b><small>brands and clients</small></div></div>
+      <div class="ctwrap"><button class="ctarr" type="button" data-d="-1" aria-label="Previous clients"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ctabs" id="ctabs" role="tablist" aria-label="Filter by client"></div><button class="ctarr" type="button" data-d="1" aria-label="Next clients"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="ctdots" id="ctdots"></div></div>
     <div class="aigrid" id="aigrid"></div>
   </section>
 
@@ -524,7 +531,7 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
   </div>
 </div>
 
-<script src="docs/seq.js"></script>
+<script src="docs/seq.js?v=12"></script>
 <script>
 const APPS={pp:['P','#C43E1C','#fff','PowerPoint'],sl:['SL','#F25E22','#fff','Articulate Storyline'],ac:['Ac','#B30B00','#fff','Acrobat'],
   ae:['Ae','#00005B','#9999FF','After Effects'],pr:['Pr','#00005B','#9999FF','Premiere Pro'],ps:['Ps','#001E36','#31A8FF','Photoshop'],
@@ -637,7 +644,8 @@ const STEPS=[['Idea and visual','Concepts, key visuals, people and product scene
 // [0 id, 1 type, 2 title, 3 client, 4 steps used (1-3), 5 tools, 6 how AI was used, 7 view, 8 cover, 9 note, 10 hover video]
 const AIW=[
  ['evatoc','Interactive detail aid','Evatoc','Oncology · KSA',[1,2],['Claude','ChatGPT','Magnific'],['Generated the patient characters with AI and upscaled them with Magnific.','Claude structured the content and built the charts from the trial data.','I directed the design and reviewed every slide.'],{pdf:'docs/evatoc.pdf'},'ai/evatoc_cover.webp','The cover concept was provided; the detail aid itself is my design.'],
- ['abroten','Detail aid + drop card','Abroten','PPI · prostate cancer',[1],['ChatGPT','Magnific'],['Generated the product setting, background and hero scene with ChatGPT.','Upscaled the key visuals with Magnific for print.','Designed the full detail aid and the A5 drop card around the clinical content.'],{pdf:'docs/abroten.pdf'}],
+ ['abroten','Detail aid','Abroten','PPI · prostate cancer',[1],['ChatGPT','Magnific'],['Generated the product setting, background and hero scene with ChatGPT.','Upscaled the key visuals with Magnific for print.','Designed the full detail aid around the clinical content.'],{pdf:'docs/abroten.pdf'}],
+ ['abroten_dropcard','Drop card A5','Abroten drop card','PPI · prostate cancer',[1],['ChatGPT','Magnific'],['Generated the hero scene and product setting with ChatGPT.','Upscaled the key visual with Magnific for print.','Designed the two-sided A5 drop card for print.'],{pdf:'docs/abroten_dropcard.pdf'}],
  ['ozempic','Interactive detail aid','Ozempic','Multi-specialty DA · freelance',[1],['ChatGPT'],['Generated the patient and HCP characters with ChatGPT to match the brand’s warm look.','Designed the full interactive detail aid. Its buttons work here: click them to move between sections.','Labelled every AI image on the slides, as pharma review requires.'],{pdf:'docs/ozempic.pdf'}],
  ['invite','Conference invitation','Cairo Derma 2026','Egyptian Center for Medical Sciences · Family Doctors’ Association',[1,2,3],['Claude','ChatGPT'],['Generated the key visual and backgrounds with AI.','Claude built the invitation in HTML and laid out the speaker pages.','Exported as print-ready PDFs in English and Arabic.'],{pdf:'docs/invite.pdf'}],
  ['fastum','HTML emailers','Fastum','Menarini · two emailers, two directions',[1,2,3],['Claude','ChatGPT'],['Claude coded the emailers and built the charts from the data.','Generated the product visuals and backgrounds with AI.','Delivered two design directions for each emailer.'],{pdf:'docs/fastum.pdf'},'ai/fastum_cover.webp'],
@@ -648,11 +656,26 @@ const AIW=[
  ['medx_report','Snapchat growth plan','Yaqoot campaign','Promanova · via MedX · Arabic',[1,2],['Claude','ChatGPT'],['Generated the product hero visual with ChatGPT.','Claude structured the plan and built the charts and KPI layouts.','Delivered in Arabic for the client’s team.'],{pdf:'docs/medx_report.pdf'}],
  ['hikma_std','Save the date','Consensus event','Hikma · Alexandria',[1,3],['Claude','ChatGPT'],['Generated the key visual with AI.','Claude built the design in HTML and exported it for print and messaging.'],{imgs:['ai/hikma_std_1.webp']}],
  ['triplex','SCORM eLearning','Triplex B™','Jamjoom Pharma · interactive course',[2,3],['Claude'],['Claude built the course inside Articulate Storyline 360 through an MCP connection, from my storyboard and content.','Claude structured the science into sections and built the charts from the study data.','Plays here as published: the buttons, menu, animations and navigation all work.'],{html:'scorm/triplex/story.html'}],
+ ['monzeva','Detail aid','Monzeva','SPC · empagliflozin',[1,3],['ChatGPT','Magnific','Claude'],['Generated the key visual of the patient and the protective shield with ChatGPT, upscaled with Magnific.','Claude applied the medical review comments and edits under my direction.','I designed the detail aid and reviewed every slide.'],{pdf:'docs/monzeva.pdf'}],
+ ['monzeva_kit','Slide kit','Monzeva slide kit','SPC · empagliflozin',[1,2,3],['ChatGPT','Magnific','Claude'],['Generated the visuals with ChatGPT and upscaled them with Magnific.','Claude structured the trial data into charts and tables.','Claude built and finished the slides under my direction. Its buttons work here.'],{pdf:'docs/monzeva_kit.pdf'}],
+ ['sun','Consensus statements deck','Isotretinoin statements','SUN Pharma · via Anchor',[1,2,3],['Claude','ChatGPT'],['Generated the visuals with ChatGPT.','Claude structured the consensus statements into clear sections.','Claude built and finished the slides under my direction.'],{pdf:'docs/sun.pdf'}],
+ ['adboard','Advisory board deck','GLP-1 therapies and hair loss',"L'Oréal Dermatological Beauty · via Anchor",[1,2,3],['ChatGPT','Magnific','Claude'],['Generated the key visual with ChatGPT and upscaled it with Magnific.','Claude structured the advisory board questions and agenda.','Claude built and finished the Q&A slides under my direction.'],{pdf:'docs/adboard.pdf'}],
+ ['nxplus','Brochure','Celltermi NX Plus','Aesthetic Pioneers',[1],['ChatGPT','Magnific'],['Generated the model and product scenes with ChatGPT.','Upscaled the visuals with Magnific for print.','Designed the brochure around the science of the formula.'],{pdf:'docs/nxplus.pdf'}],
+ ['hs','Brochure','Celltermi HS','Aesthetic Pioneers · hair care',[1],['ChatGPT','Magnific'],['Generated the model and product scenes with ChatGPT.','Upscaled the visuals with Magnific for print.','Designed the brochure around the hair-loss science.'],{pdf:'docs/hs.pdf'}],
+ ['tofanta','Interactive detail aid','Tofanta','PPI · tofacitinib',[1],['ChatGPT','Magnific'],['Generated the patient key visual with ChatGPT and upscaled it with Magnific.','Designed the interactive detail aid. Its buttons work here.'],{pdf:'docs/tofanta.pdf'}],
+ ['tofanta_flyer','Flyer','Tofanta flyer','PPI · tofacitinib',[1],['ChatGPT','Magnific'],['Generated the key visual with ChatGPT and upscaled it with Magnific.','Designed the two-sided flyer.'],{pdf:'docs/tofanta_flyer.pdf'}],
+ ['kenzal','Marketing deck','Kenzal influencer bundles','Kenzal · via MedX · Arabic',[1,2,3],['Claude','ChatGPT'],['Generated the people and product visuals with ChatGPT.','Claude structured the bundles and pricing tables.','Claude built and finished the deck in Arabic under my direction.'],{pdf:'docs/kenzal.pdf'}],
+ ['ezipan','Concept animation','Ezipan','Tabuk Pharmaceuticals',[1],['Generative AI'],['Generated the concept scenes and the family shots with AI image and video tools.','Edited the AI footage into the final concept film.'],{video:'vid/ai_ezipan.mp4'},null,null,'vid/27sq.mp4'],
+ ['artiz','Concept animation','Artiz','Tabuk Pharmaceuticals',[1],['Generative AI'],['Generated the concept scenes with AI image and video tools.','Edited the AI footage into the final concept film.'],{video:'vid/ai_artiz.mp4'},null,null,'vid/28sq.mp4'],
+ ['profcold','Concept animation','Prof Cold & Flu','Tabuk Pharmaceuticals',[1],['Generative AI'],['Generated the concept scenes with AI image and video tools.','Edited the AI footage into the final concept film.'],{video:'vid/ai_profcold.mp4'},null,null,'vid/29sq.mp4'],
+ ['spektrum','Product video','Spektrum Women','STADA',[1],['Generative AI'],['Generated the scenes with AI image and video tools.','Edited them into the product film.'],{video:'vid/ai_spektrum.mp4'},null,null,'vid/30.mp4'],
+ ['roxonin','Ramadan reels','Roxonin','SAJA · Ramadan campaign',[1],['Magnific','Veo 3'],['Generated the stills with Magnific and animated them into video with Veo 3.','Edited three Ramadan reels for social media.'],{videos:['vid/ai_roxonin_1.mp4','vid/ai_roxonin_2.mp4','vid/ai_roxonin_3.mp4']},null,null,'vid/ai_roxonin_1.mp4'],
+ ['omega','Social reels','Omega','AIT',[1],['Generative AI'],['Generated the scenes and characters with AI.','Edited them into a series of reels for social media.'],{videos:[1,2,3,5,6,7].map(n=>`vid/ai_omega_${n}.mp4`),ig:['omega3_ait',['DL4yPm2qJGr','DOGA9DeCii9','DO_JAbrCoZp','DP0z-E2jNHR','DPi2JoWjLZC','DPoYmPjDKlD']]},'p/32_1.webp','Plays the reels as published on @omega3_ait.'],
  ['pantogar','Promo video','Pantogar CME course','Merz · Marcyrl',[3],['Claude'],['Claude wrote the code that builds and animates the 9:16 promo video.','Cut the speaker lectures into one course promo.'],{video:'vid/ai_pantogar_full.mp4'},null,null,'vid/ai_pantogar.mp4'],
 ];
-const AICL={evatoc:'saja',abroten:'ppi',ozempic:'novo',invite:'ecms',fastum:'menarini',copudix:'hikma',plerus:'ppi',dentx:'dentx',sugmadon:'ppi',medx_report:'promanova',hikma_std:'hikma',pantogar:'merz',triplex:'jamjoom'};
-const CLIENTS={ppi:['PPI',['ppi']],hikma:['Hikma',['hikma']],jamjoom:['Jamjoom Pharma',['jamjoom']],saja:['SAJA',['saja']],novo:['Novo Nordisk',['novo']],menarini:['Menarini',['menarini']],merz:['Merz · Marcyrl',['merz','marcyrl']],promanova:['Promanova',['medx']],dentx:['DentX',['dentx']],ecms:['Egyptian Center for Medical Sciences',['ecms','fda']]};
-const AIV='?v=6';const aiCover=a=>(a[8]||`ai/${a[0]}_1.webp`)+AIV;
+const AICL={evatoc:'saja',abroten:'ppi',abroten_dropcard:'ppi',ozempic:'novo',invite:'ecms',fastum:'menarini',copudix:'hikma',plerus:'ppi',dentx:'dentx',sugmadon:'ppi',medx_report:'promanova',hikma_std:'hikma',pantogar:'merz',triplex:'jamjoom',monzeva:'spc',monzeva_kit:'spc',sun:'sun',adboard:'loreal',nxplus:'ap',hs:'ap',tofanta:'ppi',tofanta_flyer:'ppi',kenzal:'kenzal',ezipan:'tabuk',artiz:'tabuk',profcold:'tabuk',spektrum:'stada',roxonin:'saja',omega:'ait'};
+const CLIENTS={ppi:['PPI',['ppi']],hikma:['Hikma',['hikma']],jamjoom:['Jamjoom Pharma',['jamjoom']],saja:['SAJA',['saja']],novo:['Novo Nordisk',['novo']],menarini:['Menarini',['menarini']],merz:['Merz · Marcyrl',['merz','marcyrl']],promanova:['Promanova',['medx']],dentx:['DentX',['dentx']],ecms:['Egyptian Center for Medical Sciences',['ecms','fda']],tabuk:['Tabuk Pharmaceuticals',['tabuk']],spc:['SPC',null],sun:['SUN Pharma',['sun']],loreal:["L'Oréal",['loreal']],ap:['Aesthetic Pioneers',['ap']],stada:['STADA',['stada']],ait:['AIT',['ait']],kenzal:['Kenzal',null]};
+const AIV='?v=13';const aiCover=a=>(a[8]||`ai/${a[0]}_1.webp`)+AIV;
 const flow=$('#flow');
 flow.insertAdjacentHTML('beforeend',STEPS.map((s,k)=>`<div class="step"><i>${k+1}</i><span><b>${s[0]}</b><small>${s[1]}</small><em>${s[2]}</em></span></div>`).join(''));
 const aigrid=$('#aigrid');
@@ -665,21 +688,23 @@ aigrid.innerHTML=AIW.map((a,i)=>`<button class="card rv${a[10]?' hasv':''}" data
 aigrid.querySelectorAll('.rv').forEach(e=>io.observe(e));
 const ctabs=$('#ctabs');
 const cnt=k=>AIW.filter(a=>k==='all'||AICL[a[0]]===k).length;
-ctabs.innerHTML=`<button class="ctab on" type="button" data-c="all"><span class="lg"><b>All</b></span><small>All clients</small></button>`+Object.entries(CLIENTS).map(([k,[n,l]])=>`<button class="ctab" type="button" data-c="${k}" title="${n}"><span class="lg${l&&l.length>1?' two':''}">${l?l.map(x=>`<img src="img/ai/logos/w_${x}.png" alt="${n}" loading="lazy">`).join(''):`<b>${n}</b>`}</span><small>${n}</small></button>`).join('');
+const CORDER=Object.keys(CLIENTS).sort((a,b)=>cnt(b)-cnt(a));
+ctabs.innerHTML=CORDER.map(k=>{const[n,l]=CLIENTS[k];return `<button class="ctab" type="button" data-c="${k}" title="${n}"><span class="lg${l&&l.length>1?' two':''}">${l?l.map(x=>`<img src="img/ai/logos/w_${x}.png" alt="${n}" loading="lazy">`).join(''):`<b>${n}</b>`}</span><small>${n}</small></button>`}).join('');
 function filterClient(k){ctabs.querySelectorAll('.ctab').forEach(b=>b.classList.toggle('on',b.dataset.c===k));
   aigrid.querySelectorAll('.card').forEach(c=>{c.hidden=k!=='all'&&AICL[AIW[+c.dataset.ai][0]]!==k})}
 ctabs.addEventListener('click',e=>{const b=e.target.closest('.ctab');if(b)filterClient(b.dataset.c)});
-const ctarr=document.querySelectorAll('.ctarr');function ctUpd(){ctarr[0].disabled=ctabs.scrollLeft<4;ctarr[1].disabled=ctabs.scrollLeft+ctabs.clientWidth>=ctabs.scrollWidth-4}
-ctarr.forEach(b=>b.onclick=()=>ctabs.scrollBy({left:+b.dataset.d*ctabs.clientWidth*.8}));ctabs.addEventListener('scroll',ctUpd,{passive:true});addEventListener('resize',ctUpd);ctUpd();
+const ctarr=document.querySelectorAll('.ctarr');let cpg=0,cper=1;
+function ctLayout(){const tabs=[...ctabs.children];tabs.forEach(t=>t.hidden=false);const w=ctabs.clientWidth,tw=tabs[0].offsetWidth+parseFloat(getComputedStyle(ctabs).columnGap||10);cper=Math.max(1,Math.floor((w+parseFloat(getComputedStyle(ctabs).columnGap||10)-4)/tw));const pages=Math.ceil(tabs.length/cper);cpg=Math.min(cpg,pages-1);tabs.forEach((t,k)=>t.hidden=Math.floor(k/cper)!==cpg);ctarr[0].disabled=cpg===0;ctarr[1].disabled=cpg>=pages-1;$('#ctdots').innerHTML=pages>1?Array.from({length:pages},(_,k)=>`<i class="${k===cpg?'on':''}"></i>`).join(''):''}
+ctarr.forEach(b=>b.onclick=()=>{cpg+=+b.dataset.d;ctLayout()});addEventListener('resize',ctLayout);ctLayout();filterClient(CORDER[0]);
 aigrid.addEventListener('mouseover',e=>{const c=e.target.closest('.card.hasv');if(!c||c.classList.contains('vplay'))return;const v=c.querySelector('video');if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().then(()=>c.classList.add('vplay')).catch(()=>{});});
 aigrid.addEventListener('mouseout',e=>{const c=e.target.closest('.card.hasv');if(!c||c.contains(e.relatedTarget))return;const v=c.querySelector('video');v.pause();c.classList.remove('vplay');});
 // viewer: PDF pages with working internal links, image sets, or video
 const av=$('#av'),pane=$('#avPane');let V={doc:null,n:0,i:0,imgs:null,tok:0};
 function loadPdfJs(){return window.pdfjsLib?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok()};s.onerror=no;document.head.appendChild(s)})}
 function posInSeq(){if(!V.seq)return V.i;let p=0;V.seq.forEach((s,k)=>{if(s<=V.i)p=k});return p}
-function setNum(){if(V.seq){const p=posInSeq(),pop=!V.seq.includes(V.i);$('#avNum').textContent=(p+1)+' / '+V.seq.length+(pop?' · details':'')}else $('#avNum').textContent=(V.i+1)+' / '+V.n}
+function setNum(){if(V.seq){const p=posInSeq(),pop=!V.seq.includes(V.i);const lk=V.lock&&V.lock.includes(V.i);$('#avNum').textContent=pop&&V.i>V.seq[V.seq.length-1]?'Menu':(p+1)+' / '+V.seq.length+(pop?' · details':lk?' · Confidential':'')}else $('#avNum').textContent=(V.i+1)+' / '+V.n}
 async function renderPage(){const t=++V.tok;setNum();
-  if(V.imgs){pane.className='pane';pane.innerHTML=`<img src="img/${V.imgs[V.i]}${AIV}" alt="" style="max-height:${pane.clientHeight-28}px">`;return}
+  if(V.imgs){pane.className='pane';pane.innerHTML=`<img src="img/${V.imgs[V.i]}${V.imgs[V.i].startsWith('ai/')?AIV:''}" alt="" style="max-height:${pane.clientHeight-28}px">`;return}
   const page=await V.doc.getPage(V.i+1);if(t!==V.tok)return;
   const vp1=page.getViewport({scale:1}),tall=vp1.height>2.5*vp1.width;
   const W=pane.clientWidth-28,H=pane.clientHeight-28,s=tall?Math.min(W,620)/vp1.width:Math.min(W/vp1.width,H/vp1.height);
@@ -691,22 +716,26 @@ async function renderPage(){const t=++V.tok;setNum();
   for(const a of await page.getAnnotations()){if(a.subtype!=='Link')continue;const r=pdfjsLib.Util.normalizeRect(vpc.convertToViewportRectangle(a.rect));
     const d=document.createElement('a');d.className='lnk';d.style.cssText=`left:${r[0]}px;top:${r[1]}px;width:${r[2]-r[0]}px;height:${r[3]-r[1]}px`;
     if(a.url){d.href=a.url;d.target='_blank';d.rel='noopener'}
-    else if(a.dest){d.href='#';d.onclick=async ev=>{ev.preventDefault();const dest=typeof a.dest==='string'?await V.doc.getDestination(a.dest):a.dest;if(!dest)return;V.i=typeof dest[0]==='number'?dest[0]:await V.doc.getPageIndex(dest[0]);renderPage()}}
+    else if(a.dest){d.href='#';d.onclick=async ev=>{ev.preventDefault();const dest=typeof a.dest==='string'?await V.doc.getDestination(a.dest):a.dest;if(!dest)return;const t=typeof dest[0]==='number'?dest[0]:await V.doc.getPageIndex(dest[0]);if(t===V.i){if(V.back!=null){V.i=V.back;V.back=null;renderPage()}return}V.back=V.i;V.i=t;renderPage()}}
     else continue;wrap.appendChild(d)}
+  if(V.lock&&V.lock.includes(V.i))wrap.insertAdjacentHTML('beforeend','<div class="lockov"><svg viewBox="0 0 64 64" fill="none" stroke="#00C853" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="28" width="40" height="28" rx="6" fill="rgba(0,200,83,.12)"/><path d="M20 28v-8a12 12 0 0 1 24 0v8"/><circle cx="32" cy="40" r="3.5" fill="#00C853"/><path d="M32 43.5v5"/></svg><b>CONFIDENTIAL</b><span>The rest of this file is not public.</span></div>');
   pane.className='pane'+(tall?' tall':'');pane.innerHTML='';pane.appendChild(wrap);pane.scrollTop=0}
-function go(d){if(!V.n)return;if(V.seq){const p=posInSeq(),pop=!V.seq.includes(V.i);const q=pop&&d<0?p:Math.max(0,Math.min(V.seq.length-1,p+d));V.i=V.seq[q]}else V.i=Math.max(0,Math.min(V.n-1,V.i+d));renderPage()}
+function fitV(v){const W=pane.clientWidth-28,H=pane.clientHeight-28-47,k=Math.min(W/v.videoWidth,H/v.videoHeight);v.style.width=Math.round(v.videoWidth*k)+'px';v.style.height=Math.round(v.videoHeight*k)+'px'}
+function go(d){if(!V.n)return;if(V.vids){V.i=(V.i+d+V.n)%V.n;V.play();return}if(V.seq){const p=posInSeq(),pop=!V.seq.includes(V.i);const q=pop&&d<0?p:Math.max(0,Math.min(V.seq.length-1,p+d));V.i=V.seq[q]}else V.i=Math.max(0,Math.min(V.n-1,V.i+d));renderPage()}
 async function openAI(i){const a=AIW[i];
   $('#avSide').innerHTML=`<span class="typ">${a[1]}</span><h3>${a[2]}</h3><p class="cli">${a[3]}</p>
    <div><h5>Workflow steps</h5><span class="sd">${[0,1,2,3].map(k=>`<i class="${k===3||a[4].includes(k+1)?'on':''}" title="${STEPS[k][0]}"></i>`).join('')}</span></div>
    <div><h5>How AI was used</h5><ol>${a[6].map(s=>`<li>${s}</li>`).join('')}</ol></div>
    <div class="tools">${a[5].map(t=>`<span class="ai">${t}</span>`).join('')}</div>${a[9]?`<p class="note">${a[9]}</p>`:''}`;
   av.classList.add('open');document.body.style.overflow='hidden';$('#avx').focus();$('#npT').textContent=a[2];
-  V={doc:null,n:0,i:0,imgs:null,seq:null,tok:V.tok+1};$('#avCtl').style.display='';
+  V={doc:null,n:0,i:0,imgs:null,vids:null,seq:null,tok:V.tok+1};$('#avCtl').style.display='';
   if(a[7].video){pane.className='pane';$('#avCtl').style.display='none';pane.innerHTML=`<video src="${a[7].video}" controls autoplay playsinline style="max-height:${pane.clientHeight-28}px"></video>`;return}
   if(a[7].html){$('#avCtl').style.display='none';const W=pane.clientWidth-28,H=pane.clientHeight-28,w=Math.min(W,H*16/9);pane.className='pane';pane.innerHTML=`<iframe src="${a[7].html}" title="${a[2]}" allow="autoplay; fullscreen" style="width:${w}px;height:${w*9/16}px;border:0;border-radius:6px;background:#000"></iframe>`;return}
+  if(a[7].embeds){V.vids=a[7].embeds;V.n=V.vids.length;V.i=0;$('#avCtl').style.display='';const play=()=>{setNum();const id=V.vids[V.i],r=1.25,H=Math.min(pane.clientHeight-28,760)-46,w=Math.max(280,Math.min(pane.clientWidth-28,Math.round(H/1.25))),mh=Math.round(w*r);pane.className='pane';pane.innerHTML=`<div class="igf" style="width:${w}px"><div class="igh"><span class="iga"><img src="img/ai/logos/w_ait.png" alt=""></span><b>omega3_ait</b><a href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener">View on Instagram ↗</a></div><div class="igm"><div class="igc" style="height:${mh}px"><iframe src="https://www.instagram.com/reel/${id}/embed" title="${a[2]} reel ${V.i+1}" style="width:400px;height:${Math.round(400*r)+400}px;margin-top:${-54*w/400}px;transform:scale(${w/400});transform-origin:0 0" allowfullscreen scrolling="no"></iframe></div></div></div>`};V.play=play;play();return}
+  if(a[7].videos){V.vids=a[7].videos;V.n=V.vids.length;V.i=0;$('#avCtl').style.display='';const play=()=>{setNum();pane.className='pane';pane.innerHTML=a[7].ig?`<div class="igf"><div class="igh"><span class="iga"><img src="img/ai/logos/w_ait.png" alt=""></span><b>${a[7].ig[0]}</b><a href="https://www.instagram.com/reel/${a[7].ig[1][V.i]}/" target="_blank" rel="noopener">View on Instagram ↗</a></div><video src="${V.vids[V.i]}" controls autoplay playsinline style="display:block;width:${Math.min(pane.clientWidth-28,pane.clientHeight-75)}px" onloadedmetadata="fitV(this)"></video></div>`:`<video src="${V.vids[V.i]}" controls autoplay playsinline style="max-height:${pane.clientHeight-28}px"></video>`};V.play=play;play();return}
   if(a[7].imgs){V.imgs=a[7].imgs;V.n=V.imgs.length;$('#avCtl').style.display=V.n>1?'':'none';renderPage();return}
   pane.className='pane';pane.innerHTML='<p class="load">Loading the full file…</p>';$('#avNum').textContent='';
-  try{await loadPdfJs();const doc=await pdfjsLib.getDocument(a[7].pdf).promise;V.doc=doc;V.n=doc.numPages;V.seq=(typeof SEQ!=='undefined'&&SEQ[a[0]])||null;renderPage()}
+  try{await loadPdfJs();const doc=await pdfjsLib.getDocument(a[7].pdf+AIV).promise;V.doc=doc;V.n=doc.numPages;V.seq=(typeof SEQ!=='undefined'&&SEQ[a[0]])||null;V.lock=(typeof LOCK!=='undefined'&&LOCK[a[0]])||null;renderPage()}
   catch(e){pane.innerHTML=`<p class="load">The file could not load here. <a href="${a[7].pdf}" target="_blank" rel="noopener" style="color:var(--g)">Open it in a new tab</a>.</p>`}}
 function closeAI(){av.classList.remove('open');document.body.style.overflow='';V.tok++;pane.innerHTML=''}
 aigrid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openAI(+c.dataset.ai)});
