@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your designs · Gulf Social Studio</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root { --bg: #0b0b0b; --card: #181818; --card2: #202020; --ink: #ffffff; --muted: #a7a7a7; --line: #2a2a2a; --cyan: #00C853; --cyan-l: #1ED760;
+  --ok: #1ED760; --warn: #ff7b7b; --dark: #000; --f-body: 'Montserrat', system-ui, sans-serif; --f-display: 'Bebas Neue', 'Montserrat', sans-serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.6 var(--f-body); color-scheme: dark; }
+a { color: var(--cyan-l); }
+.top { background: radial-gradient(120% 140% at 0% 0%, #164a2b 0%, #0d0d0d 60%); color: #fff; padding: calc(env(safe-area-inset-top, 0px) + 18px) 20px 26px; border-bottom: 1px solid #1f3b2a; }
+.top .in, main .in { max-width: 1180px; margin: 0 auto; }
+.brand { font: 400 24px/1 var(--f-display); letter-spacing: .06em; text-transform: uppercase; }
+.brand span { color: var(--cyan); }
+.by { font-size: 12.5px; color: var(--muted); margin-top: 6px; font-weight: 600; }
+h1 { font: 400 clamp(38px, 6vw, 64px)/.95 var(--f-display); letter-spacing: .02em; margin: 24px 0 10px; }
+.lead { color: #d6d6d6; max-width: 70ch; margin: 0; }
+main { padding: 26px 20px 140px; }
+.post { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin: 0 0 22px; }
+.post h2 { font: 700 17px/1.3 var(--f-body); margin: 0 0 14px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.post h2 .num { font: 400 20px/1 var(--f-display); color: var(--cyan); letter-spacing: .08em; }
+.opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .opts { grid-template-columns: 1fr; } }
+.opt { position: relative; border: 2px solid var(--line); border-radius: 14px; padding: 10px; background: var(--card2); transition: border-color .15s, box-shadow .15s; }
+.frame { cursor: zoom-in; }
+.olab { cursor: pointer; }
+.opt:hover { border-color: #3d5c48; }
+.opt.on { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,200,83,.22); background: #14251b; }
+.frame { position: relative; width: 100%; background: #111; border-radius: 9px; overflow: hidden; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.frame .wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; }
+.full { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; font: 600 13px var(--f-body); color: var(--cyan-l); background: none; border: 0; padding: 6px 2px; cursor: zoom-in; }
+.full svg { width: 16px; height: 16px; }
+.cap { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); display: flex; justify-content: center; gap: 12px; align-items: center; color: #fff; font-size: 15px; }
+.olab { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.olab input { width: 20px; height: 20px; accent-color: var(--cyan); margin: 0; flex: none; }
+.olab b { font-weight: 700; }
+.olab small { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.note { margin-top: 16px; display: grid; gap: 10px; }
+.note label { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+textarea { width: 100%; min-height: 74px; resize: vertical; border: 1.5px solid #333; border-radius: 12px; padding: 10px 12px; font: inherit; color: var(--ink); background: #0f0f0f; }
+textarea:focus { outline: 2px solid rgba(0,200,83,.45); border-color: var(--cyan); }
+.voice { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 700 14px var(--f-body); border-radius: 999px; padding: 10px 18px; border: 1.5px solid #3a3a3a; background: var(--card2); color: #fff; cursor: pointer; text-decoration: none; }
+.btn:hover { border-color: var(--cyan); }
+.btn.primary { background: var(--cyan); border-color: var(--cyan); color: #0b0b0b; }
+.btn.primary:hover { background: var(--cyan-l); border-color: var(--cyan-l); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn.small { padding: 7px 14px; font-size: 13px; }
+.rec-dot { width: 10px; height: 10px; border-radius: 50%; background: #ff4d4d; display: inline-block; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+audio { height: 36px; max-width: 100%; }
+.one { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 760px) { .one { grid-template-columns: 1fr; } }
+.tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 4px 10px; background: rgba(0,200,83,.15); color: var(--cyan-l); border: 1px solid rgba(0,200,83,.4); }
+.choice { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 4px; }
+.choice label { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid #333; border-radius: 999px; padding: 8px 14px; cursor: pointer; background: var(--card2); }
+.choice input { accent-color: var(--cyan); width: 18px; height: 18px; margin: 0; }
+.choice label:has(input:checked) { border-color: var(--cyan); background: #14251b; }
+.dl { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(12,12,12,.94); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+  padding: 12px 20px calc(env(safe-area-inset-bottom, 0px) + 12px); }
+.bar .in { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.bar .count { color: var(--muted); font-size: 14px; }
+.bar .count b { color: var(--ink); }
+.msg { margin: 0; font-size: 14px; }
+.msg.err { color: var(--warn); }
+.panel { background: var(--card); border: 1px solid #1f5a35; border-radius: 18px; padding: 26px; max-width: 760px; }
+.panel h2 { font: 400 36px/1 var(--f-display); letter-spacing: .02em; margin: 0 0 10px; }
+.muted { color: var(--muted); }
+.box { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.94); display: none; place-items: center; padding: calc(env(safe-area-inset-top, 0px) + 50px) 14px calc(env(safe-area-inset-bottom, 0px) + 70px); }
+.box.open { display: grid; }
+.box img { max-width: 100%; max-height: calc(100vh - 140px); object-fit: contain; display: block; }
+.box .x { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); right: 14px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: #2a2a2a; color: #fff; font-size: 22px; cursor: pointer; }
+.box .x:hover { background: var(--cyan); color: #0b0b0b; }
+.foot { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 30px; }
+.tabs { position: sticky; top: 0; z-index: 15; background: rgba(11,11,11,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding: 12px 20px; }
+.tabs .in { max-width: 1180px; margin: 0 auto; display: flex; gap: 10px; flex-wrap: wrap; }
+.tab { font: 700 14px/1 var(--f-body); color: #fff; background: var(--card2); border: 1.5px solid #333; border-radius: 999px; padding: 11px 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .15s, color .15s; }
+.tab:hover { border-color: var(--cyan); }
+.tab[aria-selected="true"] { background: var(--cyan); border-color: var(--cyan); color: #0b0b0b; box-shadow: 0 4px 16px rgba(0,200,83,.3); }
+.tab:focus-visible { outline: 3px solid var(--cyan-l); outline-offset: 2px; }
+.tab.locked, .tab.locked:hover { background: #1a1a1a; border-color: #2a2a2a; color: #6b6b6b; cursor: not-allowed; box-shadow: none; }
+.tab .lock { width: 14px; height: 14px; flex: none; }
+.note-ro { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.note-ro b { color: var(--ink); font-weight: 700; }
+.files { display: grid; gap: 10px; align-content: start; }
+.files .btn { justify-content: space-between; min-width: 260px; }
+.files .btn small { font-weight: 500; opacity: .75; }
+.all { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.all p { margin: 0; color: var(--muted); max-width: 60ch; }
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand">Gulf Social <span>Studio</span></div>
+  <div class="by">Kerollos Magdy · Senior Multimedia Designer</div>
+  <h1 id="title">Your designs</h1>
+  <p class="lead" id="lead">Loading…</p>
+</div></header>
+<nav class="tabs" id="tabs" hidden><div class="in" role="tablist">
+  <button class="tab" role="tab" id="t-sel" aria-controls="p-sel" aria-selected="true" type="button">Preview &amp; selection</button>
+  <button class="tab" role="tab" id="t-fin" aria-controls="p-fin" aria-selected="false" type="button">Final files</button>
+</div></nav>
+<main><div class="in" id="app"><div id="p-sel" role="tabpanel" aria-labelledby="t-sel"></div><div id="p-fin" role="tabpanel" aria-labelledby="t-fin" hidden></div></div></main>
+<div class="bar" id="bar" hidden><div class="in"><div><div class="count" id="count"></div><p class="msg" id="msg" role="status" aria-live="polite"></p></div>
+  <button class="btn primary" id="send" type="button" disabled>Send</button></div></div>
+<div class="box" id="box" role="dialog" aria-modal="true" aria-label="Design at full size"><button class="x" type="button" aria-label="Close">×</button><img alt=""><div class="cap"><span class="cap-t"></span><button class="btn primary small cap-pick" type="button" hidden>Choose this design</button></div></div>
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbxL0DxZlNj0t_xtaRjnKPBTFlOcxQoCYc1kh_fCXbhlXHpVVbxkbElkwzBU1Gnt--Ws/exec';
+  var T = (location.hash || '').replace(/^#\/?/, '').replace(/\/final$/, '').trim();
+  var app = document.getElementById('app'), bar = document.getElementById('bar'), sendBtn = document.getElementById('send');
+  var countEl = document.getElementById('count'), msgEl = document.getElementById('msg');
+  var DESC = { 'continue': 'Your brand’s own social look, refined.', proven: 'What works best in your field.', fresh: 'A new look from a neighbouring field.' };
+  var job = null, voices = {}, imgCache = {};
+  var store = (function () { try { var k = 'gss_' + T.slice(0, 12); return { get: function () { return JSON.parse(localStorage.getItem(k) || '{}'); }, set: function (o) { localStorage.setItem(k, JSON.stringify(o)); } }; } catch (e) { return { get: function () { return {}; }, set: function () {} }; } })();
+  function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in (attrs || {})) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function say(t, err) { msgEl.textContent = t || ''; msgEl.classList.toggle('err', !!err); }
+  function ratio(r) { var m = String(r || '4:5').split(':'); var w = Number(m[0]) || 4, h = Number(m[1]) || 5; return (h / w * 100) + '%'; }
+  function get(q) { return fetch(API + '?' + q + '&_=' + Date.now()).then(function (r) { return r.json(); }); }
+  function post(o) { return fetch(API, { method: 'POST', body: JSON.stringify(o) }).then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw new Error(j.error || 'Something went wrong.'); return j; }); }
+
+  // ---------- the designs: loaded as they come into view, three at a time ----------
+  var queue = [], running = 0;
+  function pump() {
+    while (running < 3 && queue.length) {
+      var it = queue.shift(); running++;
+      (function (it) {
+        (imgCache[it.f] ? Promise.resolve(imgCache[it.f]) : get('a=img&t=' + encodeURIComponent(T) + '&f=' + encodeURIComponent(it.f)).then(function (j) {
+          if (!j.ok) throw new Error(j.error); imgCache[it.f] = 'data:' + j.mime + ';base64,' + j.data; return imgCache[it.f];
+        })).then(function (src) { it.img.src = src; it.img.hidden = false; if (it.wait) it.wait.remove(); })
+          .catch(function () { if (it.wait) it.wait.textContent = 'Could not load this design. Refresh the page.'; })
+          .then(function () { running--; pump(); });
+      })(it);
+    }
+  }
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); queue.push(e.target._it); pump(); } });
+  }, { rootMargin: '600px 0px' }) : null;
+  function frame(fileId, r, alt) {
+    var f = el('div', { 'class': 'frame' }); f.style.paddingTop = ratio(r);
+    var img = el('img', { alt: alt || 'Design', hidden: '' }); var w = el('div', { 'class': 'wait' }, 'Loading…');
+    f.appendChild(img); f.appendChild(w);
+    f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0'); f.setAttribute('aria-label', 'See ' + (alt || 'the design') + ' full size');
+    var go = function () { if (img.src) openBox(img.src, alt, f._pick); };
+    f.addEventListener('click', go);
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    f._it = { f: fileId, img: img, wait: w };
+    if (fileId) { if (io) io.observe(f); else { queue.push(f._it); pump(); } } else w.textContent = 'Not ready yet';
+    return f;
+  }
+  var box = document.getElementById('box');
+  var boxPick = null;
+  function openBox(src, alt, pick) {
+    var i = box.querySelector('img'); i.src = src; i.alt = alt || '';
+    box.querySelector('.cap-t').textContent = alt || '';
+    boxPick = pick || null; box.querySelector('.cap-pick').hidden = !pick;
+    box.classList.add('open'); box.querySelector('.x').focus();
+  }
+  box.addEventListener('click', function (e) {
+    if (e.target.classList.contains('cap-pick') && boxPick) boxPick();
+    box.classList.remove('open');
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('open'); });
+
+  // ---------- a voice note per post ----------
+  function voiceUI(key) {
+    var w = el('div', { 'class': 'voice' });
+    var rec = el('button', { 'class': 'btn small', type: 'button' }, '● Record a voice note');
+    var stop = el('button', { 'class': 'btn small', type: 'button', hidden: '' }, '■ Stop');
+    var del = el('button', { 'class': 'btn small', type: 'button', hidden: '' }, 'Delete');
+    var st = el('span', { 'class': 'muted' }), au = el('audio', { controls: '', hidden: '' });
+    w.append(rec, stop, st, au, del);
+    if (!(navigator.mediaDevices && window.MediaRecorder)) { rec.disabled = true; st.textContent = 'Voice notes aren’t available in this browser; please type your note.'; return w; }
+    var r = null, chunks = [];
+    rec.addEventListener('click', function () {
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        var type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].filter(function (t) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); })[0] || '';
+        r = new MediaRecorder(stream, type ? { mimeType: type } : undefined); chunks = [];
+        r.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+        r.onstop = function () {
+          stream.getTracks().forEach(function (t) { t.stop(); });
+          var b = new Blob(chunks, { type: r.mimeType || 'audio/webm' }); voices[key] = b;
+          au.src = URL.createObjectURL(b); au.hidden = false; del.hidden = false; rec.hidden = false; stop.hidden = true; st.textContent = '';
+        };
+        r.start(); rec.hidden = true; stop.hidden = false; st.innerHTML = '<span class="rec-dot"></span> Recording…';
+      }, function () { st.textContent = 'The microphone wasn’t allowed. You can type your note instead.'; });
+    });
+    stop.addEventListener('click', function () { if (r && r.state !== 'inactive') r.stop(); });
+    del.addEventListener('click', function () { delete voices[key]; au.hidden = true; au.removeAttribute('src'); del.hidden = true; });
+    return w;
+  }
+  function b64(blob) { return new Promise(function (res, rej) { var fr = new FileReader(); fr.onload = function () { res(String(fr.result).split(',')[1] || ''); }; fr.onerror = rej; fr.readAsDataURL(blob); }); }
+  function sendVoices(round) {
+    var keys = Object.keys(voices), chain = Promise.resolve();
+    keys.forEach(function (k, i) {
+      chain = chain.then(function () { say('Sending voice note ' + (i + 1) + ' of ' + keys.length + '…'); return b64(voices[k]); })
+        .then(function (d) { return post({ action: 'voice', t: T, n: Number(k), round: round, mime: voices[k].type, data: d }); });
+    });
+    return chain;
+  }
+
+  // ---------- the two tabs ----------
+  var pSel = document.getElementById('p-sel'), pFin = document.getElementById('p-fin');
+  var tSel = document.getElementById('t-sel'), tFin = document.getElementById('t-fin');
+  var interactive = false;
+  function show(which) {
+    var fin = which === 'fin';
+    tSel.setAttribute('aria-selected', fin ? 'false' : 'true'); tFin.setAttribute('aria-selected', fin ? 'true' : 'false');
+    pSel.hidden = fin; pFin.hidden = !fin;
+    bar.hidden = fin || !interactive;
+    try { history.replaceState(null, '', '#' + T + (fin ? '/final' : '')); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  tSel.addEventListener('click', function () { show('sel'); });
+  tFin.addEventListener('click', function () { show('fin'); });
+  function lead(t) { document.getElementById('lead').textContent = t; }
+
+  // ---------- tab 1: choose (open round) ----------
+  function renderChoose() {
+    var saved = store.get(); interactive = true;
+    lead('Each post comes in three directions. Choose one for every post; tap a design to see it full size. If you want something changed, add a note or record a voice note under that post (one revision per design is included).');
+    job.posts.forEach(function (p) {
+      var s = el('section', { 'class': 'post', id: 'post-' + p.n });
+      s.appendChild(el('h2', null, '<span class="num">POST ' + p.n + '</span>' + esc(p.name)));
+      var g = el('div', { 'class': 'opts', role: 'radiogroup', 'aria-label': 'Post ' + p.n });
+      (p.options || []).forEach(function (o) {
+        var c = el('div', { 'class': 'opt' });
+        var fr = frame(o.file, p.ratio, 'Post ' + p.n + ' · ' + o.label);
+        c.appendChild(fr);
+        var lab = el('label', { 'class': 'olab' }, '<input type="radio" name="pick-' + p.n + '" value="' + o.key + '"><div><b>' + esc(o.label) + '</b><small>' + esc(DESC[o.key] || '') + '</small></div>');
+        c.appendChild(lab); g.appendChild(c);
+        var inp = lab.querySelector('input');
+        fr._pick = function () { inp.checked = true; inp.dispatchEvent(new Event('change')); };
+        if ((saved['pick-' + p.n] || p.pick) === o.key) { inp.checked = true; c.classList.add('on'); }
+        inp.addEventListener('change', function () {
+          g.querySelectorAll('.opt').forEach(function (x) { x.classList.toggle('on', x.querySelector('input').checked); });
+          var sv = store.get(); sv['pick-' + p.n] = o.key; store.set(sv); update();
+        });
+      });
+      s.appendChild(g);
+      var n = el('div', { 'class': 'note' });
+      n.appendChild(el('label', { 'for': 'c-' + p.n }, 'A note on this post (optional)'));
+      var ta = el('textarea', { id: 'c-' + p.n, placeholder: 'For example: the same design, but with a man instead of a woman.' });
+      ta.value = saved['c-' + p.n] || p.comment || '';
+      ta.addEventListener('input', function () { var sv = store.get(); sv['c-' + p.n] = ta.value; store.set(sv); });
+      n.appendChild(ta); n.appendChild(voiceUI(String(p.n))); s.appendChild(n);
+      pSel.appendChild(s);
+    });
+    sendBtn.textContent = 'Send my choices';
+    function update() {
+      var done = job.posts.filter(function (p) { return document.querySelector('input[name="pick-' + p.n + '"]:checked'); }).length;
+      countEl.innerHTML = 'Chosen <b>' + done + ' of ' + job.posts.length + '</b>';
+      sendBtn.disabled = done < job.posts.length;
+    }
+    update();
+    sendBtn.onclick = function () {
+      var picks = job.posts.map(function (p) { var c = document.querySelector('input[name="pick-' + p.n + '"]:checked'); return { n: p.n, pick: c && c.value, comment: document.getElementById('c-' + p.n).value }; });
+      sendBtn.disabled = true;
+      sendVoices(1).then(function () { say('Sending your choices…'); return post({ action: 'choose', t: T, picks: picks }); })
+        .then(function () { store.set({}); reload('Thank you. Your choices are with me.', 'I’ll prepare the final designs and the revisions you asked for, and send you this same link when they’re ready.'); })
+        .catch(function (e) { sendBtn.disabled = false; say((e && e.message ? e.message + ' ' : '') + 'If it keeps failing, write to me on WhatsApp or at kerollosmagdymegalaa@gmail.com.', true); });
+    };
+  }
+
+  // ---------- tab 1: revise (open round) ----------
+  function renderRevise() {
+    var saved = store.get(); interactive = true;
+    lead('Here are your designs after the revisions. Approve each one, or ask for a change with a note or a voice note.');
+    job.posts.forEach(function (p) {
+      var s = el('section', { 'class': 'post' });
+      s.appendChild(el('h2', null, '<span class="num">POST ' + p.n + '</span>' + esc(p.name) + (p.revised ? ' <span class="tag">Revised</span>' : '')));
+      var one = el('div', { 'class': 'one' });
+      one.appendChild(frame(p.file, p.ratio, 'Post ' + p.n));
+      var r = el('div');
+      r.appendChild(el('div', { 'class': 'muted' }, 'Direction: ' + esc(p.label)));
+      var ch = el('div', { 'class': 'choice', role: 'radiogroup' }, '<label><input type="radio" name="ok-' + p.n + '" value="1"> Approve</label><label><input type="radio" name="ok-' + p.n + '" value="0"> Ask for a change</label>');
+      r.appendChild(ch);
+      var v = saved['ok-' + p.n]; if (v != null) { var x = ch.querySelector('input[value="' + v + '"]'); if (x) x.checked = true; }
+      var n = el('div', { 'class': 'note' });
+      var ta = el('textarea', { id: 'c2-' + p.n, placeholder: 'What should change?' }); ta.value = saved['c2-' + p.n] || p.comment2 || '';
+      ta.addEventListener('input', function () { var sv = store.get(); sv['c2-' + p.n] = ta.value; store.set(sv); });
+      n.append(el('label', { 'for': 'c2-' + p.n }, 'A note (optional)'), ta, voiceUI(String(p.n)));
+      r.appendChild(n); one.appendChild(r); s.appendChild(one); pSel.appendChild(s);
+      ch.querySelectorAll('input').forEach(function (i) { i.addEventListener('change', function () { var sv = store.get(); sv['ok-' + p.n] = i.value; store.set(sv); update(); }); });
+    });
+    sendBtn.textContent = 'Send';
+    function update() {
+      var done = job.posts.filter(function (p) { return document.querySelector('input[name="ok-' + p.n + '"]:checked'); }).length;
+      countEl.innerHTML = 'Answered <b>' + done + ' of ' + job.posts.length + '</b>';
+      sendBtn.disabled = done < job.posts.length;
+    }
+    update();
+    sendBtn.onclick = function () {
+      var items = job.posts.map(function (p) { var c = document.querySelector('input[name="ok-' + p.n + '"]:checked'); return { n: p.n, ok: c ? c.value === '1' : null, comment: document.getElementById('c2-' + p.n).value }; });
+      sendBtn.disabled = true;
+      sendVoices(2).then(function () { say('Sending…'); return post({ action: 'approve', t: T, items: items }); })
+        .then(function () { store.set({}); reload('Thank you. Your answers are with me.', 'Approved designs go into the final files; anything you asked to change comes back to you on this same link.'); })
+        .catch(function (e) { sendBtn.disabled = false; say((e && e.message ? e.message + ' ' : '') + 'If it keeps failing, write to me on WhatsApp or at kerollosmagdymegalaa@gmail.com.', true); });
+    };
+  }
+
+  // ---------- tab 1: the record (a round sent, or the job final) ----------
+  function renderRecord(msgH, msgP) {
+    interactive = false;
+    if (msgH) { var x = el('section', { 'class': 'panel', style: 'margin-bottom:22px' }); x.appendChild(el('h2', null, esc(msgH))); if (msgP) x.appendChild(el('p', { 'class': 'muted' }, esc(msgP))); pSel.appendChild(x); }
+    job.posts.forEach(function (p) {
+      var s = el('section', { 'class': 'post' });
+      var tag = job.state === 'final' ? ' <span class="tag">Approved</span>' : (p.revised ? ' <span class="tag">Revised</span>' : '');
+      s.appendChild(el('h2', null, '<span class="num">POST ' + p.n + '</span>' + esc(p.name) + tag));
+      var one = el('div', { 'class': 'one' });
+      one.appendChild(frame(p.file, p.ratio, 'Post ' + p.n + (p.label ? ' · ' + p.label : '')));
+      var r = el('div');
+      if (p.label) r.appendChild(el('div', { 'class': 'note-ro' }, 'Your choice: <b>' + esc(p.label) + '</b> <span class="muted">· ' + esc(DESC[p.pick] || '') + '</span>'));
+      if (p.comment) r.appendChild(el('div', { 'class': 'note-ro' }, 'Your note: ' + esc(p.comment)));
+      if (p.ok === false) r.appendChild(el('div', { 'class': 'note-ro' }, 'You asked for a change' + (p.comment2 ? ': ' + esc(p.comment2) : '.')));
+      if (p.ok === true && job.state !== 'final') r.appendChild(el('div', { 'class': 'note-ro' }, 'You approved it.'));
+      // the other two directions, small, for the record
+      var others = (p.options || []).filter(function (o) { return o.key !== p.pick; });
+      if (others.length && job.state !== 'final') {
+        var g = el('div', { 'class': 'opts', style: 'grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px;margin-top:14px' });
+        others.forEach(function (o) { var c = el('div', { 'class': 'opt' }); c.appendChild(frame(o.file, p.ratio, 'Post ' + p.n + ' · ' + o.label)); c.appendChild(el('div', { 'class': 'olab' }, '<div><b>' + esc(o.label) + '</b></div>')); g.appendChild(c); });
+        r.appendChild(el('div', { 'class': 'note-ro' }, 'The other directions:')); r.appendChild(g);
+      }
+      one.appendChild(r); s.appendChild(one); pSel.appendChild(s);
+    });
+  }
+
+  // ---------- tab 2: the final files ----------
+  function renderFinal() {
+    if (job.state !== 'final') {
+      var x = el('section', { 'class': 'panel' });
+      x.appendChild(el('h2', null, 'Your final files will be here'));
+      x.appendChild(el('p', { 'class': 'muted' }, 'Once your designs are approved, this tab gives you each post as a high-quality file, ready to publish, and as a layered PSD you can edit.'));
+      pFin.appendChild(x); return;
+    }
+    if (job.files_folder || job.zip) {
+      var w = el('section', { 'class': 'post' }), all = el('div', { 'class': 'all' });
+      all.appendChild(el('a', { 'class': 'btn primary', href: job.files_folder || job.zip, target: '_blank', rel: 'noopener' }, 'Download all' + (job.files_folder ? ' (Google Drive folder)' : ' (ZIP)')));
+      all.appendChild(el('p', null, job.files_folder ? 'One folder, with a folder for each post that holds its high-quality JPG and its layered PSD. In Google Drive, press Download (top right) to get everything at once.' : 'All the high-quality files in one ZIP.'));
+      w.appendChild(all); pFin.appendChild(w);
+    }
+    job.posts.forEach(function (p) {
+      var s = el('section', { 'class': 'post' });
+      s.appendChild(el('h2', null, '<span class="num">POST ' + p.n + '</span>' + esc(p.name)));
+      var one = el('div', { 'class': 'one' }); one.appendChild(frame(p.file, p.ratio, 'Post ' + p.n));
+      var d = el('div', { 'class': 'files' });
+      if (p.hq) d.appendChild(el('a', { 'class': 'btn primary', href: p.hq, rel: 'noopener' }, '<span>High-quality ' + esc(p.hq_kind || 'file') + '</span><small>' + esc(p.hq_size || 'ready to publish') + '</small>'));
+      if (p.psd) d.appendChild(el('a', { 'class': 'btn', href: p.psd, rel: 'noopener' }, '<span>Layered PSD</span><small>' + esc(p.psd_size || 'editable') + '</small>'));
+      if (!p.hq && !p.psd) d.appendChild(el('span', { 'class': 'muted' }, job.files_folder ? 'Its files are in the folder (Download all).' : 'The files for this post are on their way.'));
+      d.appendChild(el('p', { 'class': 'muted', style: 'margin:6px 0 0;font-size:13px' }, 'High-quality: twice the platform size, sharp on every screen. PSD: the text, the logo and the shapes stay editable (the fonts it uses need to be installed).'));
+      one.appendChild(d); s.appendChild(one); pFin.appendChild(s);
+    });
+  }
+
+  function reload(h, p) { pSel.innerHTML = ''; pFin.innerHTML = ''; bar.hidden = true; load(h, p); }
+  function problem(t) { lead(''); var x = el('section', { 'class': 'panel' }); x.appendChild(el('h2', null, 'This page can’t open')); x.appendChild(el('p', { 'class': 'muted' }, esc(t))); app.appendChild(x); }
+
+  function load(msgH, msgP) {
+    return get('a=job&t=' + encodeURIComponent(T)).then(function (j) {
+      if (!j.ok) { problem(j.error || 'This link is not valid.'); return; }
+      job = j.job;
+      document.getElementById('title').textContent = (job.brand || job.client || 'Your designs') + (job.title ? ' · ' + job.title : '');
+      document.title = (job.brand || 'Your designs') + ' · Gulf Social Studio';
+      document.getElementById('tabs').hidden = false;
+      var rs = job.round_sent || {};
+      interactive = false;
+      if (job.state === 'choose' && !rs.choose) renderChoose();
+      else if (job.state === 'revise' && !rs.revise) renderRevise();
+      else {
+        if (!msgH && job.state === 'choose') { msgH = 'Your choices are with me.'; msgP = 'Sent on ' + rs.choose + ' (Cairo time). I’ll send you this same link when the designs are ready.'; }
+        if (!msgH && job.state === 'revise') { msgH = 'Your answers are with me.'; msgP = 'Sent on ' + rs.revise + ' (Cairo time). The final files come on this same link.'; }
+        lead(job.state === 'final' ? 'Your designs are approved. The Final files tab has each one as a high-quality file and a layered PSD.' : 'Your choices for each post, for the record.');
+        renderRecord(msgH, msgP);
+      }
+      renderFinal();
+      var ready = job.state === 'final';
+      tFin.innerHTML = ready ? 'Final files' : '<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Final files';
+      tFin.disabled = !ready; tFin.classList.toggle('locked', !ready);
+      tFin.title = ready ? '' : 'Opens when your designs are approved';
+      tFin.setAttribute('aria-label', ready ? 'Final files' : 'Final files, locked until your designs are approved');
+      show(job.state === 'final' || /\/final$/.test(location.hash) ? (job.state === 'final' ? 'fin' : 'sel') : 'sel');
+    }).catch(function () { problem('The page couldn’t reach the server. Check your connection and refresh.'); });
+  }
+
+  if (!T) { problem('The link is missing its code. Please open the link exactly as you received it.'); return; }
+  T = T.replace(/\/final$/, '');
+  load();
+  var foot = el('p', { 'class': 'foot' }, 'Gulf Social Studio · <a href="https://phkero.github.io/" rel="noopener">phkero.github.io</a> · questions: <a href="mailto:kerollosmagdymegalaa@gmail.com">kerollosmagdymegalaa@gmail.com</a>');
+  document.querySelector('main .in').after(foot);
+})();
+</script>
+</body>
+</html>
