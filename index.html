@@ -337,7 +337,7 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
 .thumbs button.on,.thumbs button:hover{opacity:1;border-color:var(--g)}
 .lb .meta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:0 4px}
 .lb .meta b{font-size:18px;display:block}.lb .meta small{color:var(--mut)}
-.lb .x{position:fixed;top:18px;right:22px;width:42px;height:42px;border-radius:50%;background:#222;font-size:22px}
+.lb .x{position:fixed;top:18px;right:22px;width:42px;height:42px;border-radius:50%;background:#222;display:grid;place-items:center;padding:0;line-height:1;color:#fff}
 
 /* ---------- reveal ---------- */
 .hin{animation:hin .9s cubic-bezier(.2,.8,.2,1) both}.hin.d2{animation-delay:.2s}
@@ -366,12 +366,14 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
 .grid-wrap{display:block}.grid-wrap .grid{margin-bottom:8px}.fh{display:flex;align-items:center;gap:8px;margin:6px 0 14px;font-size:15px;font-weight:800;letter-spacing:.3px;color:#fff}.fh svg{color:var(--g)}.grid.feat{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.grid.feat .card{background:linear-gradient(180deg,#1d2a22,#161616)}
 .av .side-cta{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:var(--g);font-weight:700;font-size:13px}
 </style>
-<link rel="stylesheet" href="services.css?v=2">
+<link rel="stylesheet" href="services.css?v=22">
+<link rel="stylesheet" href="rtl.css?v=6">
 </head>
 <body>
 
 <aside class="side" aria-label="Navigation">
   <a class="brand" href="#home"><span class="logo">K</span><span><b>Kerollos Magdy</b><small>Presentation &amp; Multimedia Designer</small></span></a>
+  <button class="langbtn" id="langBtn" type="button" lang="ar" data-noi18n>عربي</button>
   <nav class="nav">
     <a href="#home" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v11h6v-6h6v6h6V10z"/></svg>Home</a>
     <a href="#about"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6Z"/></svg>About</a>
@@ -411,6 +413,7 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
       <div class="portrait"><span class="vinyl"></span><img src="img/me.webp" alt="Kerollos Magdy"></div>
       <div class="verified"><svg viewBox="0 0 24 24"><path d="M12 1.5 14.6 4l3.5-.4.9 3.4 3 1.9-1.3 3.3 1.3 3.3-3 1.9-.9 3.4-3.5-.4L12 22.5 9.4 20l-3.5.4-.9-3.4-3-1.9L3.3 12 2 8.7l3-1.9.9-3.4 3.5.4Z" fill="#00C853"/><path d="m10.6 15.6-3.3-3.3 1.4-1.4 1.9 1.9 4.6-4.6 1.4 1.4Z" fill="#0b0b0b"/></svg>Verified Designer</div>
       <div class="listen"><span class="eq"><i></i><i></i><i></i><i></i></span><span><b>Licensed Pharmacist</b><small>24 pharma brands · KSA · UAE · Egypt</small></span></div>
+      <div class="tiles" id="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
@@ -486,8 +489,53 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
     <div class="aigrid" id="aigrid"></div>
   </section>
 
+  <section id="wrapped">
+    <div class="sh rv"><h2>Wrapped 2026<small>My year in design, the Spotify way.</small></h2></div>
+    <div class="wr-row">
+      <div class="wr c1 rv"><span class="wr-k">In 2026 I worked on</span><b class="wr-n" data-wn="100" data-ws="+">0</b><span class="wr-u">projects</span><small>Slide kits, detail aids, SCORM courses, print and video for pharma brands across KSA, UAE and Egypt</small></div>
+      <div class="wr c2 rv"><span class="wr-k">Top genre</span><b class="wr-t">Print</b><ol><li><i>1</i>Print &amp; brochures<em>38</em></li><li><i>2</i>Presentations<em>27</em></li><li><i>3</i>E-detailers<em>14</em></li></ol></div>
+      <div class="wr c3 rv"><span class="wr-k">Top client</span><b class="wr-t">Hikma</b><ol><li><i>1</i>Hikma<em>13</em></li><li><i>2</i>PPI<em>8</em></li><li><i>3</i>SAJA<em>5</em></li></ol></div>
+      <div class="wr c4 rv"><span class="wr-k">Most played AI tool</span><b class="wr-t">ChatGPT</b><ol><li><i>1</i>ChatGPT<em>21</em></li><li><i>2</i>Claude<em>14</em></li><li><i>3</i>Magnific<em>11</em></li></ol></div>
+      <div class="wr c5 rv"><span class="wr-k">New in my band</span><b class="wr-t">2 new teams</b><small>Anchor Global Medical Affairs (Feb) and MedX (May), plus Claude as my AI production team.</small></div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="sh rv"><h2>Case studies<small>The story behind three projects: the brief, my role, the decisions and the result.</small></h2></div>
+    <div class="cs-list">
+      <article class="cs rv">
+        <button class="cs-img" onclick="openW(W.findIndex(w=>w[1]==='n_monzeva_kit'))" aria-label="Open Monzeva launch: one look across a whole campaign"><img src="img/ai/monzeva_kit_1.webp" alt="Monzeva launch: one look across a whole campaign" loading="lazy"><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button>
+        <div class="cs-body">
+          <span class="cs-n">Track 01 · Campaign</span>
+          <h3>Monzeva launch: one look across a whole campaign</h3><p class="cs-cli">SPC · empagliflozin · via MedX</p><p class="cs-pc">38-slide slide kit with a clickable menu · interactive e-detailer · banner</p>
+          <dl><dt>The brief</dt><dd>A slide kit, an e-detailer and a banner for Monzeva, all with one look and built from trial data.</dd><dt>My role</dt><dd>Concept, key visual, design of all three pieces, and a pharmacist’s review of every slide. Claude structured the trial data into charts and applied review comments under my direction.</dd></dl>
+          <details><summary>Key decisions and result</summary><ul><li>One key visual, a patient protected by a shield, carried across all three pieces, so the rep, the slides and the banner tell one story.</li><li>Trial results built as real charts from the study data, not screenshots, so every number can be checked against the references.</li><li>A clickable menu in the slide kit, so the presenter can move to any section.</li></ul><p class="cs-res"><b>Result.</b> The work went through many rounds of comments, each turned around within days, with one look kept across all three pieces.</p></details>
+        </div>
+      </article>
+      <article class="cs rv">
+        <button class="cs-img" onclick="openW(W.findIndex(w=>w[1]==='n_pantogar'))" aria-label="Open Pantogar CME series: 8 lectures, one course"><img src="img/p/n_pantogar_cover.webp" alt="Pantogar CME series: 8 lectures, one course" loading="lazy"><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button>
+        <div class="cs-body">
+          <span class="cs-n">Track 02 · eLearning</span>
+          <h3>Pantogar CME series: 8 lectures, one course</h3><p class="cs-cli">Merz · Marcyrl · via Anchor</p><p class="cs-pc">8 interactive SCORM lectures in Storyline 360 · 9:16 promo video</p>
+          <dl><dt>The brief</dt><dd>Turn 8 recorded speaker lectures on hair health into an interactive CME course for doctors.</dd><dt>My role</dt><dd>Course structure, the Storyline build, interactions and navigation, and the promo video. Claude wrote the code that builds and animates the promo.</dd></dl>
+          <details><summary>Key decisions and result</summary><ul><li>The same player, menu and layout across all 8 lectures, so doctors learn the navigation once.</li><li>A vertical 9:16 promo cut from the lectures.</li></ul><p class="cs-res"><b>Result.</b> 8 SCORM lectures with one consistent player, plus a promo video for the series.</p></details>
+        </div>
+      </article>
+      <article class="cs rv">
+        <button class="cs-img" onclick="openW(W.findIndex(w=>w[1]==='n_evatoc'))" aria-label="Open Evatoc"><img src="img/ai/evatoc_cover.webp" alt="Evatoc e-detailer" loading="lazy"><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button>
+        <div class="cs-body">
+          <span class="cs-n">Track 03 · E-detailer</span>
+          <h3>Evatoc: one key, many possibilities</h3><p class="cs-cli">Evatoc · everolimus · via Marvel</p><p class="cs-pc">Interactive e-detailer · 53 slides with a menu, tabs and pop-up references</p>
+          <dl><dt>The brief</dt><dd>An interactive e-detailer for Evatoc (everolimus) that presents its different indications in one clear visit.</dd><dt>My role</dt><dd>The concept, the key visual and the design of every slide, with working navigation.</dd></dl>
+          <details><summary>Key decisions and result</summary><ul><li>One idea for the whole piece: one key that opens many doors, the way one medicine serves several indications.</li><li>A menu bar and tabs on every slide, so the rep can jump straight to the section the doctor asks about.</li><li>References and safety notes in pop-ups, so the slides stay clean and the sources are one tap away.</li></ul><p class="cs-res"><b>Result.</b> A 53-slide e-detailer that works like the original: the buttons, menu and pop-ups all work here.</p></details>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section id="work">
     <div class="sh rv"><h2>Playlists<small>Selected work, grouped like albums. Click any card to open it.</small></h2><span class="count" id="count"></span></div>
+    <label class="srch rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search a brand, drug, client or type"><button type="button" id="qx" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
     <div class="tabs rv" id="tabs" role="tablist"></div>
     <div class="grid" id="grid"></div>
   </section>
@@ -684,13 +732,13 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
 </div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Project preview">
-  <button class="x" id="lbx" aria-label="Close">×</button>
+  <button class="x" id="lbx" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="box"><div class="meta"><span><b id="lbT"></b><small id="lbS"></small></span><a class="btn pri" id="lbA" target="_blank" rel="noopener">View full project ↗</a></div><div class="stage"><video id="lbVid" muted loop playsinline controls style="display:none"></video><img id="lbImg" alt=""><button class="nav2 l" id="gp" aria-label="Previous image">‹</button><button class="nav2 r" id="gn" aria-label="Next image">›</button><span class="cnt" id="gc"></span></div><div class="thumbs" id="th"></div><div class="how" id="lbHow"></div></div>
 </div>
 
 <div class="av" id="av" role="dialog" aria-modal="true" aria-label="Project viewer">
   <div class="box">
-    <div class="view"><button class="x" id="avx" aria-label="Close">×</button><div class="pane" id="avPane"></div>
+    <div class="view"><button class="x" id="avx" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="pane" id="avPane"></div>
       <div class="ctl" id="avCtl"><button id="avPrev" aria-label="Previous page">‹</button><span id="avNum"></span><button id="avNext" aria-label="Next page">›</button></div></div>
     <div class="aside" id="avSide"></div>
   </div>
@@ -711,7 +759,7 @@ const W=[
  ['deck','n_nadx','NAD+X in Aesthetic Gynaecology','MedX · animated lecture deck','','',{pdf:'docs/nadx.pdf',key:'nadx'}],
  ['deck','n_kenzal','Kenzal Influencer Bundles','Kenzal · via MedX · Arabic','','',{pdf:'docs/kenzal.pdf',key:'kenzal'}],
  ['deck','n_medx_report','Snapchat Growth Plan','Promanova · via MedX · Arabic','','',{pdf:'docs/medx_report.pdf',key:'medx_report'}],
- ['scorm','n_pantogar','Pantogar CME Lecture Series','Hikma · Merz · 8 interactive lectures','','8 lectures',{htmls:['https://phkero.github.io/courses/pantogar-1/story.html','https://phkero.github.io/courses/pantogar-2/story.html','https://phkero.github.io/courses/pantogar-3/story.html','https://phkero.github.io/courses/pantogar-4/story.html','https://phkero.github.io/courses/pantogar-5/story.html','https://phkero.github.io/courses/pantogar-6/story.html','https://phkero.github.io/courses/pantogar-7/story.html','https://phkero.github.io/courses/pantogar-8/story.html'],label:'Lecture'}],
+ ['scorm','n_pantogar','Pantogar CME Lecture Series','Merz · Marcyrl · via Anchor · 8 interactive lectures','','8 lectures',{htmls:['https://phkero.github.io/courses/pantogar-1/story.html','https://phkero.github.io/courses/pantogar-2/story.html','https://phkero.github.io/courses/pantogar-3/story.html','https://phkero.github.io/courses/pantogar-4/story.html','https://phkero.github.io/courses/pantogar-5/story.html','https://phkero.github.io/courses/pantogar-6/story.html','https://phkero.github.io/courses/pantogar-7/story.html','https://phkero.github.io/courses/pantogar-8/story.html'],label:'Lecture'}],
  ['scorm','n_htn','Hypertension Modules 3 & 4','AstraZeneca · via Dr. Noura','','2 modules',{htmls:['https://phkero.github.io/courses/htn-3/story.html','https://phkero.github.io/courses/htn-4/story.html'],label:'Module',first:3}],
  ['scorm','n_triplex','Triplex B™','Jamjoom Pharma · interactive course','','',{html:'scorm/triplex/story.html'}],
  ['edet','n_ozempic','Ozempic E-detailer','Novo Nordisk · via Dr. Noura · interactive','','',{pdf:'docs/ozempic.pdf',key:'ozempic'}],
@@ -777,12 +825,16 @@ const $=s=>document.querySelector(s), grid=$('#grid'), tabs=$('#tabs');
 let cur='all';
 const VIDS={n_anchor_promo:'vid/n_anchor_promo.mp4',27:'vid/27sq.mp4',28:'vid/28sq.mp4',29:'vid/29sq.mp4',30:'vid/30.mp4',31:'vid/31.mp4',33:'vid/33.mp4'};
 const ICON_PG='<svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5z"/></svg>';
-const COVER={"n_em_fastum": "p/n_em_fastum_cover.webp", "n_em_bergo": "p/n_em_bergo_cover.webp", "n_em_roxonin": "p/n_em_roxonin_cover.webp"};const FEAT={"deck": [12, 9, 10], "scorm": [20, 17, 18], "edet": [24], "motion": [28, 27, 33], "social": [35], "print": [37, 42, 44]};
+const COVER={"n_pantogar": "p/n_pantogar_cover.webp", "n_em_fastum": "p/n_em_fastum_cover.webp", "n_em_bergo": "p/n_em_bergo_cover.webp", "n_em_roxonin": "p/n_em_roxonin_cover.webp"};const FEAT={"deck": [12, 9, 10], "scorm": [20, 17, 18], "edet": [24], "motion": [28, 27, 33], "social": [35], "print": [37, 42, 44]};
+const PGN={"abroten": 33, "abroten_dropcard": 2, "adboard": 11, "celevia": 5, "copudix": 13, "d10": 28, "d11": 40, "d12": 29, "d13": 13, "d14": 89, "d15": 9, "d9": 75, "dara": 13, "dentx": 15, "dentx_inv": 1, "evatoc": 53, "fastum": 4, "hikma_std": 1, "hs": 8, "hyfresh": 29, "invite": 12, "kenzal": 20, "macro_rollup": 1, "medx_report": 9, "monzeva": 38, "monzeva_banner": 1, "monzeva_kit": 38, "nadx": 9, "nxplus": 7, "ozempic": 97, "plerus": 6, "plerus_kit": 6, "royal_flyer": 4, "sugmadon": 1, "sugmadon_da": 26, "sugmadon_flyer": 2, "sun": 13, "theraset": 25, "tofanta": 20, "tofanta_flyer": 2};
+// the badge on a card: real slide/page count, or what kind of piece it is
+function badgeTxt(w,p){const v=w[6]||{};if(v.htmls)return '';if(v.html)return 'Interactive course';if(w[0]==='edet')return 'Interactive';if(v.videos)return v.videos.length+' videos';if(v.video||VIDS[w[1]])return '';
+  const n=v.pdf?PGN[v.pdf.replace(/^docs\/|\.pdf$/g,'')]:(PICS[w[1]]||p).filter(x=>!/_cover\./.test(x)).length;if(!n||n<2)return '';return n+(w[0]==='deck'?' slides':' pages');}
 function cardHTML(w,i){const p=COVER[w[1]]?[COVER[w[1]]]:PICS[w[1]],two=p.length>1&&!VIDS[w[1]];
   return `<button class="card rv${VIDS[w[1]]?' hasv':''}" data-i="${W.indexOf(w)}" style="transition-delay:${Math.min(i,6)*60}ms">
     <span class="cv"><span class="bgb" style="background-image:url(img/${p[0]})"></span>
       <img class="${two||VIDS[w[1]]?'main':'only'}" src="img/${p[0]}" alt="${w[2]}" loading="lazy">${VIDS[w[1]]?`<video class="hv" data-src="${VIDS[w[1]]}" muted loop playsinline preload="none"></video><span class="vtag"><i></i>Video</span>`:(two?`<img class="alt" src="img/${p[1]}" alt="" loading="lazy">`:'')}
-      ${p.length>1?`<span class="pg">${ICON_PG}${p.length} pages</span>`:''}
+      ${(t=>t?`<span class="pg">${ICON_PG}${t}</span>`:'')(badgeTxt(w,p))}
       <span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></span>
     ${w[5]?`<span class="tagc">${w[5]}</span>`:''}<b>${w[2]}</b><small>${w[3]}</small></button>`;}
 function render(){
@@ -804,12 +856,19 @@ function render(){
 grid.addEventListener('mouseover',e=>{const c=e.target.closest('.card.hasv');if(!c||c.classList.contains('vplay'))return;const v=c.querySelector('video');if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().then(()=>c.classList.add('vplay')).catch(()=>{});});
 grid.addEventListener('mouseout',e=>{const c=e.target.closest('.card.hasv');if(!c||c.contains(e.relatedTarget))return;const v=c.querySelector('video');v.pause();c.classList.remove('vplay');});
 grid.addEventListener('click',e=>{const m=e.target.closest('.more');if(m){e.preventDefault();pick(m.dataset.k);document.getElementById('work').scrollIntoView({behavior:'smooth'});return}
-  const ar=e.target.closest('.arrows button');if(ar){const r=ar.closest('.shelf').querySelector('.row');r.scrollBy({left:+ar.dataset.d*r.clientWidth*.85,behavior:'smooth'});}});
+  const ar=e.target.closest('.arrows button');if(ar){const r=ar.closest('.shelf').querySelector('.row');r.scrollBy({left:+ar.dataset.d*(document.dir==='rtl'?-1:1)*r.clientWidth*.85,behavior:'smooth'});}});
 const tabList=[['all','All']].concat(Object.entries(CATS));
 tabs.innerHTML=tabList.map(([k,v])=>`<button class="tab${k==='all'?' on':''}" role="tab" data-k="${k}">${k==='all'?'':`<span class="apps sm">${CATAPPS[k].map(badge).join('')}</span>`}${v}</button>`).join('');
 $('#libnav').innerHTML=Object.entries(CATS).map(([k,v])=>`<a href="#work" data-k="${k}" class="li"><span class="apps">${CATAPPS[k].map(badge).join('')}</span><span>${v}</span></a>`).join('');
-function pick(k){cur=k;tabs.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k));$('#libnav').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.k===k));render();}
+function pick(k){cur=k;{const q=document.getElementById('q');if(q&&q.value){q.value='';document.getElementById('qx').hidden=true;}}tabs.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k));$('#libnav').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.k===k));render();}
 tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)pick(t.dataset.k)});
+// search, like Spotify: matches title, client line, type and category
+const qIn=$('#q'),qX=$('#qx');
+function search(){const q=qIn.value.trim().toLowerCase();qX.hidden=!q;if(!q){render();return}
+  const words=q.split(/\s+/),hit=W.filter(w=>{const T=window.KM_T||(x=>x),t=(w[2]+' '+w[3]+' '+(w[5]||'')+' '+CATS[w[0]]+' '+T(w[3])+' '+T(CATS[w[0]])).toLowerCase();return words.every(x=>t.includes(x))});
+  $('#count').textContent=hit.length+' projects';grid.className='grid-wrap';grid.innerHTML=`<h4 class="fh">${hit.length?`${hit.length} result${hit.length>1?'s':''} for “${qIn.value.trim().replace(/[<>&]/g,'')}”`:'No results'}</h4>`+(hit.length?`<div class="grid">${hit.map(cardHTML).join('')}</div>`:`<p class="nores">Try a brand like Hikma or Ozempic, a client like Jamjoom, or a type like SCORM, brochure or video.</p>`);
+  grid.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));}
+qIn.addEventListener('input',search);qX.addEventListener('click',()=>{qIn.value='';search();qIn.focus()});
 $('#libnav').addEventListener('click',e=>{const a=e.target.closest('a');if(a)pick(a.dataset.k)});
 // lightbox
 const lb=$('#lb');
@@ -921,7 +980,7 @@ async function renderPage(){const t=++V.tok;setNum();
   pane.className='pane'+(tall?' tall':'');pane.innerHTML='';pane.appendChild(wrap);pane.scrollTop=0}
 function fitV(v){const W=pane.clientWidth-28,H=pane.clientHeight-28-47,k=Math.min(W/v.videoWidth,H/v.videoHeight);v.style.width=Math.round(v.videoWidth*k)+'px';v.style.height=Math.round(v.videoHeight*k)+'px'}
 function go(d){if(!V.n)return;if(V.vids){V.i=(V.i+d+V.n)%V.n;V.play();return}if(V.seq){const p=posInSeq(),pop=!V.seq.includes(V.i);const q=pop&&d<0?p:Math.max(0,Math.min(V.seq.length-1,p+d));V.i=V.seq[q]}else V.i=Math.max(0,Math.min(V.n-1,V.i+d));renderPage()}
-async function openAI(i){const a=AIW[i];
+async function openAI(i){const a=AIW[i];queueMicrotask(()=>upNext('ai',i));
   $('#avSide').innerHTML=`<span class="typ">${a[1]}</span><h3>${a[2]}</h3><p class="cli">${a[3]}</p>
    <div><h5>Workflow steps</h5><span class="sd">${[0,1,2,3].map(k=>`<i class="${k===3||a[4].includes(k+1)?'on':''}" title="${STEPS[k][0]}"></i>`).join('')}</span></div>
    <div><h5>How AI was used</h5><ol>${a[6].map(s=>`<li>${s}</li>`).join('')}</ol></div>
@@ -939,7 +998,16 @@ async function viewIn(v,key,title){
   pane.className='pane';pane.innerHTML='<p class="load">Loading the full file…</p>';$('#avNum').textContent='';
   try{await loadPdfJs();const doc=await pdfjsLib.getDocument(v.pdf+AIV).promise;V.doc=doc;V.n=doc.numPages;V.seq=(typeof SEQ!=='undefined'&&SEQ[key])||null;V.lock=(typeof LOCK!=='undefined'&&LOCK[key])||null;renderPage()}
   catch(e){pane.innerHTML=`<p class="load">The file could not load here. <a href="${v.pdf}" target="_blank" rel="noopener" style="color:var(--g)">Open it in a new tab</a>.</p>`}}
-function openView(w){const v=w[6];const ext=v.html||(v.htmls&&v.htmls[0]);
+// "Up next" in the viewer: the next pieces of the same kind, like the queue in Spotify
+function upNext(kind,i){let list;
+  if(kind==='ai'){list=AIW.map((a,j)=>j).filter(j=>j!==i);list=list.slice(list.findIndex(j=>j>i)>=0?list.findIndex(j=>j>i):0).concat(list).slice(0,4)
+    .map(j=>{const im=document.querySelector(`#aigrid .card[data-ai="${j}"] img`);return {t:AIW[j][2],s:AIW[j][3],img:im?im.getAttribute('src'):'',go:()=>openAI(j)}})}
+  else{const w=W[i],same=W.map((x,j)=>j).filter(j=>j!==i&&W[j][0]===w[0]&&W[j][6]);const k=same.findIndex(j=>j>i);list=(k>=0?same.slice(k).concat(same.slice(0,k)):same).slice(0,4)
+    .map(j=>({t:W[j][2],s:W[j][3],img:'img/'+(COVER[W[j][1]]||PICS[W[j][1]][0]),go:()=>openW(j)}))}
+  if(!list.length)return;const box=document.createElement('div');box.className='upn';box.innerHTML='<h5>Up next</h5>';
+  list.forEach(it=>{const b=document.createElement('button');b.className='upi';b.innerHTML=`<img src="${it.img}" alt="" loading="lazy"><span><b>${it.t}</b><small>${it.s}</small></span>`;b.onclick=it.go;box.appendChild(b)});
+  $('#avSide').appendChild(box)}
+function openView(w){const v=w[6];queueMicrotask(()=>upNext('w',W.indexOf(w)));const ext=v.html||(v.htmls&&v.htmls[0]);
   $('#avSide').innerHTML=`<span class="typ">${CATS[w[0]]}</span><h3>${w[2]}</h3><p class="cli">${w[3]}</p>`+(v.pdf?`<p class="note">Click the buttons inside the file: they work like the original. Later pages are marked confidential.</p>`:'')+(ext?`<p class="note">Interactive course: click, play and navigate as a learner would.${v.full?'':' The preview stops after the first 15 slides; the rest is the client’s confidential content.'}</p>`:'');
   av.classList.add('open');document.body.style.overflow='hidden';$('#avx').focus();$('#npT').textContent=w[2];V={doc:null,n:0,i:0,imgs:null,vids:null,seq:null,tok:V.tok+1};$('#avCtl').style.display='';
   viewIn(v,v.key,w[2])}
@@ -958,11 +1026,11 @@ document.querySelectorAll('.stat b').forEach(b=>so.observe(b));
 const roles=['Presentation','Multimedia','eLearning','Medical'];let ri=0;
 setInterval(()=>{ri=(ri+1)%roles.length;$('#rot').textContent=roles[ri]},2200);
 // scroll progress + active nav + now playing
-const secs=['home','about','ai','work','services','clients','contact'].map(id=>document.getElementById(id));
-const names={home:'Home',about:'About',ai:'Made with AI',work:'Playlists',services:'Services',clients:'Clients',contact:'Let’s talk'};
+const secs=['home','about','ai','wrapped','cases','work','services','clients','contact'].map(id=>document.getElementById(id));
+const names={home:'Home',about:'About',ai:'Made with AI',wrapped:'Wrapped 2026',cases:'Case studies',work:'Playlists',services:'Services',clients:'Clients',contact:'Let’s talk'};
 function onScroll(){const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
   $('#trk').style.width=(p*100)+'%';const s=Math.round(p*300);$('#cur').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-  let a=secs[0];if(document.body.classList.contains('svc-on'))a=secs[4];else secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)a=s});
+  let a=secs[0];if(document.body.classList.contains('svc-on'))a=document.getElementById('services');else{secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)a=s});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)a=secs[secs.length-1];}
   document.querySelectorAll('.side>.nav a').forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+a.id));
   if(!lb.classList.contains('open'))$('#npT').textContent=names[a.id];}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -971,5 +1039,7 @@ $('#prev').onclick=()=>jump(-1);$('#next').onclick=()=>jump(1);
 $('#yr').textContent=new Date().getFullYear();
 </script>
 <script src="services.js?v=2"></script>
+<script src="i18n.js?v=4"></script>
+<script src="music.js?v=9"></script>
 </body>
 </html>
