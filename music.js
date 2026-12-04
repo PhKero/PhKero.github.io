@@ -59,6 +59,44 @@
   if (still) lyr.forEach(function (s) { s.classList.add('on'); });
   else { var lq = 0; addEventListener('scroll', function () { if (!lq) lq = requestAnimationFrame(function () { lq = 0; lyrics(); }); }, { passive: true }); lyrics(); }
 
+  // ---------- green underlines: key phrases about me get underlined at random, only where the visitor is looking ----------
+  (function () {
+    var AR = document.documentElement.classList.contains('ar');
+    var P = AR ? ['عروض تقديمية واضحة', 'ست سنوات في الاتصالات الطبية', 'الذكاء الاصطناعي التوليدي جزء من عملي اليومي', 'صيدلي مرخّص',
+      'أقرأ العلم، لا الشرائح فقط', 'أنفّذ ملاحظات المراجعة الطبية بسرعة', 'أفهم آليات العمل ونتائج الدراسات والبيانات قبل أن أصمّمها',
+      'ليبقى حجم العمل الكبير بجودة عالية', 'مديرًا إبداعيًا لخط إنتاج بالذكاء الاصطناعي', 'أراجع كل قطعة وأتأكد من خلوّها من الأخطاء', 'أراجع المحتوى العلمي بنفسي',
+      'جاهزًا للمراجعة الطبية ومراجعة الهوية']
+      : ['clear presentations', 'Six years in medical communications', 'generative AI built into my daily workflow', 'licensed pharmacist',
+      'I read the science, not just the slides', 'turn around medical-review comments quickly', 'I understand mechanisms, endpoints and data before I design them',
+      'high volume stays high quality', 'creative director of an AI production line', 'I review every piece and make sure there are no mistakes', 'I check the science myself',
+      'ready for medical and brand review'];
+    var boxes = document.querySelectorAll('.hero .lead, #about .intro, #about .why, .ai-intro');
+    var hls = [];
+    boxes.forEach(function (box) {
+      P.forEach(function (ph) {
+        var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), n;
+        while ((n = w.nextNode())) {
+          var i = n.nodeValue.indexOf(ph); if (i < 0 || n.parentElement.closest('.hl')) continue;
+          var mid = n.splitText(i); mid.splitText(ph.length);
+          var s = document.createElement('span'); s.className = 'hl'; mid.parentNode.insertBefore(s, mid); s.appendChild(mid); hls.push(s); break;
+        }
+      });
+    });
+    if (!hls.length || still) return;
+    function visible(s) { var r = s.getBoundingClientRect(); return r.width && r.top > innerHeight * 0.08 && r.bottom < innerHeight * 0.88; }
+    setInterval(function () {
+      if (document.hidden) return;
+      var on = hls.filter(function (s) { return s.classList.contains('on'); });
+      if (on.length >= 2) return;
+      var pool = hls.filter(function (s) { return !s.classList.contains('on') && !s.dataset.cool && visible(s); });
+      if (!pool.length) return;
+      var s = pool[Math.floor(Math.random() * pool.length)];
+      s.classList.add('on'); s.dataset.cool = 1;
+      setTimeout(function () { s.classList.remove('on'); }, 3200 + Math.random() * 1200);
+      setTimeout(function () { delete s.dataset.cool; }, 9000);
+    }, 1300);
+  })();
+
   // ---------- Wrapped: the big number counts up when the card comes into view ----------
   var wo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var b = e.target, n = +b.dataset.wn, suf = b.dataset.ws || '', t0 = 0; wo.unobserve(b);
     if (still) { b.textContent = n + suf; return; }

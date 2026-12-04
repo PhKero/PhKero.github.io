@@ -251,3 +251,8 @@ body.svc-on main>section:not(.svc-view),body.svc-on main>footer{display:none}
   .artist .listen{bottom:94px;padding:8px 12px}.artist .listen small{display:none}
   #contact .ct b{font-size:13px}
 }
+
+/* green underline that draws under key phrases about me (music.js picks visible ones at random) */
+.hl{background:linear-gradient(90deg,var(--g),#1ED760) no-repeat 0 100%/0% 3px;padding-bottom:3px;transition:background-size .9s cubic-bezier(.6,0,.2,1),color .4s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl.on{background-size:100% 3px;color:#fff}
+html.ar .hl{background-position:100% 100%}
