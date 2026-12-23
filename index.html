@@ -366,7 +366,7 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
 .grid-wrap{display:block}.grid-wrap .grid{margin-bottom:8px}.fh{display:flex;align-items:center;gap:8px;margin:6px 0 14px;font-size:15px;font-weight:800;letter-spacing:.3px;color:#fff}.fh svg{color:var(--g)}.grid.feat{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.grid.feat .card{background:linear-gradient(180deg,#1d2a22,#161616)}
 .av .side-cta{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:var(--g);font-weight:700;font-size:13px}
 </style>
-<link rel="stylesheet" href="services.css?v=25">
+<link rel="stylesheet" href="services.css?v=27">
 <link rel="stylesheet" href="rtl.css?v=8">
 </head>
 <body>
@@ -785,8 +785,8 @@ const W=[
  ['print','n_monzeva_banner','Monzeva Banner','SPC · via MedX','','',{pdf:'docs/monzeva_banner.pdf',key:'monzeva_banner'}],
  ['print','n_celevia','Celevia Brochure','MedX · aesthetics','','',{pdf:'docs/celevia.pdf',key:'celevia'}],
  ['print','n_macro_rollup','Macro Roll-up','Macro · via Anchor','','',{pdf:'docs/macro_rollup.pdf',key:'macro_rollup'}],
- ['deck',9,'PMO Operating Guide (Arabic)','Saudi government entity · via Experts Unit','','',{pdf:'docs/d9.pdf',key:'d9'}],
- ['deck',10,'Experts Unit Company Profile','Consulting company · Arabic & English','','',{pdf:'docs/d10.pdf',key:'d10'}],
+ ['deck',9,'PMO Operating Guide (Arabic)','Saudi government entity · via Experts Unit','','',{pdf:'docs/d9.pdf',key:'d9',gs:'1GRv2njMPDoX_hc6O294wZzRYlUoJrM-KTGmQo5PiSEQ'}],
+ ['deck',10,'Experts Unit Company Profile','Consulting company · Arabic & English','','',{pdf:'docs/d10.pdf',key:'d10',gs:'1V_eOwb5vhdOtN-WKuKcT0FCG8L4RwVftE_nfjGT9Nug'}],
  ['deck',14,'Tabuk Pharmaceuticals Proposal','Business proposal deck · KSA','','',{pdf:'docs/d14.pdf',key:'d14'}],
  ['deck',11,'Nevilob (Valsartan) Slide Kit','Cardiology medical slide kit','','',{pdf:'docs/d11.pdf',key:'d11'}],
  ['deck',12,'Pomalidomide','Oncology medical presentation','','',{pdf:'docs/d12.pdf',key:'d12'}],
@@ -1008,7 +1008,7 @@ function upNext(kind,i){let list;
   list.forEach(it=>{const b=document.createElement('button');b.className='upi';b.innerHTML=`<img src="${it.img}" alt="" loading="lazy"><span><b>${it.t}</b><small>${it.s}</small></span>`;b.onclick=it.go;box.appendChild(b)});
   $('#avSide').appendChild(box)}
 function openView(w){const v=w[6];queueMicrotask(()=>upNext('w',W.indexOf(w)));const ext=v.html||(v.htmls&&v.htmls[0]);
-  $('#avSide').innerHTML=`<span class="typ">${CATS[w[0]]}</span><h3>${w[2]}</h3><p class="cli">${w[3]}</p>`+(v.pdf?`<p class="note">Click the buttons inside the file: they work like the original. Later pages are marked confidential.</p>`:'')+(ext?`<p class="note">Interactive course: click, play and navigate as a learner would.${v.full?'':' The preview stops after the first 15 slides; the rest is the client’s confidential content.'}</p>`:'');
+  $('#avSide').innerHTML=`<span class="typ">${CATS[w[0]]}</span><h3>${w[2]}</h3><p class="cli">${w[3]}</p>`+(w[0]==='deck'?`<p class="tool"><span class="apps"><span class="app">P</span>${v.gs?'<span class="app">GS</span>':''}</span>${v.gs?`<span><span>PowerPoint / Google Slides</span><br><a href="https://docs.google.com/presentation/d/${v.gs}/preview" target="_blank" rel="noopener">Open in Google Slides</a></span>`:'<span>PowerPoint</span>'}</p>`:'')+(v.pdf?`<p class="note">Click the buttons inside the file: they work like the original. Later pages are marked confidential.</p>`:'')+(ext?`<p class="note">Interactive course: click, play and navigate as a learner would.${v.full?'':' The preview stops after the first 15 slides; the rest is the client’s confidential content.'}</p>`:'');
   av.classList.add('open');document.body.style.overflow='hidden';$('#avx').focus();$('#npT').textContent=w[2];V={doc:null,n:0,i:0,imgs:null,vids:null,seq:null,tok:V.tok+1};$('#avCtl').style.display='';
   viewIn(v,v.key,w[2])}
 function closeAI(){av.classList.remove('open');document.body.style.overflow='';V.tok++;pane.innerHTML=''}
@@ -1039,7 +1039,7 @@ $('#prev').onclick=()=>jump(-1);$('#next').onclick=()=>jump(1);
 $('#yr').textContent=new Date().getFullYear();
 </script>
 <script src="services.js?v=2"></script>
-<script src="i18n.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
 <script src="music.js?v=10"></script>
 </body>
 </html>
