@@ -260,3 +260,13 @@ body.svc-on main>section:not(.svc-view),body.svc-on main>footer{display:none}
 .hl.on{background-size:100% 3px;color:#fff}
 html.ar .hl{background-position:100% 100%}
 .av .aside .tool{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.45;color:#d1d5d8}.av .aside .tool .apps{flex:none;margin:0}.av .aside .tool a{color:var(--g);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* two versions of a deck: switch in the viewer, small app badges on the cards */
+.vsw{box-sizing:border-box;width:100%;display:flex;gap:4px;padding:4px;border-radius:12px;background:#1f1f1f;max-width:380px}
+.vsw button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:44px;padding:8px 6px;border:0;border-radius:9px;background:none;color:#c9cdd0;font-family:inherit;font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.vsw button:hover{color:#fff;background:#2a2a2a}.vsw button.on{background:var(--g);color:#0b0b0b}.vsw button.on .app{background:#0b0b0b;color:#fff}
+.vsw button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.gsf{border:0;border-radius:6px;background:#000;display:block}
+.card .vb{position:absolute;right:12px;top:12px;z-index:2;display:flex;gap:4px;direction:ltr;transition:opacity .2s}
+.card .vb .app{width:24px;height:24px;font-size:10px;background:rgba(0,0,0,.78);color:#fff;border:1px solid rgba(255,255,255,.28)}
+html.ar .card .vb{right:auto;left:12px}
+.card .vb .app{box-sizing:border-box;width:26px;height:26px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#2BFF88;border:1.5px solid #2BFF88;box-shadow:0 0 8px rgba(43,255,136,.45),inset 0 0 5px rgba(43,255,136,.22);text-shadow:0 0 6px rgba(43,255,136,.6)}

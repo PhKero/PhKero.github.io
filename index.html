@@ -366,7 +366,7 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
 .grid-wrap{display:block}.grid-wrap .grid{margin-bottom:8px}.fh{display:flex;align-items:center;gap:8px;margin:6px 0 14px;font-size:15px;font-weight:800;letter-spacing:.3px;color:#fff}.fh svg{color:var(--g)}.grid.feat{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.grid.feat .card{background:linear-gradient(180deg,#1d2a22,#161616)}
 .av .side-cta{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:var(--g);font-weight:700;font-size:13px}
 </style>
-<link rel="stylesheet" href="services.css?v=27">
+<link rel="stylesheet" href="services.css?v=33">
 <link rel="stylesheet" href="rtl.css?v=8">
 </head>
 <body>
@@ -788,10 +788,10 @@ const W=[
  ['deck',9,'PMO Operating Guide (Arabic)','Saudi government entity · via Experts Unit','','',{pdf:'docs/d9.pdf',key:'d9',gs:'1GRv2njMPDoX_hc6O294wZzRYlUoJrM-KTGmQo5PiSEQ'}],
  ['deck',10,'Experts Unit Company Profile','Consulting company · Arabic & English','','',{pdf:'docs/d10.pdf',key:'d10',gs:'1V_eOwb5vhdOtN-WKuKcT0FCG8L4RwVftE_nfjGT9Nug'}],
  ['deck',14,'Tabuk Pharmaceuticals Proposal','Business proposal deck · KSA','','',{pdf:'docs/d14.pdf',key:'d14'}],
- ['deck',11,'Nevilob (Valsartan) Slide Kit','Cardiology medical slide kit','','',{pdf:'docs/d11.pdf',key:'d11'}],
- ['deck',12,'Pomalidomide','Oncology medical presentation','','',{pdf:'docs/d12.pdf',key:'d12'}],
- ['deck',13,'Medico-Legal Services Proposal','Healthcare proposal deck · KSA','','',{pdf:'docs/d13.pdf',key:'d13'}],
- ['deck',15,'Executive Deck','Consulting-style concept deck','','Concept',{pdf:'docs/d15.pdf',key:'d15'}],
+ ['deck',11,'Nevilob (Valsartan) Slide Kit','Cardiology medical slide kit','','',{pdf:'docs/d11.pdf',key:'d11',gs:'16_17GC1M0s7Lr8_9yvy2_bqOEzgZU90xifSO5QcStzc'}],
+ ['deck',12,'Pomalidomide','Oncology medical presentation','','',{pdf:'docs/d12.pdf',key:'d12',gs:'1---yJCiX2jbUJiKYfrZufQ0xUk69aSzYnzbwV2aVPeQ'}],
+ ['deck',13,'Medico-Legal Services Proposal','Healthcare proposal deck · KSA','','',{pdf:'docs/d13.pdf',key:'d13',gs:'1DLeXyj0mbNdKrRcWfvSNQrSHn8KKHxwBAqD21uHZt0w'}],
+ ['deck',15,'Executive Deck','Consulting-style concept deck','','Concept',{pdf:'docs/d15.pdf',key:'d15',gs:'1hHNiGmGsMCxTcJAW4VZ5cXXZGETlyOsBBlZQ28mflo8'}],
  ['scorm',17,'Diamon™','Jamjoom Pharma · SCORM course','','',{html:'https://scorm.marvelwall.com/Jamjoom/diamon/Diamon%e2%84%a2/',full:1}],
  ['scorm',18,'Interventional Pain Management','Tebzone · CME module','','',{html:'https://scorm.marvelwall.com/tebzone/pain_management/module5_interventional_pain_management_techniques/',full:1}],
  ['scorm',19,'Hepavir','SPIMACO · eLearning module','','',{html:'https://scorm.marvelwall.com/spimaco/hepavir/sample/1/',full:1}],
@@ -834,7 +834,7 @@ function cardHTML(w,i){const p=COVER[w[1]]?[COVER[w[1]]]:PICS[w[1]],two=p.length
   return `<button class="card rv${VIDS[w[1]]?' hasv':''}" data-i="${W.indexOf(w)}" style="transition-delay:${Math.min(i,6)*60}ms">
     <span class="cv"><span class="bgb" style="background-image:url(img/${p[0]})"></span>
       <img class="${two||VIDS[w[1]]?'main':'only'}" src="img/${p[0]}" alt="${w[2]}" loading="lazy">${VIDS[w[1]]?`<video class="hv" data-src="${VIDS[w[1]]}" muted loop playsinline preload="none"></video><span class="vtag"><i></i>Video</span>`:(two?`<img class="alt" src="img/${p[1]}" alt="" loading="lazy">`:'')}
-      ${(t=>t?`<span class="pg">${ICON_PG}${t}</span>`:'')(badgeTxt(w,p))}
+      ${(t=>t?`<span class="pg">${ICON_PG}${t}</span>`:'')(badgeTxt(w,p))}${w[0]==='deck'?`<span class="vb">${badge('pp')}${w[6]&&w[6].gs?badge('gs'):''}</span>`:''}
       <span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></span>
     ${w[5]?`<span class="tagc">${w[5]}</span>`:''}<b>${w[2]}</b><small>${w[3]}</small></button>`;}
 function render(){
@@ -995,9 +995,9 @@ async function viewIn(v,key,title){
   if(v.embeds){V.vids=v.embeds;V.n=V.vids.length;V.i=0;$('#avCtl').style.display='';const play=()=>{setNum();const id=V.vids[V.i],r=1.25,H=Math.min(pane.clientHeight-28,760)-46,w=Math.max(280,Math.min(pane.clientWidth-28,Math.round(H/1.25))),mh=Math.round(w*r);pane.className='pane';pane.innerHTML=`<div class="igf" style="width:${w}px"><div class="igh"><span class="iga"><img src="img/ai/logos/w_ait.png" alt=""></span><b>omega3_ait</b><a href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener">View on Instagram ↗</a></div><div class="igm"><div class="igc" style="height:${mh}px"><iframe src="https://www.instagram.com/reel/${id}/embed" title="${title} reel ${V.i+1}" style="width:400px;height:${Math.round(400*r)+400}px;margin-top:${-54*w/400}px;transform:scale(${w/400});transform-origin:0 0" allowfullscreen scrolling="no"></iframe></div></div></div>`};V.play=play;play();return}
   if(v.videos){V.vids=v.videos;V.n=V.vids.length;V.i=0;$('#avCtl').style.display='';const play=()=>{setNum();pane.className='pane';pane.innerHTML=v.ig?`<div class="igf"><div class="igh"><span class="iga"><img src="img/ai/logos/w_ait.png" alt=""></span><b>${v.ig[0]}</b><a href="https://www.instagram.com/reel/${v.ig[1][V.i]}/" target="_blank" rel="noopener">View on Instagram ↗</a></div><video src="${V.vids[V.i]}" controls autoplay playsinline style="display:block;width:${Math.min(pane.clientWidth-28,pane.clientHeight-75)}px" onloadedmetadata="fitV(this)"></video></div>`:`<video src="${V.vids[V.i]}" controls autoplay playsinline style="max-height:${pane.clientHeight-28}px"></video>`};V.play=play;play();return}
   if(v.imgs){V.imgs=v.imgs;V.n=V.imgs.length;$('#avCtl').style.display=V.n>1?'':'none';renderPage();return}
-  pane.className='pane';pane.innerHTML='<p class="load">Loading the full file…</p>';$('#avNum').textContent='';
-  try{await loadPdfJs();const doc=await pdfjsLib.getDocument(v.pdf+AIV).promise;V.doc=doc;V.n=doc.numPages;V.seq=(typeof SEQ!=='undefined'&&SEQ[key])||null;V.lock=(typeof LOCK!=='undefined'&&LOCK[key])||null;renderPage()}
-  catch(e){pane.innerHTML=`<p class="load">The file could not load here. <a href="${v.pdf}" target="_blank" rel="noopener" style="color:var(--g)">Open it in a new tab</a>.</p>`}}
+  pane.className='pane';pane.innerHTML='<p class="load">Loading the full file…</p>';$('#avNum').textContent='';const tk=V.tok;
+  try{await loadPdfJs();const doc=await pdfjsLib.getDocument(v.pdf+AIV).promise;if(tk!==V.tok)return;V.doc=doc;V.n=doc.numPages;V.seq=(typeof SEQ!=='undefined'&&SEQ[key])||null;V.lock=(typeof LOCK!=='undefined'&&LOCK[key])||null;renderPage()}
+  catch(e){if(tk!==V.tok)return;pane.innerHTML=`<p class="load">The file could not load here. <a href="${v.pdf}" target="_blank" rel="noopener" style="color:var(--g)">Open it in a new tab</a>.</p>`}}
 // "Up next" in the viewer: the next pieces of the same kind, like the queue in Spotify
 function upNext(kind,i){let list;
   if(kind==='ai'){list=AIW.map((a,j)=>j).filter(j=>j!==i);list=list.slice(list.findIndex(j=>j>i)>=0?list.findIndex(j=>j>i):0).concat(list).slice(0,4)
@@ -1008,15 +1008,22 @@ function upNext(kind,i){let list;
   list.forEach(it=>{const b=document.createElement('button');b.className='upi';b.innerHTML=`<img src="${it.img}" alt="" loading="lazy"><span><b>${it.t}</b><small>${it.s}</small></span>`;b.onclick=it.go;box.appendChild(b)});
   $('#avSide').appendChild(box)}
 function openView(w){const v=w[6];queueMicrotask(()=>upNext('w',W.indexOf(w)));const ext=v.html||(v.htmls&&v.htmls[0]);
-  $('#avSide').innerHTML=`<span class="typ">${CATS[w[0]]}</span><h3>${w[2]}</h3><p class="cli">${w[3]}</p>`+(w[0]==='deck'?`<p class="tool"><span class="apps"><span class="app">P</span>${v.gs?'<span class="app">GS</span>':''}</span>${v.gs?`<span><span>PowerPoint / Google Slides</span><br><a href="https://docs.google.com/presentation/d/${v.gs}/preview" target="_blank" rel="noopener">Open in Google Slides</a></span>`:'<span>PowerPoint</span>'}</p>`:'')+(v.pdf?`<p class="note">Click the buttons inside the file: they work like the original. Later pages are marked confidential.</p>`:'')+(ext?`<p class="note">Interactive course: click, play and navigate as a learner would.${v.full?'':' The preview stops after the first 15 slides; the rest is the client’s confidential content.'}</p>`:'');
+  $('#avSide').innerHTML=`<span class="typ">${CATS[w[0]]}</span><h3>${w[2]}</h3><p class="cli">${w[3]}</p>`+(w[0]==='deck'?(v.gs?`<div class="vsw" role="group" aria-label="File version"><button type="button" class="on" data-ver="pp" aria-pressed="true"><span class="app">P</span><span>PowerPoint</span></button><button type="button" data-ver="gs" aria-pressed="false"><span class="app">GS</span><span>Google Slides</span></button></div>`:`<p class="tool"><span class="apps"><span class="app">P</span></span><span>PowerPoint</span></p>`):'')+(v.pdf?`<p class="note pdfn">Click the buttons inside the file: they work like the original. Later pages are marked confidential.</p>`:'')+(ext?`<p class="note">Interactive course: click, play and navigate as a learner would.${v.full?'':' The preview stops after the first 15 slides; the rest is the client’s confidential content.'}</p>`:'');
   av.classList.add('open');document.body.style.overflow='hidden';$('#avx').focus();$('#npT').textContent=w[2];V={doc:null,n:0,i:0,imgs:null,vids:null,seq:null,tok:V.tok+1};$('#avCtl').style.display='';
+  $('#avSide').querySelectorAll('.vsw button').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;
+    $('#avSide').querySelectorAll('.vsw button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+    const gs=b.dataset.ver==='gs',n=$('#avSide .pdfn');if(n)n.hidden=gs;gs?viewGS(v,w[2]):viewIn(v,v.key,w[2])});
   viewIn(v,v.key,w[2])}
+// Google Slides version, inside the same viewer
+function viewGS(v,title){V={doc:null,n:0,i:0,imgs:null,vids:null,seq:null,gs:1,tok:V.tok+1};$('#avCtl').style.display='none';pane.className='pane';
+  pane.innerHTML=`<iframe class="gsf" src="https://docs.google.com/presentation/d/${v.gs}/embed?start=false&loop=false" title="${title} · Google Slides" allow="fullscreen" allowfullscreen></iframe>`;fitGS()}
+function fitGS(){const f=pane.querySelector('.gsf');if(!f)return;const w=Math.min(pane.clientWidth-28,(pane.clientHeight-28-37)*16/9);f.style.width=w+'px';f.style.height=(w*9/16+37)+'px'}
 function closeAI(){av.classList.remove('open');document.body.style.overflow='';V.tok++;pane.innerHTML=''}
 aigrid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openAI(+c.dataset.ai)});
 $('#avx').onclick=closeAI;av.addEventListener('click',e=>{if(e.target===av)closeAI()});
 $('#avPrev').onclick=()=>go(-1);$('#avNext').onclick=()=>go(1);
 addEventListener('keydown',e=>{if(!av.classList.contains('open'))return;if(e.key==='Escape')closeAI();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
-addEventListener('resize',()=>{if(av.classList.contains('open')&&(V.doc||V.imgs))renderPage()});
+addEventListener('resize',()=>{if(!av.classList.contains('open'))return;if(V.gs)fitGS();else if(V.doc||V.imgs)renderPage()});
 let tx=0;pane.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});pane.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(d<0?1:-1)},{passive:true});
 // counters
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target,n=+b.dataset.n,p=b.dataset.p||'',s=b.dataset.s||'';let t0;
@@ -1039,7 +1046,7 @@ $('#prev').onclick=()=>jump(-1);$('#next').onclick=()=>jump(1);
 $('#yr').textContent=new Date().getFullYear();
 </script>
 <script src="services.js?v=2"></script>
-<script src="i18n.js?v=7"></script>
+<script src="i18n.js?v=8"></script>
 <script src="music.js?v=10"></script>
 </body>
 </html>

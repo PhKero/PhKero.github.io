@@ -180,7 +180,7 @@
     'Generated the scenes and characters with AI.': 'ولّدت المشاهد والشخصيات بالذكاء الاصطناعي.', 'Edited them into a series of reels for social media.': 'حرّرتها في سلسلة ريلز للسوشيال ميديا.',
     'Claude wrote the code that builds and animates the 9:16 promo video.': 'كتب Claude الكود الذي يبني الفيديو الترويجي 9:16 ويحرّكه.', 'Cut the speaker lectures into one course promo.': 'قطّعت محاضرات المتحدثين في فيديو ترويجي واحد للدورة.',
     // viewer
-    'Open in Google Slides': 'افتحه على Google Slides',
+    'File version': 'نسخة الملف',
     'Project viewer': 'عارض المشاريع', 'Close': 'إغلاق', 'Previous page': 'الصفحة السابقة', 'Next page': 'الصفحة التالية', 'Previous image': 'الصورة السابقة', 'Next image': 'الصورة التالية', 'Project preview': 'معاينة المشروع',
     'Click the buttons inside the file: they work like the original. Later pages are marked confidential.': 'اضغط على الأزرار داخل الملف: تعمل كالأصل. الصفحات اللاحقة مُعلَّمة بأنها سرية.',
     'Interactive course: click, play and navigate as a learner would.': 'دورة تفاعلية: اضغط وشغّل وتنقّل كما يفعل المتعلّم.',
