@@ -366,8 +366,8 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
 .grid-wrap{display:block}.grid-wrap .grid{margin-bottom:8px}.fh{display:flex;align-items:center;gap:8px;margin:6px 0 14px;font-size:15px;font-weight:800;letter-spacing:.3px;color:#fff}.fh svg{color:var(--g)}.grid.feat{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.grid.feat .card{background:linear-gradient(180deg,#1d2a22,#161616)}
 .av .side-cta{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:var(--g);font-weight:700;font-size:13px}
 </style>
-<link rel="stylesheet" href="services.css?v=23">
-<link rel="stylesheet" href="rtl.css?v=6">
+<link rel="stylesheet" href="services.css?v=25">
+<link rel="stylesheet" href="rtl.css?v=8">
 </head>
 <body>
 
@@ -436,7 +436,7 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
         <div class="panel rv">
           <h4>What I do</h4>
           <div class="svc">
-            <div><span class="apps"><span class="app">P</span></span><b>Presentations</b><small>Medical slide kits, proposals, pitch decks, company profiles, data visualization</small></div>
+            <div><span class="apps"><span class="app" title="PowerPoint">P</span><span class="app" title="Google Slides">GS</span></span><b>Presentations</b><small>PowerPoint / Google Slides. Medical slide kits, proposals, pitch decks, company profiles, data visualization</small></div>
             <div><span class="apps"><span class="app">Ai</span><span class="app">Id</span></span><b>Detail aids &amp; print</b><small>Detail aids, e-detailers, dropcards, brochures, booklets, POS materials</small></div>
             <div><span class="apps"><span class="app">SL</span></span><b>eLearning</b><small>SCORM courses in Articulate Storyline: layouts, interactions, quizzes, voice-over</small></div>
             <div><span class="apps"><span class="app">Ae</span><span class="app">AI</span></span><b>Motion &amp; AI visuals</b><small>Product animations, reels, logo reveals, AI video, 3D icon systems</small></div>
@@ -746,10 +746,10 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
 
 <script src="docs/seq.js?v=15"></script>
 <script>
-const APPS={pp:['P','#C43E1C','#fff','PowerPoint'],sl:['SL','#F25E22','#fff','Articulate Storyline'],ac:['Ac','#B30B00','#fff','Acrobat'],
+const APPS={pp:['P','#C43E1C','#fff','PowerPoint'],gs:['GS','#C43E1C','#fff','Google Slides'],sl:['SL','#F25E22','#fff','Articulate Storyline'],ac:['Ac','#B30B00','#fff','Acrobat'],
   ae:['Ae','#00005B','#9999FF','After Effects'],pr:['Pr','#00005B','#9999FF','Premiere Pro'],ps:['Ps','#001E36','#31A8FF','Photoshop'],
   ai:['Ai','#330000','#FF9A00','Illustrator'],id:['Id','#49021F','#FF3366','InDesign'],gen:['AI','#0b3d1f','#00C853','Generative AI']};
-const CATAPPS={deck:['pp','ps'],scorm:['sl','pp'],edet:['pp','ac'],motion:['ae','pr','gen'],social:['ps','ai'],email:['ps','ai'],print:['ai','ps','id']};
+const CATAPPS={deck:['pp','gs','ps'],scorm:['sl','pp'],edet:['pp','ac'],motion:['ae','pr','gen'],social:['ps','ai'],email:['ps','ai'],print:['ai','ps','id']};
 const badge=k=>{const a=APPS[k];return `<span class="app" title="${a[3]}">${a[0]}</span>`};
 const CATS={deck:'Presentations',scorm:'eLearning (SCORM)',edet:'E-detailers',motion:'Motion & Video',social:'Social Media',email:'Emailers',print:'Print'};
 const W=[
@@ -1039,7 +1039,7 @@ $('#prev').onclick=()=>jump(-1);$('#next').onclick=()=>jump(1);
 $('#yr').textContent=new Date().getFullYear();
 </script>
 <script src="services.js?v=2"></script>
-<script src="i18n.js?v=4"></script>
+<script src="i18n.js?v=5"></script>
 <script src="music.js?v=10"></script>
 </body>
 </html>

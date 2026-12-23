@@ -238,8 +238,11 @@ body.svc-on main>section:not(.svc-view),body.svc-on main>footer{display:none}
 @media(prefers-reduced-motion:reduce){.tiles .htl img,.artist .tiles,.artist .tiles i{animation:none}}
 
 /* small fixes from the QA check (4 Dec) */
-.apps .app+.app{margin-left:-4px}
-.lib .apps{min-width:68px;justify-content:flex-start}
+.apps .app+.app{margin-left:1px}
+.lib .apps{min-width:65px;justify-content:flex-start}
+.lib{overflow-x:hidden!important;scrollbar-width:thin;scrollbar-color:#3a3a3a transparent}
+.lib .nav{overflow-x:hidden}
+.lib .nav a.li{gap:6px;padding-left:6px;padding-right:2px;font-size:11.5px;white-space:nowrap}
 .row{overflow-y:hidden}
 .role .rot{min-width:0}
 #contact .ct b{overflow-wrap:anywhere}

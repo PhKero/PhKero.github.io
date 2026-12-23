@@ -7,7 +7,7 @@
 html.ar body,html.ar button,html.ar input,html.ar select,html.ar textarea{font-family:'Cairo','Montserrat',system-ui,sans-serif}
 html.ar *{letter-spacing:0!important}
 html.ar h1,html.ar h2,html.ar h3,html.ar .wr-n,html.ar .wr-t,html.ar .wr-u,html.ar .cs h3,html.ar .intro .big,html.ar .ai-intro .big,html.ar .wr li i{font-family:'Cairo','Bebas Neue',sans-serif;font-weight:800}
-html.ar h1{line-height:1.15}
+html.ar h1{line-height:1.28;padding-bottom:.2em}
 html.ar h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
 html.ar .intro .big,html.ar .ai-intro .big{font-size:clamp(24px,2.5vw,34px);line-height:1.35}
 html.ar .wr-t{font-size:clamp(26px,2.4vw,36px);line-height:1.2}
@@ -61,4 +61,4 @@ html.ar .ctab small{direction:ltr}
 html.ar .hero .stats{flex-wrap:nowrap;column-gap:18px}html.ar .hero .stat{flex:0 1 auto;min-width:0}
 html.ar .stat small{font-size:12px}
 .ltrnum{direction:ltr;unicode-bidi:isolate;display:inline-block}
-html.ar .apps .app+.app{margin-left:0;margin-right:-4px}
+html.ar .apps .app+.app{margin-left:0;margin-right:1px}
