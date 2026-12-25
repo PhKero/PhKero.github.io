@@ -1,4 +1,4 @@
-// Services: Gulf Social Studio · Medical. The proposal (#/svc-medical) and the request form (#/request/medical) open as
+// Services: Gulf Social Studio (#/svc-medical) and Gulf Deck Studio (#/svc-decks). The proposals and the request form (#/request/medical, #/request/decks) open as
 // views that replace the page. The form posts to the owner's Google Apps Script web app, which saves each request in its
 // own Drive folder, adds a row to his sheet and emails him.
 (function () {
@@ -12,7 +12,7 @@
     var h = (location.hash || '').split('/'), id = h[0] === '#' ? (h[1] === 'request' ? 'request' : h[1]) : '';
     var view = id && document.querySelector('.svc-view[data-view="' + id + '"]');
     if (h[0] === '#' && h[1] === 'services') {   // back to the Services section of the page
-      document.body.classList.remove('svc-on'); views.forEach(function (v) { v.hidden = true; });
+      document.body.classList.remove('svc-on'); views.forEach(function (v) { v.hidden = true; }); document.title = document.title.replace(/^.*· Kerollos Magdy$/, 'Kerollos Magdy · Portfolio');
       var s = document.getElementById('services'); if (s) setTimeout(function () { s.scrollIntoView({ block: 'start' }); }, 30);
       return;
     }
@@ -32,9 +32,10 @@
     var b = document.createElement('a'); b.className = 'svc-float'; b.hidden = true; b.href = '#/request/medical';
     b.innerHTML = '<span>Use this service</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
     document.body.appendChild(b);
-    function cta() { var v = document.querySelector('.svc-view[data-view="svc-medical"]'); return v && !v.hidden ? v.querySelector('.svc-cta') : null; }
+    function cta() { var v = document.querySelector('.svc-view[data-view="svc-medical"]:not([hidden]),.svc-view[data-view="svc-decks"]:not([hidden])'); return v ? v.querySelector('.svc-cta') : null; }
     function upd() {
       var c = cta(); if (!c) { b.hidden = true; return; }
+      b.href = c.querySelector('a[href^="#/request/"]').getAttribute('href');
       var r = c.getBoundingClientRect();
       b.classList.toggle('away', r.top < innerHeight * 0.8 && r.bottom > 0); b.hidden = false;
     }
@@ -47,6 +48,37 @@
     window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
     window.addEventListener('hashchange', function () { b.hidden = true; setTimeout(upd, 60); setTimeout(upd, 500); });
     setTimeout(upd, 60);
+  })();
+
+  // ---------- the decks: strips with arrows and a counter, before/after sliders, slides full size ----------
+  document.querySelectorAll('[data-deck]').forEach(function (d) {
+    var tr = d.querySelector('.dk-track'), pg = tr.children, ct = d.querySelector('.dk-count'), pv = d.querySelector('[data-prev]'), nx = d.querySelector('[data-next]');
+    function step() { return pg[0].offsetWidth + 14; }
+    function shown() { return Math.max(1, Math.round((tr.clientWidth + 14) / step())); }
+    function at() { return Math.max(0, Math.min(pg.length - 1, Math.round(Math.abs(tr.scrollLeft) / step()))); }
+    function upd() { if (!pg[0].offsetWidth) return; var k = at(), v = shown(), last = Math.min(pg.length, k + v); ct.textContent = (v > 1 ? (k + 1) + '–' + last : k + 1) + ' / ' + pg.length; pv.disabled = k === 0; nx.disabled = last >= pg.length; }
+    function go(k) { k = Math.max(0, Math.min(pg.length - shown(), k)); tr.scrollTo({ left: (getComputedStyle(tr).direction === 'rtl' ? -1 : 1) * k * step(), behavior: 'smooth' }); }
+    pv.addEventListener('click', function () { go(at() - 1); }); nx.addEventListener('click', function () { go(at() + 1); });
+    var t = 0; tr.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(upd, 60); }, { passive: true });
+    window.addEventListener('resize', upd); window.addEventListener('hashchange', function () { setTimeout(upd, 80); }); setTimeout(upd, 80);
+  });
+  document.querySelectorAll('.ba-st').forEach(function (s) { s.querySelector('input').addEventListener('input', function () { s.style.setProperty('--p', this.value + '%'); }); });
+  (function () {
+    var v = document.querySelector('.svc-view[data-view="svc-decks"]'); if (!v) return;
+    var d = document.createElement('dialog'), set = [], k = 0; d.className = 'dk-full'; d.setAttribute('aria-label', 'Slide, full size');
+    d.innerHTML = '<img alt=""><button type="button" data-c aria-label="Close">✕</button><button type="button" data-p aria-label="Previous slide">‹</button><button type="button" data-n aria-label="Next slide">›</button>';
+    document.body.appendChild(d); var im = d.querySelector('img');
+    function show(n) { k = (n + set.length) % set.length; im.src = set[k][0]; im.alt = set[k][1]; d.querySelector('[data-p]').hidden = d.querySelector('[data-n]').hidden = set.length < 2; }
+    v.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sl],[data-ba]'); if (!b) return;
+      if (b.hasAttribute('data-ba')) { set = b.getAttribute('data-ba').split(',').map(function (n) { return ['img/services/decks/' + n + '.webp', '']; }); show(0); }
+      else { var g = (b.closest('.dk-track,.dk-hero-sl,.dk-range') || v).querySelectorAll('[data-sl] img'); set = Array.prototype.map.call(g, function (i) { return [i.getAttribute('src'), i.alt]; }); show(Array.prototype.indexOf.call(g, b.querySelector('img'))); }
+      d.showModal();
+    });
+    d.querySelector('[data-p]').onclick = function () { show(k - 1); }; d.querySelector('[data-n]').onclick = function () { show(k + 1); };
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.hasAttribute('data-c')) d.close(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') show(k + 1); if (e.key === 'ArrowLeft') show(k - 1); });
+    window.addEventListener('hashchange', function () { if (d.open) d.close(); });
   })();
 
   // ---------- the form ----------
@@ -99,6 +131,19 @@
     sel.addEventListener('change', upd); upd();
   })();
 
+  // the service: social media posts or presentations; only its own questions show and are sent
+  function deck() { return form.querySelector('[name=kind]:checked').value === 'deck'; }
+  function syncKind() {
+    var on = deck() ? 'deck' : 'social';
+    form.querySelectorAll('[data-k]').forEach(function (e) { e.hidden = e.getAttribute('data-k') !== on; });
+    document.getElementById('rq-back').setAttribute('href', deck() ? '#/svc-decks' : '#/svc-medical');
+  }
+  form.querySelectorAll('[name=kind]').forEach(function (r) { r.addEventListener('change', syncKind); });
+  function preset() { var h = location.hash.split('/'); if (h[1] !== 'request') return;
+    if (form.hidden) { form.reset(); form.querySelectorAll('.flist').forEach(function (l) { l.innerHTML = ''; }); form.hidden = false; done.hidden = true; sendBtn.disabled = false; bar.hidden = true; say(''); syncOther(); }   // a new request after one was sent
+    form.querySelector('[name=kind][value=' + (h[2] === 'decks' ? 'deck' : 'social') + ']').checked = true; syncKind(); }
+  window.addEventListener('hashchange', preset); syncKind(); preset();
+
   function say(t, err) { msg.textContent = t; msg.classList.toggle('err', !!err); }
   function post(o) {
     return fetch(RQ_URL, { method: 'POST', body: JSON.stringify(o) }).then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw new Error(j.error || 'Something went wrong.'); return j; });
@@ -107,21 +152,22 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = form.elements, need = ['name', 'email', 'whatsapp', 'brand', 'posts'], miss = [];
+    var f = form.elements, dk = deck(), need = ['name', 'email', 'whatsapp', 'brand', dk ? 'slides' : 'posts'], miss = [];
     need.forEach(function (n) { if (!String(f[n].value).trim()) miss.push(f[n]); });
     if (miss.length) { say('Please fill the fields marked *.', true); miss[0].focus(); return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { say('Please check the email address.', true); f.email.focus(); return; }
     var files = [];
-    ['content', 'logo', 'pack', 'other'].forEach(function (k) { Array.prototype.forEach.call(f[k].files, function (file) { files.push({ kind: k, file: file }); }); });
+    [[dk ? 'deck_content' : 'content', 'content'], ['logo', 'logo'], ['pack', 'pack'], ['other', 'other']].concat(dk ? [['template', 'other']] : []).forEach(function (k) { Array.prototype.forEach.call(f[k[0]].files, function (file) { files.push({ kind: k[1], file: file, as: k[0] === 'template' ? 'TEMPLATE - ' + file.name : file.name }); }); });
     if (voice.blob) files.push({ kind: 'voice', file: new File([voice.blob], 'voice-note.' + voice.ext, { type: voice.blob.type }) });
     var big = files.filter(function (x) { return x.file.size > MAX; });
     if (big.length) { say(big[0].file.name + ' is larger than 25 MB. Please send a smaller file, or share a link in the notes.', true); return; }
     if (!RQ_URL) { say('The form is being connected. Please email me at ' + EMAIL + ' for now.', true); return; }
     var data = {
-      action: 'start', website_url_hp: f.website_url_hp.value, service: 'Medical', name: f.name.value, email: f.email.value,
-      whatsapp: ((f.whatsapp_cc && f.whatsapp_cc.selectedOptions[0]) ? f.whatsapp_cc.selectedOptions[0].getAttribute('data-code') + ' ' : '') + f.whatsapp.value.trim(), brand: f.brand.value, product: f.product.value, instagram: f.instagram.value, website: f.website.value,
-      campaign: values('campaign'), campaign_other: otherBox.checked ? otherText.value : '', posts: f.posts.value, sizes: values('sizes'),
-      deadline: f.deadline.value, language: f.language.value
+      action: 'start', website_url_hp: f.website_url_hp.value, service: dk ? 'Presentations · Medical' : 'Medical', name: f.name.value, email: f.email.value,
+      whatsapp: ((f.whatsapp_cc && f.whatsapp_cc.selectedOptions[0]) ? f.whatsapp_cc.selectedOptions[0].getAttribute('data-code') + ' ' : '') + f.whatsapp.value.trim(), brand: f.brand.value, product: f.product.value, instagram: dk ? '' : f.instagram.value, website: f.website.value,
+      campaign: dk ? [] : values('campaign'), campaign_other: !dk && otherBox.checked ? otherText.value : '', posts: dk ? f.slides.value : f.posts.value, sizes: dk ? [] : values('sizes'),
+      deadline: dk ? f.deck_deadline.value : f.deadline.value, language: dk ? f.deck_language.value : f.language.value,
+      slides: dk ? f.slides.value : '', deck_style: dk ? values('deck_style')[0] : ''
     };
     var steps = files.length + 2, step = 0;
     function tick(t) { step++; barI.style.width = Math.round(step / steps * 100) + '%'; if (t) say(t); }
@@ -130,10 +176,10 @@
       tick('Sending files…'); var token = r.token, chain = Promise.resolve();
       files.forEach(function (x, k) {
         chain = chain.then(function () { say('Sending ' + x.file.name + ' (' + (k + 1) + ' of ' + files.length + ')…'); return b64(x.file); })
-          .then(function (d) { return post({ action: 'file', token: token, kind: x.kind, name: x.file.name, mime: x.file.type, data: d }); })
+          .then(function (d) { return post({ action: 'file', token: token, kind: x.kind, name: x.as || x.file.name, mime: x.file.type, data: d }); })
           .then(function () { tick(); });
       });
-      return chain.then(function () { return post({ action: 'finish', token: token, notes: f.notes.value }); });
+      return chain.then(function () { return post({ action: 'finish', token: token, notes: (dk ? 'PRESENTATION: ' + f.slides.value + ' slides. Style: ' + values('deck_style')[0] + '.\n\n' : '') + f.notes.value }); });
     }).then(function () {
       tick(); form.hidden = true; done.hidden = false; done.focus(); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) {}
     }).catch(function (err) {
