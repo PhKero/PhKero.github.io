@@ -141,6 +141,7 @@
     'Brochure': 'بروشور', 'Aesthetic Pioneers · hair care': 'Aesthetic Pioneers · العناية بالشعر', 'PPI · tofacitinib': 'PPI · توفاسيتينيب', 'Flyer': 'فلاير', 'Marketing deck': 'عرض تسويقي',
     'Concept animation': 'أنيميشن فكرة', 'Product video': 'فيديو منتج', 'Ramadan reels': 'ريلز رمضان', 'SAJA · Ramadan campaign': 'SAJA · حملة رمضان', 'Social reels': 'ريلز سوشيال', 'Promo video': 'فيديو ترويجي',
     'Generated the patient characters with AI and upscaled them with Magnific.': 'ولّدت شخصيات المرضى بالذكاء الاصطناعي ورفعت جودتها بـ Magnific.',
+    'The cover concept and the detail aid are my own design.': 'فكرة الغلاف وتصميم المادة كلها من عملي.',
     'Claude structured the content and built the charts from the trial data.': 'نظّم Claude المحتوى وبنى الرسوم البيانية من بيانات الدراسة.', 'I directed the design and reviewed every slide.': 'وجّهت التصميم وراجعت كل شريحة.',
     'Generated the product setting, background and hero scene with ChatGPT.': 'ولّدت بيئة المنتج والخلفية والمشهد الرئيسي على ChatGPT.', 'Upscaled the key visuals with Magnific for print.': 'رفعت جودة الصور الرئيسية بـ Magnific للطباعة.',
     'Designed the full detail aid around the clinical content.': 'صمّمت المادة كاملة حول المحتوى السريري.', 'Generated the hero scene and product setting with ChatGPT.': 'ولّدت المشهد الرئيسي وبيئة المنتج على ChatGPT.',
