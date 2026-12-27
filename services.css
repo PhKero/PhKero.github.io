@@ -410,3 +410,40 @@ body.svc-on .nextpg{display:none}
 @keyframes kring{0%{transform:scale(.2);opacity:.95}100%{transform:scale(1.25);opacity:0}}
 @keyframes kblink{0%,45%,100%{opacity:1}70%{opacity:.25}}
 @media(max-width:760px){.rq-row,.rq-row.r3{gap:4px}.rq-row+.rq-row{margin-top:4px}}
+.pvw{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .3s;pointer-events:none}
+.card.pvon .pvw{opacity:1}
+.card .cv .pvw .pvf{grid-area:1/1;position:relative;overflow:hidden;border-radius:6px;opacity:0;transition:opacity .4s ease;box-shadow:0 10px 26px rgba(0,0,0,.55);background:#111}
+.card .cv .pvw .pvf.on{opacity:1}
+.card .cv .pvw img{position:absolute;inset:auto;left:0;top:0;margin:0;width:100%;height:auto;max-width:none;max-height:none;border-radius:0;box-shadow:none;transform-origin:0 0;transition:none}
+.card.pvon .cv>img,.card.pvon:hover .cv>img.only{opacity:0}
+.card .cv .pg,.card .cv .vtag{z-index:2}
+
+/* the moving light sits exactly on the portrait and fades with it */
+.hscene canvas.mlight,.portrait.blend canvas.mlight{position:absolute;inset:auto;margin:0;pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(#000 34%,rgba(0,0,0,0.995) 38.5%,rgba(0,0,0,0.965) 43.0%,rgba(0,0,0,0.896) 47.5%,rgba(0,0,0,0.790) 52.0%,rgba(0,0,0,0.653) 56.5%,rgba(0,0,0,0.500) 61.0%,rgba(0,0,0,0.347) 65.5%,rgba(0,0,0,0.210) 70.0%,rgba(0,0,0,0.104) 74.5%,rgba(0,0,0,0.035) 79.0%,rgba(0,0,0,0.005) 83.5%,transparent 88%);mask-image:linear-gradient(#000 34%,rgba(0,0,0,0.995) 38.5%,rgba(0,0,0,0.965) 43.0%,rgba(0,0,0,0.896) 47.5%,rgba(0,0,0,0.790) 52.0%,rgba(0,0,0,0.653) 56.5%,rgba(0,0,0,0.500) 61.0%,rgba(0,0,0,0.347) 65.5%,rgba(0,0,0,0.210) 70.0%,rgba(0,0,0,0.104) 74.5%,rgba(0,0,0,0.035) 79.0%,rgba(0,0,0,0.005) 83.5%,transparent 88%)}
+/* library rows: tool icons, name, count; Print folds open into a soft green box */
+.side .lib{padding:12px 6px 8px;scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}
+.side .lib::-webkit-scrollbar{display:none}
+.lib h6{margin:0 0 6px 8px}html.ar .lib h6{margin:0 8px 6px 0}
+.lib .nav{gap:1px;padding-bottom:16px}
+.lib .nav a.li,html.ar .lib .nav a.li{gap:8px;padding:8px;border-radius:8px;color:#d6d6d6;font-size:12px;font-weight:600;white-space:nowrap}
+.lib .nav a.li:hover,.lib .nav a.li.on{background:#1f1f1f;color:#fff}
+.lib .nav a.li.on,.lib .nav a.li.in,html.ar .lib .nav a.li.on,html.ar .lib .nav a.li.in{color:var(--g)}
+.lib .nav a.li:not(.sub){gap:9px!important;min-height:35px;padding:7px 5px!important;font-size:11.5px}html.ar .lib .nav a.li:not(.sub){font-size:10.6px;gap:8px!important}html.ar .lib .li:not(.sub) small{min-width:12px}
+.lib .nav a.li .apps{width:auto;min-width:59px;flex:none;gap:1px;transition:gap .22s ease}
+.lib .nav a.li .app{width:19px;height:19px;font-size:8px;transition:width .22s ease,height .22s ease,background .2s,color .2s,opacity .2s}
+/* pointed at or chosen: the icons grow a little and the name slides with them, so they never touch */
+.lib .nav a.li:hover .apps,.lib .nav a.li.on .apps{gap:3px}.lib .nav a.li:hover .app,.lib .nav a.li.on .app{width:21px;height:21px}
+.lib .nav a.li .apps .app+.app,html.ar .lib .nav a.li .apps .app+.app{margin:0!important}
+.lib .lt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.lib .li small{font-size:10.5px;font-weight:600;color:#8b8b8b;min-width:14px;text-align:center;flex:none}
+.lib .chev{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s}
+.lib .open .chev{transform:rotate(180deg)}
+.lib .lsub{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .28s ease,opacity .22s,visibility .28s}
+.lib .open .lsub{grid-template-rows:1fr;opacity:1;visibility:visible}
+.lib .lsub>div{overflow:hidden;min-height:0}
+.lib .lbox{margin:4px 2px 2px;padding:5px;border-radius:10px;background:rgba(30,215,96,.09);box-shadow:inset 0 0 0 1px rgba(30,215,96,.20)}
+.lib .nav a.li.sub,html.ar .lib .nav a.li.sub{padding:7px 10px;font-size:11.5px;font-weight:600;color:#cfe9d8;border-radius:7px}
+.lib .nav a.li.sub small{color:rgba(94,240,148,.75)}
+.lib .nav a.li.sub:hover{background:rgba(30,215,96,.13);color:#fff}
+.lib .nav a.li.sub.on,html.ar .lib .nav a.li.sub.on{background:rgba(30,215,96,.22);color:#fff}
+@media(prefers-reduced-motion:reduce){.lib .lsub,.lib .chev{transition:none}}

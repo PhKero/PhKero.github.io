@@ -17,6 +17,23 @@
     var cv = document.createElement('canvas'), x = cv.getContext('2d'), man = host.querySelector('img'), W, H, D, cx, cy, mw, small, desk = host.className === 'hscene', self = this;
     var lay = document.createElement('canvas'), lx = lay.getContext('2d'), sil = document.createElement('canvas'), sx = 0, sy = 0, sw = 0, sh = 0;
     cv.setAttribute('aria-hidden', 'true'); host.insertBefore(cv, host.firstChild); this.visible = true;
+    /* the light on the portrait is its own layer (img/me_light.webp holds where light can land), so it travels with the scene */
+    var lc = document.createElement('canvas'), q = lc.getContext('2d'), map = new Image(), lw = 0, lh = 0;
+    lc.className = 'mlight'; lc.setAttribute('aria-hidden', 'true'); man.insertAdjacentElement('afterend', lc); map.src = 'img/me_light.webp?v=3';
+    map.onload = function () { if (still) self.draw(2); };
+    function lamp(t) {                                         /* the lamp circles behind the shoulders: left, over the hair, right, and back */
+      var s = t * .75, x = Math.sin(s), beat = .5 + .5 * Math.sin(t * 2.1) * Math.sin(t * .9 + 1);
+      return { x: x, l: Math.pow(Math.max(0, -x), 1.2), r: Math.pow(Math.max(0, x), 1.2), up: Math.pow(Math.max(0, 1 - Math.abs(x) * 1.05), .8), p: .84 + .16 * beat };
+    }
+    function relight(t) {                                      /* three directions in one sprite (left, top, right), mixed by where the lamp is */
+      if (!map.naturalWidth || !lw) return;
+      var a = lamp(t), cw = map.naturalWidth / 3, ch = map.naturalHeight, w = [a.l, a.up, a.r], i, g, sx0 = lw * (.53 + a.x * .52);
+      q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, lw, lh); q.globalCompositeOperation = 'lighter';
+      for (i = 0; i < 3; i++) { q.globalAlpha = Math.min(1, (.10 + .90 * w[i]) * a.p); q.drawImage(map, i * cw, 0, cw, ch, 0, 0, lw, lh); }
+      q.globalAlpha = 1; q.globalCompositeOperation = 'destination-in';                      /* nearest the lamp is brightest, so it runs along the edge */
+      g = q.createRadialGradient(sx0, lh * .30, lw * .10, sx0, lh * .30, lw * .95); g.addColorStop(0, '#000'); g.addColorStop(.45, 'rgba(0,0,0,.82)'); g.addColorStop(1, 'rgba(0,0,0,.16)');
+      q.fillStyle = g; q.fillRect(0, 0, lw, lh);
+    }
     this.fit = function () {
       if (!desk) return;
       var h = hero.getBoundingClientRect(), n = hero.querySelector('h1'), art = hero.querySelector('.artist'), tl = hero.querySelector('.tiles');
@@ -52,6 +69,8 @@ if (!host.offsetWidth) { tl.removeAttribute('style'); hero.querySelectorAll('.ve
       cv.width = Math.round(W * D); cv.height = Math.round(H * D);
       lay.width = cv.width; lay.height = cv.height;
       sx = man.offsetLeft - cv.offsetLeft; sy = man.offsetTop - cv.offsetTop; sw = man.offsetWidth; sh = man.offsetHeight;
+      lw = lc.width = Math.round(Math.min(sw * D, 900)); lh = lc.height = Math.round(lw * sh / sw);
+      lc.style.width = sw + 'px'; lc.style.height = sh + 'px'; lc.style.left = man.offsetLeft + 'px'; lc.style.top = man.offsetTop + 'px';
       if (man.complete && man.naturalWidth) {                   /* solid body shape; only lets go where the portrait has already faded out */
         sil.width = Math.round(sw * D); sil.height = Math.round(sh * D); var s = sil.getContext('2d'), sg = s.createLinearGradient(0, 0, 0, sil.height);
         s.drawImage(man, 0, 0, sil.width, sil.height); s.globalCompositeOperation = 'destination-in';
@@ -74,9 +93,10 @@ if (!host.offsetWidth) { tl.removeAttribute('style'); hero.querySelectorAll('.ve
     }
     this.draw = function (t) {
       if (!W) return;
-      if (desk && fine && !still) { mouse.ex += (mouse.x - mouse.ex) * .06; mouse.ey += (mouse.y - mouse.ey) * .06; man.style.translate = (-mouse.ex * 12).toFixed(2) + 'px ' + (-mouse.ey * 5).toFixed(2) + 'px'; }
+      if (desk && fine && !still) { mouse.ex += (mouse.x - mouse.ex) * .06; mouse.ey += (mouse.y - mouse.ey) * .06; }
       x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H);
-      var g = x.createRadialGradient(cx, cy, 0, cx, cy, mw * (desk ? .85 : .56)), i, px;
+      relight(t);
+      var a0 = lamp(t), gx = cx + a0.x * mw * .26, g = x.createRadialGradient(gx, cy, 0, gx, cy, mw * (desk ? .85 : .56)), i, px;   /* the glow behind leans with the same light */
       g.addColorStop(0, 'rgba(0,200,83,.50)'); g.addColorStop(.4, 'rgba(0,150,62,.24)'); g.addColorStop(1, 'rgba(0,60,25,0)');
       x.fillStyle = g; x.fillRect(0, 0, W, H);
       /* low light behind the jacket: it is what the fade melts into */
@@ -113,7 +133,7 @@ if (!host.offsetWidth) { tl.removeAttribute('style'); hero.querySelectorAll('.ve
         var span = mw * (small ? 1.1 : 1.9), q = ((i / (small ? 4 : 6)) + t * .012) % 1, nx = cx - span * .5 + span * q;
         note(x, nx, yAt(nx, (i * 2) % 5, t), small ? .62 : .95, i % 2, .62 * Math.pow(Math.sin(q * Math.PI), .7));
       }
-      if (sil.width > 1) { x.globalCompositeOperation = 'destination-out'; x.drawImage(sil, sx - (desk ? mouse.ex * 12 : 0), sy - (desk ? mouse.ey * 5 : 0), sw, sh); x.globalCompositeOperation = 'source-over'; }
+      if (sil.width > 1) { x.globalCompositeOperation = 'destination-out'; x.drawImage(sil, sx, sy, sw, sh); x.globalCompositeOperation = 'source-over'; }
       x = main; x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(lay, 0, 0);
     };
     var again = function () { self.size(); self.draw(still ? 2 : performance.now() / 1000); };
