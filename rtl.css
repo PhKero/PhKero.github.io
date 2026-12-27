@@ -1,6 +1,6 @@
 /* Arabic version (i18n.js adds html.ar + dir=rtl). Arabic font, no letter-spacing (it breaks joined letters), and the
    layout mirrored: the sidebar on the right, badges and buttons on the other side, sliders scrolling the other way. */
-.langbtn{position:static;align-self:flex-start;margin:-8px 10px 0;font:700 12px 'Cairo','Montserrat',sans-serif;color:#fff;background:#1f1f1f;border:1px solid #3a3a3a;border-radius:999px;padding:5px 11px;cursor:pointer;transition:.2s;z-index:2}
+.langbtn{position:static;align-self:flex-start;margin:-8px 10px 0;font:700 12px 'Cairo','Montserrat',sans-serif;color:#fff;background:#1f1f1f;border:1px solid #3a3a3a;border-radius:999px;padding:5px 11px;cursor:var(--cur-p);transition:.2s;z-index:2}
 .langbtn:hover{border-color:var(--g);color:var(--g)}
 @media(max-width:980px){.langbtn{position:static;order:5;margin:0;align-self:center;flex:none;padding:4px 9px;font-size:11px}}
 
@@ -72,3 +72,5 @@ html.ar .svc-big .t h3{font-family:'Bebas Neue','Cairo',sans-serif;line-height:1
 html.ar .svc-cta h3,html.ar .rq-done h3{line-height:1.4}
 html.ar .pp-pc b{font-family:'Cairo',sans-serif;font-weight:800;font-size:40px;line-height:1.3}
 html.ar .rq .checks{direction:rtl}
+
+html.ar .sh h2 small{font-family:Cairo,Montserrat,sans-serif}

@@ -12,7 +12,7 @@
     var h = (location.hash || '').split('/'), id = h[0] === '#' ? (h[1] === 'request' ? 'request' : h[1]) : '';
     var view = id && document.querySelector('.svc-view[data-view="' + id + '"]');
     if (h[0] === '#' && h[1] === 'services') {   // back to the Services section of the page
-      document.body.classList.remove('svc-on'); views.forEach(function (v) { v.hidden = true; }); document.title = document.title.replace(/^.*· Kerollos Magdy$/, 'Kerollos Magdy · Portfolio');
+      document.body.classList.remove('svc-on'); views.forEach(function (v) { v.hidden = true; });
       var s = document.getElementById('services'); if (s) setTimeout(function () { s.scrollIntoView({ block: 'start' }); }, 30);
       return;
     }
@@ -23,7 +23,7 @@
       setTimeout(function () { document.querySelectorAll('.nav a').forEach(function (x) { x.classList.toggle('on', x.getAttribute('href') === '#services'); }); }, 50);
       view.querySelectorAll('.rv').forEach(function (e) { e.classList.add('in'); });
       document.title = (view.getAttribute('data-title') || 'Services') + ' · Kerollos Magdy';
-    } else document.title = document.title.replace(/^.*· Kerollos Magdy$/, 'Kerollos Magdy · Portfolio');
+    }
   }
   window.addEventListener('hashchange', route); route();
 

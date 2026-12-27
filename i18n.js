@@ -28,7 +28,7 @@
   var D = {
     // navigation and player
     'Presentation & Multimedia Designer': 'مصمم عروض تقديمية ووسائط متعددة', 'Home': 'الرئيسية', 'About': 'نبذة عني', 'Made with AI': 'صُنع بالذكاء الاصطناعي',
-    'Work': 'أعمالي', 'Services': 'الخدمات', 'Clients': 'العملاء', 'Contact': 'تواصل', 'Your Library': 'مكتبتك', 'Download CV': 'تحميل السيرة الذاتية',
+    'Work': 'أعمالي', 'See all my work': 'شاهد كل أعمالي', 'Previous page': 'الصفحة السابقة', 'Next page': 'الصفحة التالية', 'Services': 'الخدمات', 'Clients': 'العملاء', 'Contact': 'تواصل', 'Your Library': 'مكتبتك', 'Download CV': 'تحميل السيرة الذاتية',
     'Wrapped 2026': 'حصاد 2026', 'Case studies': 'دراسات حالة', 'Playlists': 'قوائم التشغيل', 'Let’s talk': 'لنتحدث', 'CV': 'السيرة الذاتية',
     'Navigation': 'التنقل', 'Now viewing': 'المعروض الآن', 'Previous section': 'القسم السابق', 'Next section': 'القسم التالي',
     // hero

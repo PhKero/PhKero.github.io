@@ -22,7 +22,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{font-family:'Montserrat',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:var(--cur-p)}
 :focus-visible{outline:2px solid var(--g);outline-offset:3px;border-radius:6px}
 
 /* ---------- sidebar ---------- */
@@ -131,7 +131,7 @@ a.cl:hover img{opacity:1}
 
 /* playlists */
 .feat{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:auto auto;gap:18px}
-.fc{position:relative;border-radius:18px;overflow:hidden;background:#111;cursor:pointer;min-height:230px;text-align:left;display:block;width:100%}
+.fc{position:relative;border-radius:18px;overflow:hidden;background:#111;cursor:var(--cur-p);min-height:230px;text-align:left;display:block;width:100%}
 .fc:first-child{grid-row:span 2;min-height:480px}
 .fc .bgb{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px) brightness(.4);transform:scale(1.1)}
 .fc img{position:absolute;inset:16px 16px 92px;width:calc(100% - 32px);height:calc(100% - 108px);object-fit:contain;transition:transform .6s}
@@ -176,7 +176,7 @@ a:hover .apps .app,.on .apps .app,.svc>div:hover .apps .app{background:var(--g);
 .row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,320px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
 .row .card{scroll-snap-align:start}
-.card{background:var(--card);border-radius:16px;padding:12px 12px 16px;transition:background .3s,transform .3s,box-shadow .3s;cursor:pointer;position:relative;text-align:left;width:100%}
+.card{background:var(--card);border-radius:16px;padding:12px 12px 16px;transition:background .3s,transform .3s,box-shadow .3s;cursor:var(--cur-p);position:relative;text-align:left;width:100%}
 .card:hover{background:#242424;transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .card .cv{position:relative;aspect-ratio:16/11;border-radius:11px;overflow:hidden;background:#111;margin-bottom:14px;display:grid;place-items:center}
 .card .cv .bgb{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) brightness(.42);transform:scale(1.1)}
@@ -193,7 +193,7 @@ a:hover .apps .app,.on .apps .app,.svc>div:hover .apps .app{background:var(--g);
 .stage video{max-width:100%;max-height:64vh;border-radius:6px}
 .card:hover .cv img.only{opacity:1;transform:scale(1.04)}
 .play{position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;background:var(--g);display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.5);opacity:0;transform:translateY(10px);transition:.3s;z-index:2}
-.play svg{width:18px;height:18px;fill:#0b0b0b;margin-left:3px}
+.play svg{display:block;width:18px;height:18px;fill:#0b0b0b}
 .card:hover .play,.card:focus-visible .play{opacity:1;transform:none}
 .pg{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;display:flex;align-items:center;gap:5px}
 .pg svg{width:12px;height:12px;fill:currentColor;opacity:.8}
@@ -270,7 +270,7 @@ a:hover .apps .app,.on .apps .app,.svc>div:hover .apps .app{background:var(--g);
 .av .pane canvas,.av .pane img,.av .pane video{max-width:100%;max-height:100%;border-radius:6px;display:block}
 .av .pane.tall canvas,.av .pane.tall img{max-height:none}
 .av .pg-wrap{position:relative;line-height:0}
-.av .lnk{position:absolute;cursor:pointer}
+.av .lnk{position:absolute;cursor:var(--cur-p)}
 .av .lnk:focus-visible{outline:none}
 .av .ctl{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px;border-top:1px solid #1d1d1d}
 .av .ctl button{width:38px;height:38px;border-radius:50%;background:#1f1f1f;font-size:20px;display:grid;place-items:center}
@@ -284,7 +284,7 @@ a:hover .apps .app,.on .apps .app,.svc>div:hover .apps .app{background:var(--g);
 .av .aside li{counter-increment:s;font-size:13px;color:#d1d5d8;line-height:1.5;display:flex;gap:10px}
 .av .aside li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--g);color:#0b0b0b;font-weight:800;font-size:12px;display:grid;place-items:center}
 .av .aside .note{font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
-.av .x{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:#2a2a2a;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 10px rgba(0,0,0,.6);font-size:24px;line-height:1;display:grid;place-items:center;padding:0;z-index:5;cursor:pointer;transition:.2s}.av .x:hover{background:var(--g);color:#0b0b0b;border-color:var(--g)}.igf{background:#000;border:1px solid #262626;border-radius:12px;overflow:hidden}.igh{display:flex;align-items:center;gap:10px;height:46px;padding:0 12px;color:#f5f5f5;font-size:13.5px}.igh .iga{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);font-weight:800;font-size:13px;overflow:hidden}.igh .iga img{width:78%;height:auto}.igh a{margin-left:auto;white-space:nowrap;color:#a8a8a8;font-size:12px;font-weight:600}.igh a:hover{color:#fff}.igm{display:flex;align-items:center;background:#000}.igc{width:100%;overflow:hidden}@media(max-width:900px){.igh{padding-right:64px}}.igc iframe{display:block;border:0;background:#000}
+.av .x{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:#2a2a2a;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 10px rgba(0,0,0,.6);font-size:24px;line-height:1;display:grid;place-items:center;padding:0;z-index:5;cursor:var(--cur-p);transition:.2s}.av .x:hover{background:var(--g);color:#0b0b0b;border-color:var(--g)}.igf{background:#000;border:1px solid #262626;border-radius:12px;overflow:hidden}.igh{display:flex;align-items:center;gap:10px;height:46px;padding:0 12px;color:#f5f5f5;font-size:13.5px}.igh .iga{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);font-weight:800;font-size:13px;overflow:hidden}.igh .iga img{width:78%;height:auto}.igh a{margin-left:auto;white-space:nowrap;color:#a8a8a8;font-size:12px;font-weight:600}.igh a:hover{color:#fff}.igm{display:flex;align-items:center;background:#000}.igc{width:100%;overflow:hidden}@media(max-width:900px){.igh{padding-right:64px}}.igc iframe{display:block;border:0;background:#000}
 .av .lockov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;pointer-events:none;line-height:1.3}
 .av .lockov svg{width:64px;height:64px;filter:drop-shadow(0 6px 18px rgba(0,200,83,.35))}
 .av .lockov b{font-size:26px;letter-spacing:3px;font-weight:800}
@@ -366,8 +366,8 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
 .grid-wrap{display:block}.grid-wrap .grid{margin-bottom:8px}.fh{display:flex;align-items:center;gap:8px;margin:6px 0 14px;font-size:15px;font-weight:800;letter-spacing:.3px;color:#fff}.fh svg{color:var(--g)}.grid.feat{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.grid.feat .card{background:linear-gradient(180deg,#1d2a22,#161616)}
 .av .side-cta{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:var(--g);font-weight:700;font-size:13px}
 </style>
-<link rel="stylesheet" href="services.css?v=36">
-<link rel="stylesheet" href="rtl.css?v=10">
+<link rel="stylesheet" href="services.css?v=65">
+<link rel="stylesheet" href="rtl.css?v=12">
 </head>
 <body>
 
@@ -391,7 +391,8 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
 </aside>
 
 <main>
-  <section class="hero" id="home">
+  <section class="hero" id="home" data-pg="home">
+    <div class="hscene"><img src="img/me_hq.webp?v=3" width="1824" height="1882" alt="Kerollos Magdy" fetchpriority="high"></div>
     <div class="hin">
       <span class="eyebrow"><span class="eq"><i></i><i></i><i></i><i></i></span>Now playing</span>
       <h1>Kerollos<br><span>Magdy</span></h1>
@@ -410,14 +411,14 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
       </div>
     </div>
     <div class="artist hin d2">
-      <div class="portrait"><span class="vinyl"></span><img src="img/me.webp" alt="Kerollos Magdy"></div>
+      <div class="portrait blend"><img src="img/me_hq_m.webp?v=3" width="1100" height="1135" alt="Kerollos Magdy"></div>
       <div class="verified"><svg viewBox="0 0 24 24"><path d="M12 1.5 14.6 4l3.5-.4.9 3.4 3 1.9-1.3 3.3 1.3 3.3-3 1.9-.9 3.4-3.5-.4L12 22.5 9.4 20l-3.5.4-.9-3.4-3-1.9L3.3 12 2 8.7l3-1.9.9-3.4 3.5.4Z" fill="#00C853"/><path d="m10.6 15.6-3.3-3.3 1.4-1.4 1.9 1.9 4.6-4.6 1.4 1.4Z" fill="#0b0b0b"/></svg>Verified Designer</div>
       <div class="listen"><span class="eq"><i></i><i></i><i></i><i></i></span><span><b>Licensed Pharmacist</b><small>24 pharma brands · KSA · UAE · Egypt</small></span></div>
       <div class="tiles" id="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
-  <section id="about">
+  <section id="about" data-pg="about">
     <div class="sh rv"><h2>About<small>Designer by craft, pharmacist by training</small></h2></div>
     <div class="about">
       <div class="ab-main">
@@ -467,7 +468,7 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
     </div>
   </section>
 
-  <section id="ai">
+  <section id="ai" data-pg="ai">
     <div class="sh rv"><h2>Made with AI <span class="newb"><i></i>NEW</span><small style="flex-basis:100%">Recent pharma and healthcare work, made with my AI workflow. Click any piece to open the full file.</small></h2></div>
     <div class="ai-intro">
       <div class="panel rv">
@@ -489,7 +490,7 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
     <div class="aigrid" id="aigrid"></div>
   </section>
 
-  <section id="wrapped">
+  <section id="wrapped" data-pg="about">
     <div class="sh rv"><h2>Wrapped 2026<small>My year in design, the Spotify way.</small></h2></div>
     <div class="wr-row">
       <div class="wr c1 rv"><span class="wr-k">In 2026 I worked on</span><b class="wr-n" data-wn="100" data-ws="+">0</b><span class="wr-u">projects</span><small>Slide kits, detail aids, SCORM courses, print and video for pharma brands across KSA, UAE and Egypt</small></div>
@@ -500,7 +501,15 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
     </div>
   </section>
 
-  <section id="cases">
+  <section id="work" data-pg="home work">
+    <div class="sh rv"><h2>Playlists<small>Selected work, grouped like albums. Click any card to open it.</small></h2><span class="count" id="count"></span></div>
+    <label class="srch rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search a brand, drug, client or type"><button type="button" id="qx" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
+    <div class="tabs rv" id="tabs" role="tablist"></div>
+    <div class="grid" id="grid"></div>
+    <a class="btn sec wk-all" href="#work">See all my work</a>
+  </section>
+
+  <section id="cases" data-pg="work">
     <div class="sh rv"><h2>Case studies<small>The story behind three projects: the brief, my role, the decisions and the result.</small></h2></div>
     <div class="cs-list">
       <article class="cs rv">
@@ -533,14 +542,7 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
     </div>
   </section>
 
-  <section id="work">
-    <div class="sh rv"><h2>Playlists<small>Selected work, grouped like albums. Click any card to open it.</small></h2><span class="count" id="count"></span></div>
-    <label class="srch rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search a brand, drug, client or type"><button type="button" id="qx" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
-    <div class="tabs rv" id="tabs" role="tablist"></div>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section id="services">
+  <section id="services" data-pg="services">
     <div class="sh rv"><h2>Services<small>Social media and presentation design for medical and healthcare brands.</small></h2></div>
     <a class="svc-big rv" href="#/svc-medical">
       <div class="t"><small>AI design system · proposal <span class="svc-beta">In beta</span></small><h3>Gulf Social Studio · Medical</h3>
@@ -558,12 +560,12 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
     </a>
   </section>
 
-  <section id="clients">
+  <section id="clients" data-pg="home">
     <div class="sh rv"><h2>Clients<small>Companies I’ve designed for</small></h2></div>
     <div class="clients"><a class="cl rv" style="transition-delay:0ms" href="https://www.sajapharma.com" target="_blank" rel="noopener" title="SAJA website"><img src="img/logos/00.png" alt="SAJA" loading="lazy"></a><a class="cl rv" style="transition-delay:50ms" href="https://www.tabukpharmaceuticals.com" target="_blank" rel="noopener" title="Tabuk Pharmaceuticals website"><img src="img/logos/01.png" alt="Tabuk Pharmaceuticals" loading="lazy"></a><a class="cl rv" style="transition-delay:100ms" href="https://www.gsk.com" target="_blank" rel="noopener" title="GSK website"><img src="img/logos/02.png" alt="GSK" loading="lazy"></a><a class="cl rv" style="transition-delay:150ms" href="https://www.jamjoompharma.com" target="_blank" rel="noopener" title="Jamjoom Pharma website"><img src="img/logos/03.png" alt="Jamjoom Pharma" loading="lazy"></a><a class="cl rv" style="transition-delay:200ms" href="https://www.sudairpharma.com" target="_blank" rel="noopener" title="Sudair Pharma website"><img src="img/logos/04.png" alt="Sudair Pharma" loading="lazy"></a><a class="cl rv" style="transition-delay:250ms" href="https://www.spimaco.com.sa" target="_blank" rel="noopener" title="SPIMACO website"><img src="img/logos/05.png" alt="SPIMACO" loading="lazy"></a><a class="cl rv" style="transition-delay:0ms" href="https://www.orchidiapharma.com" target="_blank" rel="noopener" title="Orchidia website"><img src="img/logos/06.png" alt="Orchidia" loading="lazy"></a><a class="cl rv" style="transition-delay:50ms" href="https://www.leo-pharma.com" target="_blank" rel="noopener" title="LEO Pharma website"><img src="img/logos/07.png" alt="LEO Pharma" loading="lazy"></a><a class="cl rv" style="transition-delay:100ms" href="https://www.pharma.com.sa" target="_blank" rel="noopener" title="PPI"><img src="img/logos/08.png" alt="PPI" loading="lazy"></a><a class="cl rv" style="transition-delay:150ms" href="https://www.evapharma.com" target="_blank" rel="noopener" title="EVA Pharma website"><img src="img/logos/09.png" alt="EVA Pharma" loading="lazy"></a><a class="cl rv" style="transition-delay:200ms" href="https://www.eipico.com.eg" target="_blank" rel="noopener" title="EIPICO website"><img src="img/logos/10.png" alt="EIPICO" loading="lazy"></a><a class="cl rv" style="transition-delay:250ms" href="https://biomed-egy.net" target="_blank" rel="noopener" title="BioMed website"><img src="img/logos/11.png" alt="BioMed" loading="lazy"></a><a class="cl rv" style="transition-delay:0ms" href="https://aestheticpioneers.com" target="_blank" rel="noopener" title="Aesthetic Pioneers website"><img src="img/logos/12.png" alt="Aesthetic Pioneers" loading="lazy"></a><a class="cl rv" style="transition-delay:50ms" href="https://www.pharco.org" target="_blank" rel="noopener" title="Pharco website"><img src="img/logos/13.png" alt="Pharco" loading="lazy"></a><a class="cl rv" style="transition-delay:100ms" href="https://www.facebook.com/PescadoPharmaceuticals/" target="_blank" rel="noopener" title="Pescado"><img src="img/logos/14.png" alt="Pescado" loading="lazy"></a><a class="cl rv" style="transition-delay:150ms" href="https://www.acdimatrading.com" target="_blank" rel="noopener" title="AIT website"><img src="img/logos/15.png" alt="AIT" loading="lazy"></a><a class="cl rv" style="transition-delay:200ms" href="https://www.elixirpharma-eg.com" target="_blank" rel="noopener" title="Elixir Pharma website"><img src="img/logos/16.png" alt="Elixir Pharma" loading="lazy"></a><a class="cl rv" style="transition-delay:250ms" href="https://www.hikma.com" target="_blank" rel="noopener" title="Hikma website"><img src="img/logos/17.png" alt="Hikma" loading="lazy"></a><a class="cl rv" style="transition-delay:0ms" href="https://www.chemipharm.net" target="_blank" rel="noopener" title="Chemipharm website"><img src="img/logos/18.png" alt="Chemipharm" loading="lazy"></a><a class="cl rv" style="transition-delay:50ms" href="https://www.cigalah.com" target="_blank" rel="noopener" title="Cigalah website"><img src="img/logos/19.png" alt="Cigalah" loading="lazy"></a><a class="cl rv" style="transition-delay:100ms" href="https://www.linkedin.com/company/nerhadou-international" target="_blank" rel="noopener" title="Nerhadou"><img src="img/logos/20.png" alt="Nerhadou" loading="lazy"></a><a class="cl rv" style="transition-delay:150ms" href="https://www.ipsen.com" target="_blank" rel="noopener" title="Ipsen website"><img src="img/logos/21.png" alt="Ipsen" loading="lazy"></a><a class="cl rv" style="transition-delay:200ms" href="https://www.stada.com" target="_blank" rel="noopener" title="STADA website"><img src="img/logos/22.png" alt="STADA" loading="lazy"></a><a class="cl rv" style="transition-delay:250ms" href="https://www.linkedin.com/company/inspire-pharma" target="_blank" rel="noopener" title="Inspire Pharma"><img src="img/logos/23.png" alt="Inspire Pharma" loading="lazy"></a></div>
   </section>
 
-  <section id="contact">
+  <section id="contact" data-pg="contact">
     <div class="sh rv"><h2>Let’s talk<small>Open to full-time remote roles, freelance projects and relocation</small></h2></div>
     <div class="contact">
       <a class="ct rv" href="mailto:kerollosmagdymegalaa@gmail.com"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5Z"/></svg></span><span><small>Email</small><b>kerollosmagdymegalaa@gmail.com</b></span></a>
@@ -702,7 +704,7 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
     <fieldset><legend>The brand</legend>
       <div class="rq-row">
         <label class="f"><span class="req">Brand name</span><input type="text" name="brand" required></label>
-        <label class="f">Product name <small data-k="social">if the posts are about one product</small><small data-k="deck" hidden>if the deck is about one product</small><input type="text" name="product"></label>
+        <label class="f"><span>Product name <small data-k="social">if the posts are about one product</small><small data-k="deck" hidden>if the deck is about one product</small></span><input type="text" name="product"></label>
       </div>
       <div class="rq-row">
         <label class="f" data-k="social">Instagram link<input type="url" name="instagram" placeholder="https://instagram.com/…" inputmode="url"></label>
@@ -753,7 +755,7 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
           <span class="hint"><a href="files/Gulf-Social-Studio-content-template.xlsx" download>Download the template (.xlsx)</a> · <a href="img/services/content-example.png" target="_blank" rel="noopener">See a filled one</a></span>
         </div>
       </div>
-      <label class="f">Notes <small data-k="social">anything that helps: the idea, what to avoid, links to posts you like</small><small data-k="deck" hidden>anything that helps: who the deck is for, what to avoid, links to decks you like</small><textarea name="notes"></textarea></label>
+      <label class="f"><span>Notes <small data-k="social">anything that helps: the idea, what to avoid, links to posts you like</small><small data-k="deck" hidden>anything that helps: who the deck is for, what to avoid, links to decks you like</small></span><textarea name="notes"></textarea></label>
       <div class="f"><span>Or record a voice note</span>
         <div class="voice" id="rq-voice">
           <button class="btn ghost" type="button" data-rec>● Record</button>
@@ -780,16 +782,17 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
   </form>
   <div class="rq-done" id="rq-done" hidden tabindex="-1"><p class="eyebrow">Received</p><h3>Thank you. Your request is with me.</h3><p class="muted">I’ll reply on WhatsApp or by email, usually within a day. If anything is missing, I’ll ask there.</p><p><a class="btn ghost" href="#/services">Back to Services</a></p></div>
 </section>
+  <a class="nextpg" id="nextpg" href="#about"><span><small>Up next</small><b id="nextpgT">About</b></span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></a>
   <footer>© <span id="yr"></span> Kerollos Magdy Megalaa · Designed &amp; built in the Spotify spirit</footer>
 </main>
 
 <div class="bar" role="region" aria-label="Now viewing">
-  <div class="np"><span class="art"><img src="img/me.webp" alt=""></span><span><b id="npT">Home</b><small>Kerollos Magdy</small></span></div>
+  <div class="np"><span class="art"><img src="img/me_av.webp" alt=""></span><span><b id="npT">Home</b><small>Kerollos Magdy</small></span></div>
   <div class="ctrl">
     <div class="btns">
-      <button id="prev" aria-label="Previous section"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+      <button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
       <a class="pp" href="#work" aria-label="Play my work"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></a>
-      <button id="next" aria-label="Next section"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zm10-12h2v12h-2z"/></svg></button>
+      <button id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zm10-12h2v12h-2z"/></svg></button>
     </div>
     <div class="prog"><span id="cur">0:00</span><span class="track"><i id="trk"></i></span><span>5:00</span></div>
   </div>
@@ -810,6 +813,7 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
   </div>
 </div>
 
+<script src="pages.js?v=4"></script>
 <script src="docs/seq.js?v=17"></script>
 <script>
 const APPS={pp:['P','#C43E1C','#fff','PowerPoint'],gs:['GS','#C43E1C','#fff','Google Slides'],sl:['SL','#F25E22','#fff','Articulate Storyline'],ac:['Ac','#B30B00','#fff','Acrobat'],
@@ -935,7 +939,7 @@ function render(){
 }
 grid.addEventListener('mouseover',e=>{const c=e.target.closest('.card.hasv');if(!c||c.classList.contains('vplay'))return;const v=c.querySelector('video');if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().then(()=>c.classList.add('vplay')).catch(()=>{});});
 grid.addEventListener('mouseout',e=>{const c=e.target.closest('.card.hasv');if(!c||c.contains(e.relatedTarget))return;const v=c.querySelector('video');v.pause();c.classList.remove('vplay');});
-grid.addEventListener('click',e=>{const m=e.target.closest('.more');if(m){e.preventDefault();pick(m.dataset.k);document.getElementById('work').scrollIntoView({behavior:'smooth'});return}
+grid.addEventListener('click',e=>{const m=e.target.closest('.more');if(m){e.preventDefault();KMPages.go('work');pick(m.dataset.k);return}
   const ar=e.target.closest('.arrows button');if(ar){const r=ar.closest('.shelf').querySelector('.row');r.scrollBy({left:+ar.dataset.d*(document.dir==='rtl'?-1:1)*r.clientWidth*.85,behavior:'smooth'});}});
 const mainCats=Object.keys(CATS).filter(k=>!PRINT.includes(k)).concat('print');
 tabs.innerHTML=['all'].concat(mainCats).map(k=>`<button class="tab${k==='all'?' on':''}" role="tab" data-k="${k}">${k==='all'?'All':`<span class="apps sm">${CATAPPS[k].map(badge).join('')}</span>${catName(k)}`}</button>`).join('')+`<div class="subtabs" hidden>${PRINT.map(k=>`<button class="tab sub" role="tab" data-k="${k}">${CATS[k]}</button>`).join('')}</div>`;
@@ -965,7 +969,7 @@ function openW(i){const w=W[i];if(w[6])return openView(w);G=(VIDS[w[1]]?[VIDS[w[
   lb.classList.add('open');show(0);$('#lbx').focus();$('#npT').textContent=w[2];document.querySelector('.np .art img').src='img/'+PICS[w[1]][0];}
 grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openW(+c.dataset.i)});
 // ?open=<id> opens one project straight away (links in the PDF portfolio)
-addEventListener('load',()=>{const k=new URLSearchParams(location.search).get('open'),i=k?W.findIndex(w=>String(w[1])===k):-1;if(i>=0){document.getElementById('work').scrollIntoView();openW(i)}});
+addEventListener('load',()=>{const k=new URLSearchParams(location.search).get('open'),i=k?W.findIndex(w=>String(w[1])===k):-1;if(i>=0){KMPages.go('work');openW(i)}});
 $('#th').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...$('#th').children].indexOf(b))});
 $('#gp').onclick=()=>show(gi-1);$('#gn').onclick=()=>show(gi+1);
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='ArrowRight')show(gi+1);if(e.key==='ArrowLeft')show(gi-1)});
@@ -1117,20 +1121,24 @@ document.querySelectorAll('.stat b').forEach(b=>so.observe(b));
 const roles=['Presentation','Multimedia','eLearning','Medical'];let ri=0;
 setInterval(()=>{ri=(ri+1)%roles.length;$('#rot').textContent=roles[ri]},2200);
 // scroll progress + active nav + now playing
-const secs=['home','about','ai','wrapped','cases','work','services','clients','contact'].map(id=>document.getElementById(id));
+const secs=['home','about','ai','wrapped','work','cases','services','clients','contact'].map(id=>document.getElementById(id));
 const names={home:'Home',about:'About',ai:'Made with AI',wrapped:'Wrapped 2026',cases:'Case studies',work:'Playlists',services:'Services',clients:'Clients',contact:'Let’s talk'};
 function onScroll(){const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
   $('#trk').style.width=(p*100)+'%';const s=Math.round(p*300);$('#cur').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-  let a=secs[0];if(document.body.classList.contains('svc-on'))a=document.getElementById('services');else{secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)a=s});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)a=secs[secs.length-1];}
-  document.querySelectorAll('.side>.nav a').forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+a.id));
+  const vis=secs.filter(s=>s.offsetHeight),pg=KMPages.page;let a=vis[0]||document.getElementById('services');if(vis.length){vis.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)a=s});if(scrollY>4&&innerHeight+scrollY>=h.scrollHeight-4)a=vis[vis.length-1];}
+  const nv=pg==='home'&&a.id==='clients'?'clients':pg;
+  document.querySelectorAll('.side>.nav a').forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+nv));
   if(!lb.classList.contains('open'))$('#npT').textContent=names[a.id];}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-function jump(d){const y=scrollY+innerHeight*.4;let i=secs.findIndex(s=>s.offsetTop>y)-1;if(i<0)i=secs.length-1;const t=secs[Math.max(0,Math.min(secs.length-1,i+d))];t.scrollIntoView({behavior:'smooth'})}
+addEventListener('km:page',e=>{if(e.detail==='home'&&cur!=='all')pick('all');onScroll()});
+const jump=d=>KMPages.step(d);
 $('#prev').onclick=()=>jump(-1);$('#next').onclick=()=>jump(1);
 $('#yr').textContent=new Date().getFullYear();
 </script>
-<script src="services.js?v=3"></script>
-<script src="i18n.js?v=11"></script>
+<script src="services.js?v=4"></script>
+<script src="i18n.js?v=12"></script>
 <script src="music.js?v=10"></script>
+<script src="heroscene.js?v=17" defer></script>
+<script src="cursor.js?v=5" defer></script>
 </body>
 </html>
