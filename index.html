@@ -366,8 +366,8 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
 .grid-wrap{display:block}.grid-wrap .grid{margin-bottom:8px}.fh{display:flex;align-items:center;gap:8px;margin:6px 0 14px;font-size:15px;font-weight:800;letter-spacing:.3px;color:#fff}.fh svg{color:var(--g)}.grid.feat{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.grid.feat .card{background:linear-gradient(180deg,#1d2a22,#161616)}
 .av .side-cta{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:var(--g);font-weight:700;font-size:13px}
 </style>
-<link rel="stylesheet" href="services.css?v=34">
-<link rel="stylesheet" href="rtl.css?v=9">
+<link rel="stylesheet" href="services.css?v=36">
+<link rel="stylesheet" href="rtl.css?v=10">
 </head>
 <body>
 
@@ -508,7 +508,7 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
         <div class="cs-body">
           <span class="cs-n">Track 01 · Campaign</span>
           <h3>Monzeva launch: one look across a whole campaign</h3><p class="cs-cli">SPC · empagliflozin · via MedX</p><p class="cs-pc">38-slide slide kit with a clickable menu · interactive e-detailer · banner</p>
-          <dl><dt>The brief</dt><dd>A slide kit, an e-detailer and a banner for Monzeva, all with one look and built from trial data.</dd><dt>My role</dt><dd>Concept, key visual, design of all three pieces, and a pharmacist’s review of every slide. Claude structured the trial data into charts and applied review comments under my direction.</dd></dl>
+          <dl><dt>The brief</dt><dd>A slide kit, an e-detailer and a roll-up for Monzeva, all with one look and built from trial data.</dd><dt>My role</dt><dd>Concept, key visual, design of all three pieces, and a pharmacist’s review of every slide. Claude structured the trial data into charts and applied review comments under my direction.</dd></dl>
           <details><summary>Key decisions and result</summary><ul><li>One key visual, a patient protected by a shield, carried across all three pieces, so the rep, the slides and the banner tell one story.</li><li>Trial results built as real charts from the study data, not screenshots, so every number can be checked against the references.</li><li>A clickable menu in the slide kit, so the presenter can move to any section.</li></ul><p class="cs-res"><b>Result.</b> The work went through many rounds of comments, each turned around within days, with one look kept across all three pieces.</p></details>
         </div>
       </article>
@@ -798,32 +798,39 @@ footer{color:#777;font-size:12px;text-align:center;padding:20px}
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Project preview">
   <button class="x" id="lbx" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <div class="box"><div class="meta"><span><b id="lbT"></b><small id="lbS"></small></span><a class="btn pri" id="lbA" target="_blank" rel="noopener">View full project ↗</a></div><div class="stage"><video id="lbVid" muted loop playsinline controls style="display:none"></video><img id="lbImg" alt=""><button class="nav2 l" id="gp" aria-label="Previous image">‹</button><button class="nav2 r" id="gn" aria-label="Next image">›</button><span class="cnt" id="gc"></span></div><div class="thumbs" id="th"></div><div class="how" id="lbHow"></div></div>
+  <div class="box"><div class="meta"><span><b id="lbT"></b><small id="lbS"></small></span><a class="btn pri" id="lbA" target="_blank" rel="noopener">View full project ↗</a></div><div class="tcol" id="lbTools" role="group" aria-label="Software used"></div><div class="stage"><video id="lbVid" muted loop playsinline controls style="display:none"></video><img id="lbImg" alt=""><button class="nav2 l" id="gp" aria-label="Previous image">‹</button><button class="nav2 r" id="gn" aria-label="Next image">›</button><span class="cnt" id="gc"></span></div><div class="thumbs" id="th"></div><div class="how" id="lbHow"></div></div>
 </div>
 
 <div class="av" id="av" role="dialog" aria-modal="true" aria-label="Project viewer">
   <div class="box">
+    <div class="tcol" id="avTools" role="group" aria-label="Software used"></div>
     <div class="view"><button class="x" id="avx" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="pane" id="avPane"></div>
       <div class="ctl" id="avCtl"><button id="avPrev" aria-label="Previous page">‹</button><span id="avNum"></span><button id="avNext" aria-label="Next page">›</button></div></div>
     <div class="aside" id="avSide"></div>
   </div>
 </div>
 
-<script src="docs/seq.js?v=15"></script>
+<script src="docs/seq.js?v=17"></script>
 <script>
 const APPS={pp:['P','#C43E1C','#fff','PowerPoint'],gs:['GS','#C43E1C','#fff','Google Slides'],sl:['SL','#F25E22','#fff','Articulate Storyline'],ac:['Ac','#B30B00','#fff','Acrobat'],
   ae:['Ae','#00005B','#9999FF','After Effects'],pr:['Pr','#00005B','#9999FF','Premiere Pro'],ps:['Ps','#001E36','#31A8FF','Photoshop'],
-  ai:['Ai','#330000','#FF9A00','Illustrator'],id:['Id','#49021F','#FF3366','InDesign'],gen:['AI','#0b3d1f','#00C853','Generative AI']};
-const CATAPPS={deck:['pp','gs','ps'],scorm:['sl','pp'],edet:['pp','ac'],motion:['ae','pr','gen'],social:['ps','ai'],email:['ps','ai'],print:['ai','ps','id']};
+  ai:['Ai','#330000','#FF9A00','Illustrator'],id:['Id','#49021F','#FF3366','InDesign'],gen:['<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M10 3l1.900 5.600L17.500 10.500l-5.600 1.900L10 18l-1.900-5.600L2.500 10.500l5.600-1.900zM18.500 14l1 2.700 2.700 1-2.700 1-1 2.700-1-2.700-2.700-1 2.700-1z"/></svg>','#0b3d1f','#00C853','Generative AI']};
+const CATAPPS={deck:['pp','gs','ps'],scorm:['sl','pp'],edet:['pp','ac'],motion:['ae','pr','gen'],social:['ps','ai'],email:['ps','ai'],brochure:['ai','ps','id'],flyer:['ai','ps'],rollup:['ai','ps'],banner:['ps','ai'],invite:['ps','gen'],print:['ai','ps','id']};
 const badge=k=>{const a=APPS[k];return `<span class="app" title="${a[3]}">${a[0]}</span>`};
-const CATS={deck:'Presentations',scorm:'eLearning (SCORM)',edet:'E-detailers',motion:'Motion & Video',social:'Social Media',email:'Emailers',print:'Print'};
+// software used on each project (from its source files); shown as a vertical column beside the open piece
+const PRINT=['brochure','flyer','rollup','banner','invite'],inCat=(w,k)=>k==='print'?PRINT.includes(w[0]):w[0]===k,catName=k=>k==='print'?'Print':CATS[k];
+const TOOLS={"9": ["pp", "gs"], "10": ["pp", "gs"], "11": ["pp", "gs"], "12": ["pp", "gs"], "13": ["pp", "gs"], "14": ["pp"], "15": ["pp", "gs"], "n_hikma_consensus": ["pp"], "n_plerus_kit": ["pp", "ps", "gen"], "n_monzeva_kit": ["pp", "ps", "gen"], "n_sun": ["pp", "gen"], "n_nadx": ["pp", "ps"], "n_kenzal": ["pp", "gen"], "n_medx_report": ["pp", "gen"], "n_copudix": ["pp", "gen"], "n_pantogar": ["sl", "pp", "ps", "ae"], "n_htn": ["sl", "pp", "ai", "ps"], "n_triplex": ["sl", "gen"], "17": ["sl", "pp"], "18": ["sl", "pp"], "19": ["sl"], "20": ["sl"], "21": ["sl", "pp"], "n_ozempic": ["pp", "ai", "gen"], "n_evatoc": ["ai", "ps", "gen"], "n_abroten": ["ai", "ps", "gen"], "n_hyfresh": ["ai", "ps"], "n_monzeva": ["ai", "ps", "gen"], "n_dara": ["id", "ai"], "n_aerotropa": ["ai"], "23": ["pp"], "24": ["ai", "ps"], "25": ["ai", "ps", "gen"], "27": ["ae", "ps", "gen"], "28": ["ae", "ps", "gen"], "29": ["ae", "ps", "gen"], "30": ["ae", "pr", "ps", "gen"], "31": ["ae", "pr", "ps"], "32": ["ae", "ps", "gen"], "33": ["ae", "pr", "ps", "gen"], "n_martians": ["ae", "ps"], "n_anchor_promo": ["ae"], "35": ["ps", "ai"], "n_hikma_std": ["gen"], "n_em_fastum": ["ps", "ai", "gen"], "n_em_bergo": ["ps", "gen"], "n_nxplus": ["ai", "ps", "gen"], "n_dentx": ["ai", "ps", "gen"], "n_celevia": ["ai", "ps"], "42": ["ai", "ps", "gen"], "n_xadago_booklet": ["ai", "ps"], "n_xadago_brochure": ["ai", "ps"], "n_marvel_brochure": ["ai", "gen"], "n_medx_calendar": ["gen"], "37": ["ps"], "38": ["ai", "ps"], "39": ["ai", "ps"], "40": ["ai", "ps", "gen"], "41": ["ai", "ps"], "43": ["ai", "ps"], "44": ["ai", "ps"], "45": ["ai", "ps"], "46": ["ai", "ps"], "47": ["ai", "ps"], "n_abroten_dropcard": ["ai", "ps", "gen"], "n_tofanta_flyer": ["ai", "ps", "gen"], "n_sugmadon_flyer": ["ai", "ps"], "n_marvel_flyers": ["ai", "gen"], "n_sugmadon_rollup": ["ai", "ps", "gen"], "n_macro_rollup": ["ps"], "n_derma_rollups": ["gen"], "n_xadago_rollup": ["ps"], "n_monzeva_banner": ["ps"], "n_derma_popup": ["ps", "gen"], "n_invite": ["gen"], "n_dentx_inv": ["ps"]};
+const toolCol=id=>(TOOLS[id]||[]).map(k=>`<span class="tc">${badge(k)}<em>${APPS[k][3]}</em></span>`).join('');
+const CATS={deck:'Presentations',scorm:'eLearning (SCORM)',edet:'E-detailers',motion:'Motion & Video',social:'Social Media',email:'Emailers',brochure:'Brochures & Booklets',flyer:'Flyers & Drop Cards',rollup:'Roll-ups',banner:'Banners & Pop-ups',invite:'Invitations'};
 const W=[
+ ['deck','n_hikma_consensus','Anti-Infective Consensus Deck','Hikma · via Anchor · consensus meeting','','',{pdf:'docs/hikma_consensus.pdf',key:'hikma_consensus'}],
  ['deck','n_plerus_kit','Plerus vs Plerus Plus Slide Kit','MedX · pelargonium · head-to-head','','',{pdf:'docs/plerus_kit.pdf',key:'plerus_kit'}],
  ['deck','n_monzeva_kit','Monzeva Slide Kit','SPC · empagliflozin · clickable menu','','',{pdf:'docs/monzeva_kit.pdf',key:'monzeva_kit'}],
  ['deck','n_sun','Isotretinoin Consensus Statements','SUN Pharma · via Anchor','','',{pdf:'docs/sun.pdf',key:'sun'}],
  ['deck','n_nadx','NAD+X in Aesthetic Gynaecology','MedX · animated lecture deck','','',{pdf:'docs/nadx.pdf',key:'nadx'}],
  ['deck','n_kenzal','Kenzal Influencer Bundles','Kenzal · via MedX · Arabic','','',{pdf:'docs/kenzal.pdf',key:'kenzal'}],
  ['deck','n_medx_report','Snapchat Growth Plan','Promanova · via MedX · Arabic','','',{pdf:'docs/medx_report.pdf',key:'medx_report'}],
+ ['deck','n_copudix','Copudix Training Deck','Hikma · via Anchor · depression training deck','','',{pdf:'docs/copudix.pdf',key:'copudix'}],
  ['scorm','n_pantogar','Pantogar CME Lecture Series','Merz · Marcyrl · via Anchor · 8 interactive lectures','','8 lectures',{htmls:['https://phkero.github.io/courses/pantogar-1/story.html','https://phkero.github.io/courses/pantogar-2/story.html','https://phkero.github.io/courses/pantogar-3/story.html','https://phkero.github.io/courses/pantogar-4/story.html','https://phkero.github.io/courses/pantogar-5/story.html','https://phkero.github.io/courses/pantogar-6/story.html','https://phkero.github.io/courses/pantogar-7/story.html','https://phkero.github.io/courses/pantogar-8/story.html'],label:'Lecture'}],
  ['scorm','n_htn','Hypertension Modules 3 & 4','AstraZeneca · via Dr. Noura','','2 modules',{htmls:['https://phkero.github.io/courses/htn-3/story.html','https://phkero.github.io/courses/htn-4/story.html'],label:'Module',first:3}],
  ['scorm','n_triplex','Triplex B™','Jamjoom Pharma · interactive course','','',{html:'scorm/triplex/story.html'}],
@@ -831,25 +838,33 @@ const W=[
  ['edet','n_evatoc','Evatoc E-detailer','Everolimus · via Marvel · interactive','','',{pdf:'docs/evatoc.pdf',key:'evatoc'}],
  ['edet','n_abroten','Abroten E-detailer','PPI · via MedX · interactive','','',{pdf:'docs/abroten.pdf',key:'abroten'}],
  ['edet','n_hyfresh','Hyfresh E-detailer','Jamjoom Pharma · via Marvel · interactive','','',{pdf:'docs/hyfresh.pdf',key:'hyfresh'}],
- ['edet','n_copudix','Copudix E-detailer','Hikma · via Anchor · interactive','','',{pdf:'docs/copudix.pdf',key:'copudix'}],
  ['edet','n_monzeva','Monzeva E-detailer','SPC · via MedX · interactive','','',{pdf:'docs/monzeva.pdf',key:'monzeva'}],
  ['edet','n_dara','Darzalex SC E-detailer','Johnson & Johnson · via Dr. Noura · interactive','','',{pdf:'docs/dara.pdf',key:'dara'}],
+ ['edet','n_aerotropa','Aerotropa Detail Aid','European Pharma · via Marvel · asthma and COPD','','',{pdf:'docs/aerotropa.pdf',key:'aerotropa'}],
+ ['motion','n_martians','Martians Product Videos','STADA · kids’ vitamins · via Marvel','','',{videos:['vid/martians_multidrops.mp4','vid/martians_calcium.mp4','vid/martians_omega3.mp4','vid/martians_multisyrup.mp4','vid/martians_vitc.mp4','vid/martians_vitcpowder.mp4']}],
  ['motion','n_anchor_promo','Anchor Promo Video','Anchor Global Medical Affairs','',''],
  ['social','n_hikma_std','Consensus Save the Date · WhatsApp Message','Hikma · social media message sent to doctors on WhatsApp','',''],
  ['email','n_em_fastum','Fastum Emailers','Menarini · via Marvel · 2 emailers × 2 designs','',''],
  ['email','n_em_bergo','Bergo Emailer','Joriver · via Marvel','',''],
- ['email','n_em_roxonin','Roxonin Teaser Emailer','SAJA · via Marvel','',''],
- ['print','n_abroten_dropcard','Abroten Drop Card','PPI · via MedX','','',{pdf:'docs/abroten_dropcard.pdf',key:'abroten_dropcard'}],
- ['print','n_nxplus','Celltermi NX Plus Brochure','Aesthetic Pioneers','','',{pdf:'docs/nxplus.pdf',key:'nxplus'}],
- ['print','n_dentx','DentX Booklet','DentX · via MedX','','',{pdf:'docs/dentx.pdf',key:'dentx'}],
- ['print','n_invite','Cairo Derma 2026 Invitation','Aesthetics conference · via Marvel','','',{pdf:'docs/invite.pdf',key:'invite'}],
- ['print','n_dentx_inv','DentX Invitation','DentX · via MedX','','',{pdf:'docs/dentx_inv.pdf',key:'dentx_inv'}],
- ['print','n_tofanta_flyer','Tofanta Flyer','PPI · via MedX','','',{pdf:'docs/tofanta_flyer.pdf',key:'tofanta_flyer'}],
- ['print','n_sugmadon_flyer','Sugmadon Flyer','PPI · via MedX','','',{pdf:'docs/sugmadon_flyer.pdf',key:'sugmadon_flyer'}],
- ['print','n_sugmadon_rollup','Sugmadon Roll-up','PPI · via MedX','','',{pdf:'docs/sugmadon.pdf',key:'sugmadon'}],
- ['print','n_monzeva_banner','Monzeva Banner','SPC · via MedX','','',{pdf:'docs/monzeva_banner.pdf',key:'monzeva_banner'}],
- ['print','n_celevia','Cellevia Brochure','MedX · aesthetics','','',{pdf:'docs/celevia.pdf',key:'celevia'}],
- ['print','n_macro_rollup','Macro Roll-up','Macro · via Anchor','','',{pdf:'docs/macro_rollup.pdf',key:'macro_rollup'}],
+ ['rollup','n_derma_rollups','Cairo Derma Roll-ups','Areep · MAHER · MedVi · CodeLab · via Marvel','','',{pdf:'docs/derma_rollups.pdf',key:'derma_rollups'}],
+ ['banner','n_derma_popup','Cairo Derma Pop-up Banner','Aesthetics conference · via Marvel','','',{pdf:'docs/derma_popup.pdf',key:'derma_popup'}],
+ ['brochure','n_marvel_brochure','Marvel Group Brochure','Marvel Group · A5 · dark and light versions','','',{pdf:'docs/marvel_brochure.pdf',key:'marvel_brochure'}],
+ ['flyer','n_marvel_flyers','Marvel Group & MAHER Flyers','Marvel Group · A5 · dark and light versions','','',{pdf:'docs/marvel_flyers.pdf',key:'marvel_flyers'}],
+ ['brochure','n_medx_calendar','MedX 2027 Desk Calendar','MedX · “Stay curious” · 12 months','','',{pdf:'docs/medx_calendar.pdf',key:'medx_calendar'}],
+ ['brochure','n_xadago_booklet','Xadago Booklet','Zambon · via Marvel · Parkinson’s','','',{pdf:'docs/xadago_booklet.pdf',key:'xadago_booklet'}],
+ ['brochure','n_xadago_brochure','Xadago Master Brochure','Zambon · via Marvel · Parkinson’s','','',{pdf:'docs/xadago_brochure.pdf',key:'xadago_brochure'}],
+ ['rollup','n_xadago_rollup','Xadago Roll-up','Zambon · via Marvel · Parkinson’s','','',{pdf:'docs/xadago_rollup.pdf',key:'xadago_rollup'}],
+ ['flyer','n_abroten_dropcard','Abroten Drop Card','PPI · via MedX','','',{pdf:'docs/abroten_dropcard.pdf',key:'abroten_dropcard'}],
+ ['brochure','n_nxplus','Celltermi NX Plus Brochure','Aesthetic Pioneers','','',{pdf:'docs/nxplus.pdf',key:'nxplus'}],
+ ['brochure','n_dentx','DentX Booklet','DentX · via MedX','','',{pdf:'docs/dentx.pdf',key:'dentx'}],
+ ['invite','n_invite','Cairo Derma 2026 Invitation','Aesthetics conference · via Marvel','','',{pdf:'docs/invite.pdf',key:'invite'}],
+ ['invite','n_dentx_inv','DentX Invitation','DentX · via MedX','','',{pdf:'docs/dentx_inv.pdf',key:'dentx_inv'}],
+ ['flyer','n_tofanta_flyer','Tofanta Flyer','PPI · via MedX','','',{pdf:'docs/tofanta_flyer.pdf',key:'tofanta_flyer'}],
+ ['flyer','n_sugmadon_flyer','Sugmadon Flyer','PPI · via MedX','','',{pdf:'docs/sugmadon_flyer.pdf',key:'sugmadon_flyer'}],
+ ['rollup','n_sugmadon_rollup','Sugmadon Roll-up','PPI · via MedX','','',{pdf:'docs/sugmadon.pdf',key:'sugmadon'}],
+ ['rollup','n_monzeva_banner','Monzeva Roll-up','SPC · via MedX','','',{pdf:'docs/monzeva_banner.pdf',key:'monzeva_banner'}],
+ ['brochure','n_celevia','Cellevia Brochure','MedX · aesthetics','','',{pdf:'docs/celevia.pdf',key:'celevia'}],
+ ['rollup','n_macro_rollup','Macro Roll-up','Macro · via Anchor','','',{pdf:'docs/macro_rollup.pdf',key:'macro_rollup'}],
  ['deck',9,'PMO Operating Guide (Arabic)','Saudi government entity · via Experts Unit','','',{pdf:'docs/d9.pdf',key:'d9',gs:'1GRv2njMPDoX_hc6O294wZzRYlUoJrM-KTGmQo5PiSEQ'}],
  ['deck',10,'Experts Unit Company Profile','Consulting company · Arabic & English','','',{pdf:'docs/d10.pdf',key:'d10',gs:'1V_eOwb5vhdOtN-WKuKcT0FCG8L4RwVftE_nfjGT9Nug'}],
  ['deck',14,'Tabuk Pharmaceuticals Proposal','Business proposal deck · KSA','','',{pdf:'docs/d14.pdf',key:'d14'}],
@@ -873,27 +888,27 @@ const W=[
  ['motion',32,'Omega AIT Reels','AIT · social video','','',{videos:['vid/ai_omega_1.mp4','vid/ai_omega_2.mp4','vid/ai_omega_3.mp4','vid/ai_omega_5.mp4','vid/ai_omega_6.mp4','vid/ai_omega_7.mp4'],ig:['omega3_ait',['DL4yPm2qJGr','DOGA9DeCii9','DO_JAbrCoZp','DP0z-E2jNHR','DPi2JoWjLZC','DPoYmPjDKlD']]}],
  ['motion',33,'Roxonin Reels','SAJA · campaign video','','',{videos:['vid/ai_roxonin_1.mp4','vid/ai_roxonin_2.mp4','vid/ai_roxonin_3.mp4']}],
  ['social',35,'Sehetakbekhair Campaign','Health-awareness social campaign','',''],
- ['print',37,'Pixar Dropcard','SPC · apixaban','',''],
- ['print',41,'Xadago Dropcard','Zambon · Parkinson’s','',''],
- ['print',38,'Ketolac Dropcard','Pharco · dental pain','',''],
- ['print',39,'Surlex Dropcard','Detail card','',''],
- ['print',40,'Spektrum Women Dropcard','STADA · AR & EN','',''],
- ['print',42,'HS Brochure','Aesthetic product brochure','',''],
- ['print',43,'The Royal Collagen Boost','Aesthetics dropcard','',''],
- ['print',44,'Sugmadon Dropcard','Detail card','',''],
- ['print',45,'Tofanta Dropcard','Detail card','',''],
- ['print',46,'Cresemba Flyer','Antifungal · medical flyer','',''],
- ['print',47,'Menorrhagia Flyer','Women’s health flyer','',''],
+ ['flyer',37,'Pixar Dropcard','SPC · apixaban','',''],
+ ['flyer',41,'Xadago Dropcard','Zambon · Parkinson’s','',''],
+ ['flyer',38,'Ketolac Dropcard','Pharco · dental pain','',''],
+ ['flyer',39,'Surlex Dropcard','Detail card','',''],
+ ['flyer',40,'Spektrum Women Dropcard','STADA · AR & EN','',''],
+ ['brochure',42,'HS Brochure','Aesthetic product brochure','',''],
+ ['flyer',43,'The Royal Collagen Boost','Aesthetics dropcard','',''],
+ ['flyer',44,'Sugmadon Dropcard','Detail card','',''],
+ ['flyer',45,'Tofanta Dropcard','Detail card','',''],
+ ['flyer',46,'Cresemba Flyer','Antifungal · medical flyer','',''],
+ ['flyer',47,'Menorrhagia Flyer','Women’s health flyer','',''],
 ];
-const PICS=Object.assign({},{"n_plerus_kit": ["p/n_plerus_kit.webp"], "n_monzeva_kit": ["ai/monzeva_kit_1.webp"], "n_sun": ["ai/sun_1.webp"], "n_nadx": ["p/n_nadx.webp"], "n_kenzal": ["ai/kenzal_1.webp"], "n_medx_report": ["ai/medx_report_1.webp"], "n_pantogar": ["p/n_pantogar_scorm.webp"], "n_htn": ["p/n_htn.webp"], "n_triplex": ["ai/triplex_1.webp"], "n_ozempic": ["ai/ozempic_1.webp"], "n_evatoc": ["ai/evatoc_cover.webp"], "n_abroten": ["ai/abroten_1.webp"], "n_hyfresh": ["p/n_hyfresh.webp"], "n_copudix": ["ai/copudix_1.webp"], "n_monzeva": ["ai/monzeva_1.webp"], "n_dara": ["p/n_dara.webp"], "n_anchor_promo": ["p/n_anchor_promo.webp"], "n_hikma_std": ["ai/hikma_std_1.webp"], "n_em_fastum": ["p/n_em_fastum_1.webp", "p/n_em_fastum_2.webp", "p/n_em_fastum_3.webp", "p/n_em_fastum_4.webp"], "n_em_bergo": ["p/n_em_bergo_1.webp"], "n_em_roxonin": ["p/n_em_roxonin_1.webp"], "n_abroten_dropcard": ["ai/abroten_dropcard_1.webp"], "n_nxplus": ["ai/nxplus_1.webp"], "n_dentx": ["ai/dentx_1.webp"], "n_royal_flyer": ["p/n_royal_flyer.webp"], "n_invite": ["ai/invite_1.webp"], "n_dentx_inv": ["p/n_dentx_inv.webp"], "n_tofanta_flyer": ["ai/tofanta_flyer_1.webp"], "n_sugmadon_flyer": ["p/n_sugmadon_flyer.webp"], "n_sugmadon_rollup": ["ai/sugmadon_1.webp"], "n_monzeva_banner": ["p/n_monzeva_banner.webp"], "n_celevia": ["p/n_celevia.webp"], "n_macro_rollup": ["p/n_macro_rollup.webp"]},{"9": ["p/9_0.webp", "p/9_1.webp", "p/9_2.webp", "p/9_3.webp", "p/9_4.webp", "p/9_5.webp", "p/9_6.webp", "p/9_7.webp", "p/9_8.webp"], "10": ["p/10_0.webp", "p/10_1.webp", "p/10_2.webp", "p/10_3.webp", "p/10_4.webp", "p/10_5.webp", "p/10_6.webp", "p/10_7.webp", "p/10_8.webp"], "11": ["p/11_0.webp", "p/11_1.webp", "p/11_2.webp", "p/11_3.webp", "p/11_4.webp", "p/11_5.webp", "p/11_6.webp", "p/11_7.webp", "p/11_8.webp"], "12": ["p/12_0.webp", "p/12_1.webp", "p/12_2.webp", "p/12_3.webp", "p/12_4.webp", "p/12_5.webp", "p/12_6.webp", "p/12_7.webp", "p/12_8.webp"], "13": ["p/13_0.webp", "p/13_1.webp", "p/13_2.webp", "p/13_3.webp", "p/13_4.webp", "p/13_5.webp", "p/13_6.webp", "p/13_7.webp", "p/13_8.webp"], "14": ["p/14_0.webp", "p/14_1.webp", "p/14_2.webp", "p/14_3.webp", "p/14_4.webp", "p/14_5.webp", "p/14_6.webp", "p/14_7.webp", "p/14_8.webp"], "15": ["p/15_0.webp", "p/15_1.webp", "p/15_2.webp", "p/15_3.webp", "p/15_4.webp", "p/15_5.webp", "p/15_6.webp", "p/15_7.webp", "p/15_8.webp"], "17": ["p/17_0.webp", "p/17_1.webp", "p/17_2.webp", "p/17_3.webp", "p/17_4.webp", "p/17_5.webp", "p/17_6.webp", "p/17_7.webp", "p/17_8.webp"], "18": ["p/18_0.webp", "p/18_1.webp", "p/18_2.webp", "p/18_3.webp", "p/18_4.webp", "p/18_5.webp", "p/18_6.webp", "p/18_7.webp", "p/18_8.webp"], "19": ["p/19_0.webp", "p/19_1.webp", "p/19_2.webp", "p/19_3.webp", "p/19_4.webp", "p/19_5.webp", "p/19_6.webp", "p/19_7.webp", "p/19_8.webp"], "20": ["p/20_0.webp", "p/20_1.webp", "p/20_2.webp", "p/20_3.webp", "p/20_4.webp", "p/20_5.webp", "p/20_6.webp", "p/20_7.webp", "p/20_8.webp"], "21": ["p/21_0.webp", "p/21_1.webp", "p/21_2.webp", "p/21_3.webp", "p/21_4.webp", "p/21_5.webp", "p/21_6.webp", "p/21_7.webp", "p/21_8.webp"], "23": ["p/23_0.webp", "p/23_1.webp", "p/23_2.webp", "p/23_3.webp", "p/23_4.webp", "p/23_5.webp", "p/23_6.webp", "p/23_7.webp", "p/23_8.webp"], "24": ["p/24_0.webp", "p/24_1.webp", "p/24_2.webp", "p/24_3.webp", "p/24_4.webp", "p/24_5.webp", "p/24_6.webp", "p/24_7.webp", "p/24_8.webp"], "25": ["p/25_0.webp", "p/25_1.webp", "p/25_2.webp", "p/25_3.webp", "p/25_4.webp", "p/25_5.webp", "p/25_6.webp", "p/25_7.webp", "p/25_8.webp"], "27": ["p/27_0.webp"], "28": ["p/28_0.webp"], "29": ["p/29_0.webp"], "30": ["p/30_0.webp"], "31": ["p/31_0.webp", "p/31_1.webp", "p/31_2.webp"], "32": ["p/32_0.webp", "p/32_1.webp", "p/32_2.webp"], "33": ["p/33_0.webp", "p/33_1.webp", "p/33_2.webp"], "35": ["w35.webp"], "37": ["p/37_0.webp", "p/37_1.webp", "p/37_2.webp"], "38": ["p/38_0.webp", "p/38_1.webp"], "39": ["p/39_0.webp", "p/39_1.webp", "p/39_2.webp"], "40": ["p/40_0.webp", "p/40_1.webp"], "41": ["p/41_0.webp", "p/41_1.webp", "p/41_2.webp"], "42": ["p/42_0.webp", "p/42_1.webp", "p/42_2.webp", "p/42_3.webp", "p/42_4.webp", "p/42_5.webp"], "43": ["p/43_cover.webp", "p/43_0.webp", "p/43_1.webp", "p/43_2.webp", "p/43_3.webp"], "44": ["p/44_0.webp", "p/44_1.webp"], "45": ["p/45_0.webp", "p/45_1.webp"], "46": ["p/46_cover.webp", "p/46_0.webp", "p/46_1.webp"], "47": ["p/47_cover.webp", "p/47_0.webp", "p/47_1.webp"]});
+const PICS=Object.assign({},{"n_hikma_consensus": ["p/n_hikma_consensus.webp"], "n_aerotropa": ["p/n_aerotropa.webp"], "n_xadago_booklet": ["p/n_xadago_booklet.webp"], "n_xadago_brochure": ["p/n_xadago_brochure.webp"], "n_marvel_brochure": ["p/n_marvel_brochure.webp"], "n_medx_calendar": ["p/n_medx_calendar.webp"], "n_marvel_flyers": ["p/n_marvel_flyers.webp"], "n_derma_rollups": ["p/n_derma_rollups.webp"], "n_xadago_rollup": ["p/n_xadago_rollup.webp"], "n_derma_popup": ["p/n_derma_popup.webp"], "n_martians": ["p/n_martians.webp"], "n_plerus_kit": ["p/n_plerus_kit.webp"], "n_monzeva_kit": ["ai/monzeva_kit_1.webp"], "n_sun": ["ai/sun_1.webp"], "n_nadx": ["p/n_nadx.webp"], "n_kenzal": ["ai/kenzal_1.webp"], "n_medx_report": ["ai/medx_report_1.webp"], "n_pantogar": ["p/n_pantogar_scorm.webp"], "n_htn": ["p/n_htn.webp"], "n_triplex": ["ai/triplex_1.webp"], "n_ozempic": ["ai/ozempic_1.webp"], "n_evatoc": ["ai/evatoc_cover.webp"], "n_abroten": ["ai/abroten_1.webp"], "n_hyfresh": ["p/n_hyfresh.webp"], "n_copudix": ["ai/copudix_1.webp"], "n_monzeva": ["ai/monzeva_1.webp"], "n_dara": ["p/n_dara.webp"], "n_anchor_promo": ["p/n_anchor_promo.webp"], "n_hikma_std": ["ai/hikma_std_1.webp"], "n_em_fastum": ["p/n_em_fastum_1.webp", "p/n_em_fastum_2.webp", "p/n_em_fastum_3.webp", "p/n_em_fastum_4.webp"], "n_em_bergo": ["p/n_em_bergo_1.webp"], "n_abroten_dropcard": ["ai/abroten_dropcard_1.webp"], "n_nxplus": ["ai/nxplus_1.webp"], "n_dentx": ["ai/dentx_1.webp"], "n_royal_flyer": ["p/n_royal_flyer.webp"], "n_invite": ["p/n_invite.webp"], "n_dentx_inv": ["p/n_dentx_inv.webp"], "n_tofanta_flyer": ["ai/tofanta_flyer_1.webp"], "n_sugmadon_flyer": ["p/n_sugmadon_flyer.webp"], "n_sugmadon_rollup": ["ai/sugmadon_1.webp"], "n_monzeva_banner": ["p/n_monzeva_banner.webp"], "n_celevia": ["p/n_celevia.webp"], "n_macro_rollup": ["p/n_macro_rollup.webp"]},{"9": ["p/9_0.webp", "p/9_1.webp", "p/9_2.webp", "p/9_3.webp", "p/9_4.webp", "p/9_5.webp", "p/9_6.webp", "p/9_7.webp", "p/9_8.webp"], "10": ["p/10_0.webp", "p/10_1.webp", "p/10_2.webp", "p/10_3.webp", "p/10_4.webp", "p/10_5.webp", "p/10_6.webp", "p/10_7.webp", "p/10_8.webp"], "11": ["p/11_0.webp", "p/11_1.webp", "p/11_2.webp", "p/11_3.webp", "p/11_4.webp", "p/11_5.webp", "p/11_6.webp", "p/11_7.webp", "p/11_8.webp"], "12": ["p/12_0.webp", "p/12_1.webp", "p/12_2.webp", "p/12_3.webp", "p/12_4.webp", "p/12_5.webp", "p/12_6.webp", "p/12_7.webp", "p/12_8.webp"], "13": ["p/13_0.webp", "p/13_1.webp", "p/13_2.webp", "p/13_3.webp", "p/13_4.webp", "p/13_5.webp", "p/13_6.webp", "p/13_7.webp", "p/13_8.webp"], "14": ["p/14_0.webp", "p/14_1.webp", "p/14_2.webp", "p/14_3.webp", "p/14_4.webp", "p/14_5.webp", "p/14_6.webp", "p/14_7.webp", "p/14_8.webp"], "15": ["p/15_0.webp", "p/15_1.webp", "p/15_2.webp", "p/15_3.webp", "p/15_4.webp", "p/15_5.webp", "p/15_6.webp", "p/15_7.webp", "p/15_8.webp"], "17": ["p/17_0.webp", "p/17_1.webp", "p/17_2.webp", "p/17_3.webp", "p/17_4.webp", "p/17_5.webp", "p/17_6.webp", "p/17_7.webp", "p/17_8.webp"], "18": ["p/18_0.webp", "p/18_1.webp", "p/18_2.webp", "p/18_3.webp", "p/18_4.webp", "p/18_5.webp", "p/18_6.webp", "p/18_7.webp", "p/18_8.webp"], "19": ["p/19_0.webp", "p/19_1.webp", "p/19_2.webp", "p/19_3.webp", "p/19_4.webp", "p/19_5.webp", "p/19_6.webp", "p/19_7.webp", "p/19_8.webp"], "20": ["p/20_0.webp", "p/20_1.webp", "p/20_2.webp", "p/20_3.webp", "p/20_4.webp", "p/20_5.webp", "p/20_6.webp", "p/20_7.webp", "p/20_8.webp"], "21": ["p/21_0.webp", "p/21_1.webp", "p/21_2.webp", "p/21_3.webp", "p/21_4.webp", "p/21_5.webp", "p/21_6.webp", "p/21_7.webp", "p/21_8.webp"], "23": ["p/23_0.webp", "p/23_1.webp", "p/23_2.webp", "p/23_3.webp", "p/23_4.webp", "p/23_5.webp", "p/23_6.webp", "p/23_7.webp", "p/23_8.webp"], "24": ["p/24_0.webp", "p/24_1.webp", "p/24_2.webp", "p/24_3.webp", "p/24_4.webp", "p/24_5.webp", "p/24_6.webp", "p/24_7.webp", "p/24_8.webp"], "25": ["p/25_0.webp", "p/25_1.webp", "p/25_2.webp", "p/25_3.webp", "p/25_4.webp", "p/25_5.webp", "p/25_6.webp", "p/25_7.webp", "p/25_8.webp"], "27": ["p/27_0.webp"], "28": ["p/28_0.webp"], "29": ["p/29_0.webp"], "30": ["p/30_0.webp"], "31": ["p/31_0.webp", "p/31_1.webp", "p/31_2.webp"], "32": ["p/32_0.webp", "p/32_1.webp", "p/32_2.webp"], "33": ["p/33_0.webp", "p/33_1.webp", "p/33_2.webp"], "35": ["w35.webp"], "37": ["p/37_0.webp", "p/37_1.webp", "p/37_2.webp"], "38": ["p/38_0.webp", "p/38_1.webp"], "39": ["p/39_0.webp", "p/39_1.webp", "p/39_2.webp"], "40": ["p/40_0.webp", "p/40_1.webp"], "41": ["p/41_0.webp", "p/41_1.webp", "p/41_2.webp"], "42": ["p/42_0.webp", "p/42_1.webp", "p/42_2.webp", "p/42_3.webp", "p/42_4.webp", "p/42_5.webp"], "43": ["p/43_cover.webp", "p/43_0.webp", "p/43_1.webp", "p/43_2.webp", "p/43_3.webp"], "44": ["p/44_0.webp", "p/44_1.webp"], "45": ["p/45_0.webp", "p/45_1.webp"], "46": ["p/46_cover.webp", "p/46_0.webp", "p/46_1.webp"], "47": ["p/47_cover.webp", "p/47_0.webp", "p/47_1.webp"]});
 const $=s=>document.querySelector(s), grid=$('#grid'), tabs=$('#tabs');
 let cur='all';
 const VIDS={n_anchor_promo:'vid/n_anchor_promo.mp4',27:'vid/27sq.mp4',28:'vid/28sq.mp4',29:'vid/29sq.mp4',30:'vid/30.mp4',31:'vid/31.mp4',33:'vid/33.mp4'};
 const ICON_PG='<svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5z"/></svg>';
-const COVER={"n_pantogar": "p/n_pantogar_cover.webp", "n_em_fastum": "p/n_em_fastum_cover.webp", "n_em_bergo": "p/n_em_bergo_cover.webp", "n_em_roxonin": "p/n_em_roxonin_cover.webp"};const FEAT={"deck": [12, 9, 10], "scorm": [20, 17, 18], "edet": [24], "motion": [28, 27, 33], "social": [35], "print": [37, 42, 44]};
-const PGN={"abroten": 33, "abroten_dropcard": 2, "adboard": 11, "celevia": 5, "copudix": 13, "d10": 28, "d11": 40, "d12": 29, "d13": 13, "d14": 89, "d15": 9, "d9": 75, "dara": 13, "dentx": 15, "dentx_inv": 1, "evatoc": 53, "fastum": 4, "hikma_std": 1, "hs": 8, "hyfresh": 29, "invite": 12, "kenzal": 20, "macro_rollup": 1, "medx_report": 9, "monzeva": 38, "monzeva_banner": 1, "monzeva_kit": 38, "nadx": 9, "nxplus": 7, "ozempic": 97, "plerus": 6, "plerus_kit": 6, "royal_flyer": 4, "sugmadon": 1, "sugmadon_da": 26, "sugmadon_flyer": 2, "sun": 13, "theraset": 25, "tofanta": 20, "tofanta_flyer": 2};
+const COVER={"n_pantogar": "p/n_pantogar_cover.webp", "n_em_fastum": "p/n_em_fastum_cover.webp", "n_em_bergo": "p/n_em_bergo_cover.webp"};const FEAT={"deck": [12, 9, 10], "scorm": [20, 17, 18], "edet": [24], "motion": [28, 27, 33], "social": [35], "flyer": [37, 44], "brochure": [42]};
+const PGN={"abroten": 33, "abroten_dropcard": 2, "adboard": 11, "celevia": 5, "copudix": 13, "d10": 28, "d11": 40, "d12": 29, "d13": 13, "d14": 89, "d15": 9, "d9": 75, "dara": 13, "dentx": 15, "dentx_inv": 1, "evatoc": 53, "fastum": 4, "hikma_std": 1, "hs": 8, "hyfresh": 29, "invite": 6, "kenzal": 20, "macro_rollup": 1, "medx_report": 9, "monzeva": 38, "monzeva_banner": 1, "monzeva_kit": 38, "nadx": 9, "nxplus": 7, "ozempic": 97, "plerus": 6, "plerus_kit": 6, "royal_flyer": 4, "sugmadon": 1, "sugmadon_da": 26, "sugmadon_flyer": 2, "sun": 13, "theraset": 25, "tofanta": 20, "tofanta_flyer": 2, "hikma_consensus": 10, "aerotropa": 5, "xadago_booklet": 22, "xadago_brochure": 5, "marvel_brochure": 8, "medx_calendar": 13, "marvel_flyers": 6, "derma_rollups": 4, "xadago_rollup": 1, "derma_popup": 1};
 // the badge on a card: real slide/page count, or what kind of piece it is
-function badgeTxt(w,p){const v=w[6]||{};if(v.htmls)return '';if(v.html)return 'Interactive course';if(w[0]==='edet')return 'Interactive';if(v.videos)return v.videos.length+' videos';if(v.video||VIDS[w[1]])return '';
+function badgeTxt(w,p){const v=w[6]||{};if(v.htmls)return '';if(v.html)return 'Interactive course';if(w[0]==='edet'&&w[1]!=='n_aerotropa')return 'Interactive';if(v.videos)return v.videos.length+' videos';if(v.video||VIDS[w[1]])return '';
   const n=v.pdf?PGN[v.pdf.replace(/^docs\/|\.pdf$/g,'')]:(PICS[w[1]]||p).filter(x=>!/_cover\./.test(x)).length;if(!n||n<2)return '';return n+(w[0]==='deck'?' slides':' pages');}
 function cardHTML(w,i){const p=COVER[w[1]]?[COVER[w[1]]]:PICS[w[1]],two=p.length>1&&!VIDS[w[1]];
   return `<button class="card rv${VIDS[w[1]]?' hasv':''}" data-i="${W.indexOf(w)}" style="transition-delay:${Math.min(i,6)*60}ms">
@@ -903,9 +918,9 @@ function cardHTML(w,i){const p=COVER[w[1]]?[COVER[w[1]]]:PICS[w[1]],two=p.length
       <span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></span>
     ${w[5]?`<span class="tagc">${w[5]}</span>`:''}<b>${w[2]}</b><small>${w[3]}</small></button>`;}
 function render(){
-  if(cur==='all'){
+  if(cur==='all'||cur==='print'){
     grid.className='shelves';
-    grid.innerHTML=Object.entries(CATS).map(([k,v])=>{const f=(FEAT[k]||[]).map(id=>W.find(w=>w[1]===id)).filter(Boolean),list=f.concat(W.filter(w=>w[0]===k&&!f.includes(w)));
+    grid.innerHTML=Object.entries(CATS).filter(([k])=>cur==='all'||PRINT.includes(k)).map(([k,v])=>{const f=(FEAT[k]||[]).map(id=>W.find(w=>w[1]===id)).filter(Boolean),list=f.concat(W.filter(w=>w[0]===k&&!f.includes(w)));
       return `<div class="shelf"><div class="shelf-h"><h3><span class="apps">${CATAPPS[k].map(badge).join('')}</span>${v}</h3>
         <span class="arrows"><button data-d="-1" aria-label="Scroll left">‹</button><button data-d="1" aria-label="Scroll right">›</button>
         <a href="#work" class="more" data-k="${k}">Show all (${list.length})</a></span></div>
@@ -915,17 +930,17 @@ function render(){
     const fi=(FEAT[cur]||[]).map(id=>W.find(w=>w[1]===id)).filter(Boolean),rest=W.filter(w=>w[0]===cur&&!fi.includes(w));
     grid.className='grid-wrap';grid.innerHTML=(fi.length?`<h4 class="fh"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="m12 2 3 7 7 .6-5.3 4.7L18.3 22 12 18 5.7 22l1.6-7.7L2 9.6 9 9z"/></svg>Featured</h4><div class="grid feat">${fi.map(cardHTML).join('')}</div><h4 class="fh">All ${CATS[cur].toLowerCase()}</h4>`:'')+`<div class="grid">${rest.map(cardHTML).join('')}</div>`;
   }
-  $('#count').textContent=(cur==='all'?W.length:W.filter(w=>w[0]===cur).length)+' projects';
+  $('#count').textContent=(cur==='all'?W.length:W.filter(w=>inCat(w,cur)).length)+' projects';
   grid.querySelectorAll('.rv').forEach(e=>io.observe(e));
 }
 grid.addEventListener('mouseover',e=>{const c=e.target.closest('.card.hasv');if(!c||c.classList.contains('vplay'))return;const v=c.querySelector('video');if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().then(()=>c.classList.add('vplay')).catch(()=>{});});
 grid.addEventListener('mouseout',e=>{const c=e.target.closest('.card.hasv');if(!c||c.contains(e.relatedTarget))return;const v=c.querySelector('video');v.pause();c.classList.remove('vplay');});
 grid.addEventListener('click',e=>{const m=e.target.closest('.more');if(m){e.preventDefault();pick(m.dataset.k);document.getElementById('work').scrollIntoView({behavior:'smooth'});return}
   const ar=e.target.closest('.arrows button');if(ar){const r=ar.closest('.shelf').querySelector('.row');r.scrollBy({left:+ar.dataset.d*(document.dir==='rtl'?-1:1)*r.clientWidth*.85,behavior:'smooth'});}});
-const tabList=[['all','All']].concat(Object.entries(CATS));
-tabs.innerHTML=tabList.map(([k,v])=>`<button class="tab${k==='all'?' on':''}" role="tab" data-k="${k}">${k==='all'?'':`<span class="apps sm">${CATAPPS[k].map(badge).join('')}</span>`}${v}</button>`).join('');
-$('#libnav').innerHTML=Object.entries(CATS).map(([k,v])=>`<a href="#work" data-k="${k}" class="li"><span class="apps">${CATAPPS[k].map(badge).join('')}</span><span>${v}</span></a>`).join('');
-function pick(k){cur=k;{const q=document.getElementById('q');if(q&&q.value){q.value='';document.getElementById('qx').hidden=true;}}tabs.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k));$('#libnav').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.k===k));render();}
+const mainCats=Object.keys(CATS).filter(k=>!PRINT.includes(k)).concat('print');
+tabs.innerHTML=['all'].concat(mainCats).map(k=>`<button class="tab${k==='all'?' on':''}" role="tab" data-k="${k}">${k==='all'?'All':`<span class="apps sm">${CATAPPS[k].map(badge).join('')}</span>${catName(k)}`}</button>`).join('')+`<div class="subtabs" hidden>${PRINT.map(k=>`<button class="tab sub" role="tab" data-k="${k}">${CATS[k]}</button>`).join('')}</div>`;
+$('#libnav').innerHTML=mainCats.map(k=>`<a href="#work" data-k="${k}" class="li"><span class="apps">${CATAPPS[k].map(badge).join('')}</span><span>${catName(k)}</span></a>`).join('')+PRINT.map(k=>`<a href="#work" data-k="${k}" class="li sub"><span>${CATS[k]}</span></a>`).join('');
+function pick(k){cur=k;{const q=document.getElementById('q');if(q&&q.value){q.value='';document.getElementById('qx').hidden=true;}}const pr=k==='print'||PRINT.includes(k);tabs.querySelector('.subtabs').hidden=!pr;tabs.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k||(pr&&t.dataset.k==='print')));$('#libnav').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.k===k));render();}
 tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)pick(t.dataset.k)});
 // search, like Spotify: matches title, client line, type and category
 const qIn=$('#q'),qX=$('#qx');
@@ -945,10 +960,12 @@ function show(i){gi=(i+G.length)%G.length;const im=$('#lbImg'),vv=$('#lbVid');co
   const one=G.length<2;['#gp','#gn','#gc'].forEach(q=>$(q).style.display=one?'none':'');$('#th').style.display=one?'none':'';
   const b=$('#th').children[gi];if(b)b.scrollIntoView({block:'nearest',inline:'center'});}
 function openW(i){const w=W[i];if(w[6])return openView(w);G=(VIDS[w[1]]?[VIDS[w[1]]]:[]).concat(PICS[w[1]]);
-  $('#lbImg').alt=w[2];$('#lbT').textContent=w[2];$('#lbS').textContent=w[3];$('#lbA').href=w[4];$('#lbA').style.display=w[4]?'':'none';$('#lbHow').classList.remove('on');$('#lbHow').innerHTML='';
+  $('#lbTools').innerHTML=toolCol(w[1]);$('#lbImg').alt=w[2];$('#lbT').textContent=w[2];$('#lbS').textContent=w[3];$('#lbA').href=w[4];$('#lbA').style.display=w[4]?'':'none';$('#lbHow').classList.remove('on');$('#lbHow').innerHTML='';
   $('#th').innerHTML=G.map((g,k)=>g.startsWith('vid/')?`<button aria-label="Video"><img src="img/${PICS[w[1]][0]}" alt="" loading="lazy"></button>`:`<button aria-label="Image ${k+1}"><img src="img/${g}" alt="" loading="lazy"></button>`).join('');
   lb.classList.add('open');show(0);$('#lbx').focus();$('#npT').textContent=w[2];document.querySelector('.np .art img').src='img/'+PICS[w[1]][0];}
 grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openW(+c.dataset.i)});
+// ?open=<id> opens one project straight away (links in the PDF portfolio)
+addEventListener('load',()=>{const k=new URLSearchParams(location.search).get('open'),i=k?W.findIndex(w=>String(w[1])===k):-1;if(i>=0){document.getElementById('work').scrollIntoView();openW(i)}});
 $('#th').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...$('#th').children].indexOf(b))});
 $('#gp').onclick=()=>show(gi-1);$('#gn').onclick=()=>show(gi+1);
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='ArrowRight')show(gi+1);if(e.key==='ArrowLeft')show(gi-1)});
@@ -998,7 +1015,7 @@ const AIW=[
 ];
 const AICL={evatoc:'saja',abroten:'ppi',abroten_dropcard:'ppi',ozempic:'novo',invite:'ecms',fastum:'menarini',copudix:'hikma',plerus:'ppi',dentx:'dentx',sugmadon:'ppi',medx_report:'promanova',hikma_std:'hikma',pantogar:'merz',triplex:'jamjoom',monzeva:'spc',monzeva_kit:'spc',sun:'sun',adboard:'loreal',nxplus:'ap',hs:'ap',tofanta:'ppi',tofanta_flyer:'ppi',kenzal:'kenzal',ezipan:'tabuk',artiz:'tabuk',profcold:'tabuk',spektrum:'stada',roxonin:'saja',omega:'ait'};
 const CLIENTS={ppi:['PPI',['ppi']],hikma:['Hikma',['hikma']],jamjoom:['Jamjoom Pharma',['jamjoom']],saja:['SAJA',['saja']],novo:['Novo Nordisk',['novo']],menarini:['Menarini',['menarini']],merz:['Merz · Marcyrl',['merz','marcyrl']],promanova:['Promanova',['medx']],dentx:['DentX',['dentx']],ecms:['Egyptian Center for Medical Sciences',['ecms','fda']],tabuk:['Tabuk Pharmaceuticals',['tabuk']],spc:['SPC',null],sun:['SUN Pharma',['sun']],loreal:["L'Oréal",['loreal']],ap:['Aesthetic Pioneers',['ap']],stada:['STADA',['stada']],ait:['AIT',['ait']],kenzal:['Kenzal',null]};
-const AIV='?v=16';const aiCover=a=>(a[8]||`ai/${a[0]}_1.webp`)+AIV;
+const AIV='?v=18';const aiCover=a=>(a[8]||`ai/${a[0]}_1.webp`)+AIV;
 const flow=$('#flow');
 flow.insertAdjacentHTML('beforeend',STEPS.map((s,k)=>`<div class="step"><i>${k+1}</i><span><b>${s[0]}</b><small>${s[1]}</small><em>${s[2]}</em></span></div>`).join(''));
 const aigrid=$('#aigrid');
@@ -1045,7 +1062,9 @@ async function renderPage(){const t=++V.tok;setNum();
   pane.className='pane'+(tall?' tall':'');pane.innerHTML='';pane.appendChild(wrap);pane.scrollTop=0}
 function fitV(v){const W=pane.clientWidth-28,H=pane.clientHeight-28-47,k=Math.min(W/v.videoWidth,H/v.videoHeight);v.style.width=Math.round(v.videoWidth*k)+'px';v.style.height=Math.round(v.videoHeight*k)+'px'}
 function go(d){if(!V.n)return;if(V.vids){V.i=(V.i+d+V.n)%V.n;V.play();return}if(V.seq){const p=posInSeq(),pop=!V.seq.includes(V.i);const q=pop&&d<0?p:Math.max(0,Math.min(V.seq.length-1,p+d));V.i=V.seq[q]}else V.i=Math.max(0,Math.min(V.n-1,V.i+d));renderPage()}
-async function openAI(i){const a=AIW[i];queueMicrotask(()=>upNext('ai',i));
+const setTools=(el,id)=>{const h=toolCol(id);el.innerHTML=h;el.parentElement.classList.toggle('hast',!!h)};
+const AIT={ezipan:27,artiz:28,profcold:29,spektrum:30,omega:32,roxonin:33,hs:42,tofanta:25,plerus:'n_plerus_kit',sugmadon:'n_sugmadon_rollup',fastum:'n_em_fastum',pantogar:'n_pantogar'};
+async function openAI(i){const a=AIW[i];setTools($('#avTools'),AIT[a[0]]||'n_'+a[0]);queueMicrotask(()=>upNext('ai',i));
   $('#avSide').innerHTML=`<span class="typ">${a[1]}</span><h3>${a[2]}</h3><p class="cli">${a[3]}</p>
    <div><h5>Workflow steps</h5><span class="sd">${[0,1,2,3].map(k=>`<i class="${k===3||a[4].includes(k+1)?'on':''}" title="${STEPS[k][0]}"></i>`).join('')}</span></div>
    <div><h5>How AI was used</h5><ol>${a[6].map(s=>`<li>${s}</li>`).join('')}</ol></div>
@@ -1072,8 +1091,8 @@ function upNext(kind,i){let list;
   if(!list.length)return;const box=document.createElement('div');box.className='upn';box.innerHTML='<h5>Up next</h5>';
   list.forEach(it=>{const b=document.createElement('button');b.className='upi';b.innerHTML=`<img src="${it.img}" alt="" loading="lazy"><span><b>${it.t}</b><small>${it.s}</small></span>`;b.onclick=it.go;box.appendChild(b)});
   $('#avSide').appendChild(box)}
-function openView(w){const v=w[6];queueMicrotask(()=>upNext('w',W.indexOf(w)));const ext=v.html||(v.htmls&&v.htmls[0]);
-  $('#avSide').innerHTML=`<span class="typ">${CATS[w[0]]}</span><h3>${w[2]}</h3><p class="cli">${w[3]}</p>`+(w[0]==='deck'?(v.gs?`<div class="vsw" role="group" aria-label="File version"><button type="button" class="on" data-ver="pp" aria-pressed="true"><span class="app">P</span><span>PowerPoint</span></button><button type="button" data-ver="gs" aria-pressed="false"><span class="app">GS</span><span>Google Slides</span></button></div>`:`<p class="tool"><span class="apps"><span class="app">P</span></span><span>PowerPoint</span></p>`):'')+(v.pdf?`<p class="note pdfn">Click the buttons inside the file: they work like the original. Later pages are marked confidential.</p>`:'')+(ext?`<p class="note">Interactive course: click, play and navigate as a learner would.${v.full?'':' The preview stops after the first 15 slides; the rest is the client’s confidential content.'}</p>`:'');
+function openView(w){const v=w[6];setTools($('#avTools'),w[1]);queueMicrotask(()=>upNext('w',W.indexOf(w)));const ext=v.html||(v.htmls&&v.htmls[0]);
+  $('#avSide').innerHTML=`<span class="typ">${CATS[w[0]]}</span><h3>${w[2]}</h3><p class="cli">${w[3]}</p>`+(w[0]==='deck'?(v.gs?`<div class="vsw" role="group" aria-label="File version"><button type="button" class="on" data-ver="pp" aria-pressed="true"><span class="app">P</span><span>PowerPoint</span></button><button type="button" data-ver="gs" aria-pressed="false"><span class="app">GS</span><span>Google Slides</span></button></div>`:`<p class="tool"><span class="apps"><span class="app">P</span></span><span>PowerPoint</span></p>`):'')+(v.pdf&&w[1]!=='n_aerotropa'&&(['deck','edet'].includes(w[0])||(typeof LOCK!=='undefined'&&(LOCK[v.key]||[]).length))?`<p class="note pdfn">${['deck','edet'].includes(w[0])?'Click the buttons inside the file: they work like the original. Later pages are marked confidential.':'Later pages are marked confidential.'}</p>`:'')+(ext?`<p class="note">Interactive course: click, play and navigate as a learner would.${v.full?'':' The preview stops after the first 15 slides; the rest is the client’s confidential content.'}</p>`:'');
   av.classList.add('open');document.body.style.overflow='hidden';$('#avx').focus();$('#npT').textContent=w[2];V={doc:null,n:0,i:0,imgs:null,vids:null,seq:null,tok:V.tok+1};$('#avCtl').style.display='';
   $('#avSide').querySelectorAll('.vsw button').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;
     $('#avSide').querySelectorAll('.vsw button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
@@ -1111,7 +1130,7 @@ $('#prev').onclick=()=>jump(-1);$('#next').onclick=()=>jump(1);
 $('#yr').textContent=new Date().getFullYear();
 </script>
 <script src="services.js?v=3"></script>
-<script src="i18n.js?v=9"></script>
+<script src="i18n.js?v=11"></script>
 <script src="music.js?v=10"></script>
 </body>
 </html>
