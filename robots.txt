@@ -1,0 +1,6 @@
+# Pages stay open to crawlers on purpose: they must be able to read the noindex tag.
+# PDFs cannot carry that tag, so they are closed here.
+User-agent: *
+Disallow: /docs/
+Disallow: /files/
+Disallow: /*.pdf$
